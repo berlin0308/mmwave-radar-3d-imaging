@@ -428,6 +428,12 @@ an artefact of sampling: 20 Hz and 30 Hz beat with a 100 ms period, so a stride 
 prints the stream-wide figure alongside the one for the frames it used, and says so when the stride has
 flattered it.
 
+On a scene rather than an object the share that can be coloured falls to **46 %** for GRT, and the
+reason is not the method: the radar grid spans the front 180° out to 22 m while the camera sees about
+88°, so more than half the cells are simply not in any frame. CFAR fares better at 88 %, because its
+detections cluster where the rig was pointed. The limit is the field of view, and the only way past it
+is a second camera or a pan.
+
 ![Radar coloured from the camera](../../figures/radar_rgb_scotty_1103.png)
 
 *The LiDAR, GRT and CFAR clouds with colour from the camera rather than from height. The palette is

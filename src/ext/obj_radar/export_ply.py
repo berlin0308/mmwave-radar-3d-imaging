@@ -255,8 +255,12 @@ def main():
         j = np.clip(np.searchsorted(s_t, cf_t), 0, len(s_t) - 1)
         j = np.where((j > 0) & (np.abs(s_t[np.maximum(j - 1, 0)] - cf_t) < np.abs(s_t[j] - cf_t)), j - 1, j)
         h = cf_xyz[:, 2] - s_g[j]
-        d = cf_xyz[:, :2] - s_c[j]              # world frame already: the object frame's orientation is the world's
-        m = (np.hypot(*d.T) < a.radius) & (h > a.z_min) & (h < a.z_max)
+        # The object frame's orientation is the world's, so only a shift is needed. On a --scene that
+        # shift is applied once below, for every source together; applying it here as well would move
+        # the cloud twice, which is what it used to do.
+        rel = cf_xyz[:, :2] - s_c[j]
+        d = cf_xyz[:, :2] if a.scene else rel
+        m = (np.hypot(*rel.T) < a.radius) & (h > a.z_min) & (h < a.z_max)
         n_frames = len(np.unique(rec["frame"]))
         pts, hts = [d[m]], [h[m]]
         if photo:

@@ -112,10 +112,11 @@ SCENES = [
          models=[
              ("LiDAR", "out/cut_lidar_scene.ply", "#5B8DEF",
               "the 0.3–2.5 m layer within 35 m of the path", False, None, True),
-             ("radar · GRT", "out/cut_grt_scene.ply", "#E8534E",
-              "occupancy p > 0.9, 414 scans of the loop", False, None, True),
-             ("radar · CFAR", "out/cut_cfar_scene.ply", "#F2B134",
-              "static-filtered, drawn flat at the radar's height", False, None, False),
+             ("radar · GRT", "out/cut_grt_rgb.ply", "#E8534E",
+              "occupancy p > 0.9, 414 scans; 46% camera-coloured (the camera sees 88°, the radar 180°)",
+              True, None, True),
+             ("radar · CFAR", "out/cut_cfar_rgb.ply", "#F2B134",
+              "static-filtered; colour sampled at the radar's height", True, None, False),
          ]),
 ]
 
