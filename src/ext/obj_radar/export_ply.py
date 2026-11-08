@@ -201,8 +201,19 @@ def main():
                 else s.cut(min(a.radius + 1.0, 12.0)))
         if near.sum() < 200:
             continue
-        ground_z = float(np.median(s.xyz[near, 2] - s.h[near]))
-        scans.append((t, s.world_xy(s.c), float((s.T[:3, :3] @ np.r_[s.c, ground_z] + s.T[:3, 3])[2]), s.T))
+        # z - h is the ground under each point, but only for points that are ON the ground: over a
+        # bench, a wall or a tree the pair can disagree, and on an open scene with few returns the
+        # plane fit inside height_above_ground can tilt, which took the Cut's estimate to +-10 m.
+        # Restricting the median to near-ground points brings it back to the metre it should be.
+        # |h| < 0.3, not h < 0.3: a tilted plane fit gives far points large NEGATIVE h, and
+        # z - h then lands metres ABOVE the sensor. Those are exactly the points to exclude.
+        low = near & (np.abs(s.h) < 0.3)
+        ground_z = float(np.median(s.xyz[low if low.sum() >= 50 else near, 2]
+                            - s.h[low if low.sum() >= 50 else near]))
+        # ground_z is measured at the sensor; anchoring it at --centre and rotating is only safe
+        # while the centre is close. On a scene it is not, so anchor it under the sensor.
+        anchor = np.r_[0.0, 0.0, ground_z] if a.no_pedestal else np.r_[s.c, ground_z]
+        scans.append((t, s.world_xy(s.c), float((s.T[:3, :3] @ anchor + s.T[:3, 3])[2]), s.T))
 
         if a.source == "cfar":
             continue

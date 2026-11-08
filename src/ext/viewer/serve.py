@@ -77,7 +77,7 @@ SCENES = [
              ("LiDAR", "out/scotty_lidar_rgb.ply", "#5B8DEF",
               "Ouster OS-0-128, the reference; 80% camera-coloured", True, "out/scotty_lidar_scene.ply", True),
              ("RGB · DA3, 96 frames", "out/da3_posed_n96_r504/object.ply", "#3FBF7F",
-              "calibrated poses, 96 frames, no fit", True, "out/scotty_da3_scene.ply", True),
+              "calibrated poses, per-frame centre, no fit", True, "out/scotty_da3_scene.ply", True),
              ("RGB · DA3, 32 frames", "out/da3_scotty_posed/object.ply", "#2E9E63",
               "calibrated poses, 32 frames, no fit", True, None, False),
              ("RGB · DA3, pose-free", "out/da3_scotty/da3_aligned.ply", "#8FD3A8",
@@ -90,6 +90,8 @@ SCENES = [
          subtitle="the same statue two days later, by daylight — one lap, 436°, as close as 1 m",
          pedestal_radius=0.39, height_max=2.2, spacing=2.6, grid=4.0,
          models=[
+             ("RGB · DA3, 96 frames", "out/da3_s1105/object.ply", "#3FBF7F",
+              "calibrated poses, per-frame centre, no fit", True, None, True),
              ("radar · GRT", "out/scotty1105_grt_rgb.ply", "#E8534E",
               "occupancy p > 0.9; 81% camera-coloured", True, None, False),
              ("LiDAR", "out/scotty1105_lidar.ply", "#5B8DEF",
@@ -104,6 +106,8 @@ SCENES = [
          models=[
              ("LiDAR", "out/plaza_lidar_scene.ply", "#5B8DEF",
               "the 0.3–2.5 m layer within 35 m of the path", False, None, True),
+             ("RGB · DA3, 96 frames", "out/da3_plaza/object.ply", "#3FBF7F",
+              "calibrated poses over the 122 m loop", True, None, True),
              ("radar · GRT", "out/plaza_grt_rgb.ply", "#E8534E",
               "occupancy p > 0.9, 505 scans; 54% camera-coloured", True, None, True),
              ("radar · CFAR", "out/plaza_cfar_scene.ply", "#F2B134",
@@ -116,6 +120,8 @@ SCENES = [
          models=[
              ("LiDAR", "out/cut_lidar_scene.ply", "#5B8DEF",
               "the 0.3–2.5 m layer within 35 m of the path", False, None, True),
+             ("RGB · DA3, 96 frames", "out/da3_cut/object.ply", "#3FBF7F",
+              "calibrated poses over the 192 m loop", True, None, True),
              ("radar · GRT", "out/cut_grt_rgb.ply", "#E8534E",
               "occupancy p > 0.9, 414 scans; 46% camera-coloured (the camera sees 88°, the radar 180°)",
               True, None, True),

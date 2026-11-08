@@ -27,6 +27,7 @@ import numpy as np
 from ...calib.lidar import LidarTrace
 from ...calib.transform import joint_path
 from ...recon.closeup import Scan
+from ..obj_radar.export_ply import FreeScan
 
 CAM = "calib/camera_fisheye_iq1m.json"
 
@@ -36,9 +37,10 @@ def frame_times(frames_dir, t0):
     names = sorted(f for f in os.listdir(frames_dir) if f.lower().endswith((".png", ".jpg", ".jpeg")))
     sec = []
     for f in names:
-        m = re.search(r"_t(\d+(?:\.\d+)?)", f)
+        # the camera starts before the radar, so a frame's time relative to the radar can be negative
+        m = re.search(r"_t([-+]?\d+(?:\.\d+)?)", f)
         if not m:
-            raise SystemExit(f"{f}: expected a name like 000_t0030.0.png")
+            raise SystemExit(f"{f}: expected a name like 000_t+0030.0.png")
         sec.append(float(m.group(1)))
     return [os.path.join(frames_dir, f) for f in names], t0 + np.array(sec), np.array(sec)
 
@@ -51,7 +53,13 @@ def main():
     ap.add_argument("--orbit", type=float, nargs=2, required=True)
     ap.add_argument("--slice", type=float, nargs=2, default=(0.45, 1.0))
     ap.add_argument("--pedestal-radius", type=float, default=None)
+    ap.add_argument("--no-pedestal", action="store_true",
+                    help="a scene with no object to re-centre on: keep the pose and the per-scan"
+                         " ground, correct nothing, and take --centre as the origin")
     ap.add_argument("--stride", type=int, default=8, help="LiDAR scans used for the centre and ground")
+    ap.add_argument("--min-range", type=float, default=None, metavar="M",
+                    help="drop frames whose camera is nearer than this to the object centre: too close"
+                         " and the object overflows the frame and the depth has nothing to work with")
     ap.add_argument("--poses-dir", default="data/poses")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -78,29 +86,66 @@ def main():
     # --- the object frame: refined centre and the ground beside it, the same fit the LiDAR export uses
     lt = LidarTrace(a.trace)
     c_guess = np.array(a.centre)
-    radius = a.pedestal_radius or Scan(lt, L, t0 + a.orbit[0], c_guess, None, a.slice).radius
+    radius = None if a.no_pedestal else (a.pedestal_radius
+                                        or Scan(lt, L, t0 + a.orbit[0], c_guess, None, a.slice).radius)
     sel = np.flatnonzero((L["t"] >= t0 + a.orbit[0]) & (L["t"] < t0 + a.orbit[1]))[::a.stride]
     centres, grounds, fits, g_t = [], [], [], []
     for k in sel:
-        s = Scan(lt, L, L["t"][k], c_guess, radius, a.slice)
+        s = (FreeScan(lt, L, L["t"][k], c_guess) if a.no_pedestal
+             else Scan(lt, L, L["t"][k], c_guess, radius, a.slice))
         if s.fit < 0.3 or s.n_slice < 200:
             continue
-        near = s.cut(1.2 + 1.0)
+        near = (np.linalg.norm(s.xyz[:, :2], axis=1) < 12.0 if a.no_pedestal else s.cut(1.2 + 1.0))
         if near.sum() < 200:
             continue
-        g = float(np.median(s.xyz[near, 2] - s.h[near]))
+        # z - h is the ground under each point, but only for points that are ON the ground: over a
+        # bench, a wall or a tree the pair can disagree, and on an open scene with few returns the
+        # plane fit inside height_above_ground can tilt, which took the Cut's estimate to +-10 m.
+        # Restricting the median to near-ground points brings it back to the metre it should be.
+        # |h| < 0.3, not h < 0.3: a tilted plane fit gives far points large NEGATIVE h, and
+        # z - h then lands metres ABOVE the sensor. Those are exactly the points to exclude.
+        low = near & (np.abs(s.h) < 0.3)
+        g = float(np.median(s.xyz[low if low.sum() >= 50 else near, 2]
+                            - s.h[low if low.sum() >= 50 else near]))
         centres.append(s.world_xy(s.c))
-        grounds.append(float((s.T[:3, :3] @ np.r_[s.c, g] + s.T[:3, 3])[2]))
+        # g is the ground height AT THE SENSOR. Attaching it to a point at --centre and rotating
+        # that into the world is only harmless while the centre is a few metres away: on a scene it
+        # can be 30 m off, and a few degrees of rig tilt then move its z by metres. Take the ground
+        # directly under the sensor instead, which is where it was actually measured.
+        anchor = np.r_[0.0, 0.0, g] if a.no_pedestal else np.r_[s.c, g]
+        grounds.append(float((s.T[:3, :3] @ anchor + s.T[:3, 3])[2]))
         g_t.append(L["t"][k]); fits.append(s.fit)
     centres = np.array(centres); grounds = np.array(grounds); g_t = np.array(g_t)
-    c_ref, ground_z = centres.mean(0), float(np.median(grounds))
+    c_ref = np.array(a.centre) if a.no_pedestal else centres.mean(0)
+    if a.no_pedestal:
+        centres = np.tile(c_ref, (len(centres), 1))     # nothing to correct: the origin is fixed
+    ground_z = float(np.median(grounds))
     # The ground's world z drifts over the orbit (that is the odometry, not the ground), so a single
     # number would smear heights by its scatter. Give each frame the ground of its own moment.
     ground_frame = np.interp(t_unix, g_t, grounds)
+    # The same per-scan correction the LiDAR export applies. Without it the camera cloud carries the
+    # odometry's wander about the object while the LiDAR reference has had it taken out, and the two
+    # are then not being measured on equal terms: on 11/05, where the scan centres scatter 0.24 m
+    # against 11/03's 0.11, that asymmetry alone is worth several centimetres of Chamfer.
+    centre_frame = np.column_stack([np.interp(t_unix, g_t, centres[:, 0]),
+                                    np.interp(t_unix, g_t, centres[:, 1])])
     print(f"object frame from {len(fits)} scans: centre {c_ref.round(2)} (scatter {np.hypot(*centres.std(0)):.2f} m), "
-          f"pedestal radius {radius:.2f} m")
+          f"pedestal radius {radius:.2f} m" if radius else "no pedestal: --centre is the origin")
     print(f"ground world z {grounds.min():.3f}..{grounds.max():.3f} m over the orbit (median {ground_z:.3f}, "
           f"scatter {grounds.std():.3f} m) -> interpolated per frame, {ground_frame.min():.3f}..{ground_frame.max():.3f}")
+    print(f"centre per frame: scatter {np.hypot(*(centre_frame - c_ref).T).std():.3f} m about the mean, "
+          f"max {np.hypot(*(centre_frame - c_ref).T).max():.3f} m")
+
+    if a.min_range:
+        d = np.hypot(*(c2w[:, :2, 3] - c_ref).T)
+        keep = d >= a.min_range
+        print(f"--min-range {a.min_range} m: keeping {int(keep.sum())} of {len(keep)} frames "
+              f"(camera {d.min():.2f}..{d.max():.2f} m from the centre)")
+        if keep.sum() < 8:
+            raise SystemExit("too few frames left; lower --min-range")
+        paths = [p for p, k in zip(paths, keep) if k]
+        w2c, t_unix, tsec = w2c[keep], t_unix[keep], tsec[keep]
+        ground_frame, centre_frame = ground_frame[keep], centre_frame[keep]
 
     cam = json.load(open(CAM))
     K = np.array([[cam["fl_x"], 0, cam["cx"]], [0, cam["fl_y"], cam["cy"]], [0, 0, 1]])
@@ -109,7 +154,7 @@ def main():
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     np.savez(a.out, w2c=w2c, K=K, D=D, wh=np.array([cam["w"], cam["h"]]),
              frames=np.array(paths), t=t_unix, tsec=tsec,
-             c_ref=c_ref, ground_z=ground_z, ground_frame=ground_frame,
+             c_ref=c_ref, ground_z=ground_z, ground_frame=ground_frame, centre_frame=centre_frame,
              ground_t=g_t, ground_scan=grounds, pedestal_radius=radius, model=cam["camera_model"])
     print("saved", a.out)
 

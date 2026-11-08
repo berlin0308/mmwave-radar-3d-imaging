@@ -471,6 +471,50 @@ repeatable, fusing log-odds across frames will sharpen a *consistent* answer, wh
 wrong thing unless the bias is removed first.
 
 
+### RGB for the other three captures, and two bugs it exposed (2026-11-08)
+
+DA3 with the calibrated poses now runs on all four captures. `export_poses --no-pedestal` supplies the
+pose and the per-scan ground for a capture with no object to re-centre on, the same way the radar
+export already did.
+
+| Capture | DA3 points | Chamfer | DA3 → LiDAR | LiDAR → DA3 |
+|---|---|---|---|---|
+| Scotty 11/03 | 85,905 | **0.9 cm** | 0.9 cm | 0.8 cm |
+| Scotty 11/05 | 82,676 | 3.9 cm | 3.6 cm | 2.8 cm |
+| plaza loop | 85,796 | 16.0 cm | 5.3 cm | 22.9 cm |
+| the Cut | 590,621 | 61.2 cm | 124.7 cm | 13.9 cm |
+
+The two scenes are not four times harder than the object; the **comparison** degrades, in two different
+ways. On the plaza DA3's own points are still good (5.3 cm) and it simply does not cover the square —
+96 frames over 122 m is one frame every 1.3 m. On the Cut the forward distance blows up to 1.25 m
+because the reference is a 0.3–2.5 m slab within 15 m of the path, and on an open lawn DA3 reconstructs
+a great deal that the slab has no counterpart for. Neither number is a clean measure of the
+reconstruction; both are mostly measuring the reference.
+
+**Two bugs, both mine, both found by numbers that could not be true.**
+
+The first: the camera cloud was never given the per-scan re-centring the LiDAR export applies, so it
+carried the odometry's wander about the object while the reference had it removed. Not being measured
+on equal terms cost 11/03 a tenth of a centimetre and 11/05 one and a half, and it inflated the
+cross-day DA3 repeatability from 7.4 cm to 12.3. `export_poses` now interpolates the refined centre to
+each frame and `run_da3_posed` subtracts it per point, exactly as the LiDAR export does. The effect
+tracks the scatter it corrects: 11/03 scatters 0.05 m about the mean and improved 1.01 → 0.90 cm;
+11/05 scatters 0.16 m and improved 5.35 → 3.92 cm.
+
+The second was worse and only showed on the scenes. The per-scan ground is measured **at the sensor**,
+and it was being anchored at a point at `--centre` before being rotated into the world. While the
+centre is a few metres away that is harmless; on a scene it can be 30 m away, and a few degrees of rig
+tilt then move its z by metres. On the Cut it put the ground between −11.9 m and +6.6 m, a 18.5 m
+spread on a trace whose trajectory z spans 2.1 m, and 1.13 m *above* the sensor, which no ground can
+be. Anchored under the sensor instead, where it was measured, the same estimate spans 1.66 m and sits
+1.42 m below the sensor — the rig's height. The Cut's radar scenes were re-exported; the object
+captures were never affected, because there the centre is close.
+
+Worth keeping as a check: a ground estimate should sit about 1.4 m below the sensor on this rig, and
+the spread of the ground over a trace should not exceed the spread of the trajectory's own z by much.
+Both of these bugs were invisible in the figures and obvious in one printed number.
+
+
 ## A viewer for all of it (2026-11-07)
 
 `src/ext/viewer/serve.py` serves `index.html`, a three.js page (r160, vendored, so it works offline)

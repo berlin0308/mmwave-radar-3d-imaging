@@ -38,7 +38,8 @@ def main():
     video = os.path.join(a.trace, "camera", "video.avi")
     for i, kk in enumerate(k):
         sec = cam_ts[kk] - t0
-        path = os.path.join(a.out, f"{i:03d}_t{sec:06.1f}.png")
+        # %06.1f writes a negative time as -000.0, which is ambiguous; keep the sign explicit
+        path = os.path.join(a.out, f"{i:03d}_t{sec:+07.1f}.png")
         if os.path.exists(path):
             continue
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{kk / a.fps:.3f}", "-i", video,

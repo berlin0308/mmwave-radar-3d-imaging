@@ -74,6 +74,9 @@ def main():
     w2c, K, D = P["w2c"][sub], P["K"], P["D"]
     W, H = (int(x) for x in P["wh"])
     c_ref, ground_frame = P["c_ref"], P["ground_frame"][sub]
+    # per-frame object centre where export_poses supplied it, so the camera cloud gets the same
+    # jitter correction the LiDAR export applies; older npz files fall back to the one fixed centre
+    centre_frame = P["centre_frame"][sub] if "centre_frame" in P else None
     print(f"{len(paths)} frames, {W}x{H}; object centre {c_ref.round(2)}, "
           f"ground z {ground_frame.min():.3f}..{ground_frame.max():.3f} m")
 
@@ -138,8 +141,11 @@ def main():
         print("pose-free: the output is not in the world frame, so no object frame is applied")
         obj_pts = pts
     else:
-        obj_pts = np.column_stack([pts[:, 0] - c_ref[0], pts[:, 1] - c_ref[1],
+        cxy = centre_frame[src] if centre_frame is not None else c_ref[None]
+        obj_pts = np.column_stack([pts[:, 0] - cxy[:, 0], pts[:, 1] - cxy[:, 1],
                                    pts[:, 2] - ground_frame[src]])
+        if centre_frame is not None:
+            print("object frame: the centre is corrected per frame, as the LiDAR export does")
 
     os.makedirs(a.out_dir, exist_ok=True)
     np.savez_compressed(os.path.join(a.out_dir, "da3_pred.npz"), depth=depth, conf=conf,
