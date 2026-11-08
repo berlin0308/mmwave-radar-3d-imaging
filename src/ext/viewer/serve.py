@@ -90,6 +90,8 @@ SCENES = [
          subtitle="the same statue two days later, by daylight — one lap, 436°, as close as 1 m",
          pedestal_radius=0.39, height_max=2.2, spacing=2.6, grid=4.0,
          models=[
+             ("radar · GRT", "out/scotty1105_grt_rgb.ply", "#E8534E",
+              "occupancy p > 0.9; 81% camera-coloured", True, None, False),
              ("LiDAR", "out/scotty1105_lidar.ply", "#5B8DEF",
               "729 of 756 scans, fit 0.87, centres scatter 0.23 m", False, None, True),
              ("radar · CFAR", "out/scotty1105_cfar.ply", "#F2B134",
@@ -102,8 +104,10 @@ SCENES = [
          models=[
              ("LiDAR", "out/plaza_lidar_scene.ply", "#5B8DEF",
               "the 0.3–2.5 m layer within 35 m of the path", False, None, True),
+             ("radar · GRT", "out/plaza_grt_rgb.ply", "#E8534E",
+              "occupancy p > 0.9, 505 scans; 54% camera-coloured", True, None, True),
              ("radar · CFAR", "out/plaza_cfar_scene.ply", "#F2B134",
-              "static-filtered, 84% coverage, drawn flat", False, None, True),
+              "static-filtered, 84% coverage, drawn flat", False, None, False),
          ]),
     dict(key="cut",
          title="The Cut · 2026-11-03.17-07-11 · 192 m loop",

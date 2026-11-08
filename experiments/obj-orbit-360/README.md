@@ -441,6 +441,36 @@ dusk — this trace was recorded at 17:01 — so everything is blue and dark; th
 sampling. `--colour photo --frames-dir <dir of every camera frame, named by index>`.*
 
 
+### GRT reproduces itself to 1.1 cm and still sits 7 cm from the truth (2026-11-08)
+
+Berlin ran GRT over every trace of 10/29, 11/03 and 11/05 (20 traces, ~67,000 frames, 100 GB — see
+`notes/handover-2026-11-08-berlin.md`), which makes the 11/05 captures comparable on the radar side too.
+Accumulating GRT over both Scotty orbits and scoring the two against each other, exactly as the LiDAR
+pair was scored:
+
+| | Chamfer | A → B | B → A |
+|---|---|---|---|
+| LiDAR 11/03 vs LiDAR 11/05 | 0.64 cm | 0.5 cm | 0.7 cm |
+| **GRT 11/03 vs GRT 11/05** | **1.14 cm** | 1.3 cm | 1.3 cm |
+| GRT 11/03 vs its own LiDAR | 7.35 cm | 17.1 cm | 1.3 cm |
+| GRT 11/05 vs its own LiDAR | 6.67 cm | 15.3 cm | 1.4 cm |
+
+**The error is systematic, not noise.** Two independent captures — different day, different light,
+different path, one lap against two opposed, 1 m away against 2–5 m — put the model's cloud within
+1.14 cm of itself, barely worse than the LiDAR's own 0.64 cm repeatability. The same cloud is then 7 cm
+from the surface it is supposed to be on, and wrong in the same way both times.
+
+That rules out a whole class of fixes. Averaging more passes will not help, and neither will a longer
+or slower capture: the model is not scattering around the right answer, it is reproducibly placing mass
+where the object is not. Whatever produces the fog — the 14° beam written into the training label, the
+first-return-per-column reading, the threshold — is a property of the model or of how its output is
+read, and it is stable enough to be characterised and possibly corrected rather than averaged away.
+
+It also makes the log-odds fusion `GRT.md` recommends more interesting, not less: if the bias is this
+repeatable, fusing log-odds across frames will sharpen a *consistent* answer, which may be exactly the
+wrong thing unless the bias is removed first.
+
+
 ## A viewer for all of it (2026-11-07)
 
 `src/ext/viewer/serve.py` serves `index.html`, a three.js page (r160, vendored, so it works offline)
