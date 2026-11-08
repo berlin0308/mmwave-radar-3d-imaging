@@ -147,6 +147,33 @@ def main():
         w2c, t_unix, tsec = w2c[keep], t_unix[keep], tsec[keep]
         ground_frame, centre_frame = ground_frame[keep], centre_frame[keep]
 
+    # The world frame's z is the rig's z at the first LiDAR scan, not gravity. On a handheld rig
+    # aimed up at a close object that can be 20 deg out, and a cloud whose height is the world z then
+    # leans by exactly that much. The LiDAR export never notices, because its height comes from a
+    # per-scan ground fit, which is gravity-referenced by construction. Measure the true vertical from
+    # those same ground planes and hand it on, so the camera cloud can be levelled the same way.
+    ups = []
+    for k in sel[::max(1, len(sel) // 30)]:
+        xyz = lt.xyz(lt.index_at(L["t"][k]))
+        xyz = xyz[np.linalg.norm(xyz[:, :2], axis=1) > 0.5]
+        rho = np.linalg.norm(xyz[:, :2], axis=1)
+        cand = (xyz[:, 2] < -0.8) & (rho < 10)
+        if cand.sum() < 500:
+            continue
+        for _ in range(3):
+            A = np.c_[xyz[cand, :2], np.ones(int(cand.sum()))]
+            co = np.linalg.lstsq(A, xyz[cand, 2], rcond=None)[0]
+            res = xyz[:, 2] - np.c_[xyz[:, :2], np.ones(len(xyz))] @ co
+            cand = (np.abs(res) < 0.15) & (rho < 10)
+            if cand.sum() < 200:
+                break
+        n = np.array([-co[0], -co[1], 1.0]); n /= np.linalg.norm(n)
+        ups.append(L["T"][k, :3, :3] @ n)
+    up = np.mean(ups, 0) if ups else np.array([0.0, 0.0, 1.0])
+    up /= np.linalg.norm(up)
+    print(f"world vertical from the ground planes: {up.round(3)}, "
+          f"{np.degrees(np.arccos(np.clip(up[2], -1, 1))):.1f} deg off the world z axis")
+
     cam = json.load(open(CAM))
     K = np.array([[cam["fl_x"], 0, cam["cx"]], [0, cam["fl_y"], cam["cy"]], [0, 0, 1]])
     D = np.array([cam["k1"], cam["k2"], cam["k3"], cam["k4"]])
@@ -154,7 +181,7 @@ def main():
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     np.savez(a.out, w2c=w2c, K=K, D=D, wh=np.array([cam["w"], cam["h"]]),
              frames=np.array(paths), t=t_unix, tsec=tsec,
-             c_ref=c_ref, ground_z=ground_z, ground_frame=ground_frame, centre_frame=centre_frame,
+             c_ref=c_ref, ground_z=ground_z, ground_frame=ground_frame, centre_frame=centre_frame, up=up,
              ground_t=g_t, ground_scan=grounds, pedestal_radius=radius, model=cam["camera_model"])
     print("saved", a.out)
 

@@ -141,9 +141,21 @@ def main():
         print("pose-free: the output is not in the world frame, so no object frame is applied")
         obj_pts = pts
     else:
-        cxy = centre_frame[src] if centre_frame is not None else c_ref[None]
-        obj_pts = np.column_stack([pts[:, 0] - cxy[:, 0], pts[:, 1] - cxy[:, 1],
-                                   pts[:, 2] - ground_frame[src]])
+        # Level the frame: the world z is the rig's z at the first scan, not gravity, and a cloud
+        # whose height is the world z leans by exactly that angle. The origin travels with it, so
+        # the per-frame centre and ground are rotated by the same R before being subtracted.
+        cxy = centre_frame[src] if centre_frame is not None else np.tile(c_ref, (len(src), 1))
+        anchor = np.column_stack([cxy, ground_frame[src]])
+        up = P["up"] if "up" in P else np.array([0.0, 0.0, 1.0])
+        tilt = float(np.degrees(np.arccos(np.clip(up[2], -1, 1))))
+        if tilt > 0.5:
+            v = np.cross(up, [0.0, 0.0, 1.0]); c = float(np.dot(up, [0.0, 0.0, 1.0]))
+            Kx = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+            R_up = np.eye(3) + Kx + Kx @ Kx / (1 + c)
+            pts = pts @ R_up.T
+            anchor = anchor @ R_up.T
+            print(f"levelled: the world z was {tilt:.1f} deg off vertical, rotated onto gravity")
+        obj_pts = pts - anchor
         if centre_frame is not None:
             print("object frame: the centre is corrected per frame, as the LiDAR export does")
 

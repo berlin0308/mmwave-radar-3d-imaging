@@ -29,6 +29,7 @@ import argparse, json, os
 import numpy as np
 
 from ...calib.lidar import LidarTrace
+from ...recon.accumulate import height_above_ground
 from ...calib.transform import joint_path
 from ...calib.board_image import project_fisheye
 from ...recon.closeup import Scan
@@ -73,6 +74,33 @@ def sample_colour(xyz_sensor, img, R_lc, t_lc, cam, cell=4, tol=0.15):
     return rgb, got
 
 
+class FreeScan:
+    """One scan with its pose and ground, but no object to re-centre on.
+
+    `Scan` refines a centre on the object's pedestal, which is what makes an object frame possible.
+    A scene has no pedestal to fit, so --no-pedestal uses this instead: the same pose and the same
+    per-scan ground, with the centre left wherever --centre says and no correction applied."""
+
+    def __init__(self, lt, L, t_unix, c_world):
+        self.j = int(np.argmin(np.abs(L["t"] - t_unix)))
+        self.T = L["T"][self.j]
+        xyz = lt.xyz(lt.index_at(t_unix))
+        self.xyz = xyz[np.linalg.norm(xyz[:, :2], axis=1) > 0.5]
+        self.h = height_above_ground(self.xyz)
+        self.c = (self.T[:3, :3].T @ (np.r_[c_world, self.T[2, 3]] - self.T[:3, 3]))[:2]
+        self.fit, self.n_slice, self.radius = 1.0, 10 ** 9, None
+
+    def dist(self):
+        return float(np.hypot(*self.c))
+
+    def cut(self, r):
+        return np.hypot(*(self.xyz[:, :2] - self.c).T) < r
+
+    def world_xy(self, xy):
+        return xy @ self.T[:2, :2].T + self.T[:2, 3]
+
+
+
 def voxel_mean(xyz, rgb, voxel):
     """One point per occupied voxel: the centroid, with the mean colour."""
     ij = np.floor(xyz / voxel).astype(np.int64)
@@ -108,6 +136,9 @@ def main():
     ap.add_argument("--radius", type=float, default=1.2, help="cut-out radius (m)")
     ap.add_argument("--slice", type=float, nargs=2, default=(0.45, 1.0), help="pedestal slice the centre is fitted on")
     ap.add_argument("--pedestal-radius", type=float, default=None)
+    ap.add_argument("--no-pedestal", action="store_true",
+                    help="a scene with no object to re-centre on: keep the pose and the per-scan"
+                         " ground, correct nothing, and take --centre as the origin")
     ap.add_argument("--z-min", type=float, default=0.05, help="drop points below this height above ground")
     ap.add_argument("--z-max", type=float, default=None,
                     help="drop points above this height above ground; a cylinder set against a building"
@@ -132,7 +163,10 @@ def main():
     c_guess = np.array(a.centre)
 
     radius = a.pedestal_radius
-    if radius is None:
+    if a.no_pedestal:
+        radius = None
+        print("no pedestal: the world frame, shifted so --centre is the origin")
+    elif radius is None:
         radius = Scan(lt, L, t0 + a.orbit[0], c_guess, None, a.slice).radius
         print(f"pedestal radius {radius:.2f} m (free fit on the first scan)")
 
@@ -152,7 +186,8 @@ def main():
     pts, hts, fits, centres, cols = [], [], [], [], []
     n_close, n_got, n_tot = 0, 0, 0
     for j in sel:
-        s = Scan(lt, L, L["t"][j], c_guess, radius, a.slice)
+        s = (FreeScan(lt, L, L["t"][j], c_guess) if a.no_pedestal
+             else Scan(lt, L, L["t"][j], c_guess, radius, a.slice))
         if s.fit < 0.3 or s.n_slice < 200:
             continue
         cut = s.cut(a.radius) & (s.h > a.z_min)
@@ -160,12 +195,15 @@ def main():
             cut &= s.h < a.z_max
         if not cut.any():
             continue
-        pts.append((s.xyz[cut, :2] - s.c) @ s.T[:2, :2].T)      # re-centred, world orientation
+        pts.append(s.world_xy(s.xyz[cut, :2]) if a.no_pedestal          # a scene: no re-centring
+                   else (s.xyz[cut, :2] - s.c) @ s.T[:2, :2].T)         # an object: re-centred
         hts.append(s.h[cut])
         fits.append(s.fit); centres.append(s.world_xy(s.c))
         if photo:
             c = np.tile(np.array(a.no_colour, np.uint8), (int(cut.sum()), 1))
-            if s.dist() >= a.colour_min_range:
+            # the per-scan range gate guards against the projection drifting at close range, which is
+            # about the object; on a scene there is no object to be near, so it does not apply
+            if a.no_pedestal or s.dist() >= a.colour_min_range:
                 k = int(np.argmin(np.abs(cam_ts - L["t"][j])))
                 f = os.path.join(a.frames_dir, f"{k:06d}.jpg")
                 if os.path.exists(f):
@@ -181,6 +219,8 @@ def main():
         raise SystemExit("no scan passed the pedestal fit; check --centre / --pedestal-radius")
 
     xy = np.concatenate(pts); h = np.concatenate(hts); centres = np.array(centres)
+    if a.no_pedestal:
+        xy = xy - np.array(a.centre)                            # one shift, as the radar export does
     xyz = np.column_stack([xy, h])
 
     if photo:

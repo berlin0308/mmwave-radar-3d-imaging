@@ -43,36 +43,11 @@ import numpy as np
 
 from ...calib.lidar import LidarTrace
 from ...calib.transform import joint_path
-from ...recon.accumulate import height_above_ground
 from ...recon.closeup import Scan
-from ..obj_lidar.export_ply import sample_colour
+from ...grt.occupancy import GridGeometry
+from ..obj_lidar.export_ply import sample_colour, FreeScan, voxel_mean, write_ply
 
 CAM = "calib/camera_fisheye_iq1m.json"
-
-
-class FreeScan:
-    """One scan with its pose and ground, but no object to re-centre on.
-
-    `Scan` refines a centre on the object's pedestal, which is what makes an object frame possible.
-    A scene has no pedestal to fit, so --no-pedestal uses this instead: the same pose and the same
-    per-scan ground, with the centre left wherever --centre says and no correction applied."""
-
-    def __init__(self, lt, L, t_unix, c_world):
-        self.j = int(np.argmin(np.abs(L["t"] - t_unix)))
-        self.T = L["T"][self.j]
-        xyz = lt.xyz(lt.index_at(t_unix))
-        self.xyz = xyz[np.linalg.norm(xyz[:, :2], axis=1) > 0.5]
-        self.h = height_above_ground(self.xyz)
-        self.c = (self.T[:3, :3].T @ (np.r_[c_world, self.T[2, 3]] - self.T[:3, 3]))[:2]
-        self.fit, self.n_slice, self.radius = 1.0, 10 ** 9, None
-
-    def cut(self, r):
-        return np.hypot(*(self.xyz[:, :2] - self.c).T) < r
-
-    def world_xy(self, xy):
-        return xy @ self.T[:2, :2].T + self.T[:2, 3]
-from ...grt.occupancy import GridGeometry
-from ..obj_lidar.export_ply import voxel_mean, write_ply
 
 
 def first_return(occ):
