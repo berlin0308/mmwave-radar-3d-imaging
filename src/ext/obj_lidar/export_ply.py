@@ -101,6 +101,43 @@ class FreeScan:
 
 
 
+def world_up(lt, L, sel):
+    """The true vertical in the world frame, from the ground plane of a sample of scans.
+
+    The world frame's z is the rig's z at the first scan, not gravity. Aimed up at a close object
+    that can be 20 deg out, and every height measured along it is wrong by that much. The ground is
+    level, so its normal is the vertical; average it over the trace."""
+    ups = []
+    for k in sel[:: max(1, len(sel) // 30)]:
+        xyz = lt.xyz(lt.index_at(L["t"][k]))
+        xyz = xyz[np.linalg.norm(xyz[:, :2], axis=1) > 0.5]
+        rho = np.linalg.norm(xyz[:, :2], axis=1)
+        cand = (xyz[:, 2] < -0.8) & (rho < 10)
+        if cand.sum() < 500:
+            continue
+        for _ in range(3):
+            A = np.c_[xyz[cand, :2], np.ones(int(cand.sum()))]
+            co = np.linalg.lstsq(A, xyz[cand, 2], rcond=None)[0]
+            res = xyz[:, 2] - np.c_[xyz[:, :2], np.ones(len(xyz))] @ co
+            cand = (np.abs(res) < 0.15) & (rho < 10)
+            if cand.sum() < 200:
+                break
+        n = np.array([-co[0], -co[1], 1.0]); n /= np.linalg.norm(n)
+        ups.append(L["T"][k, :3, :3] @ n)
+    up = np.mean(ups, 0) if ups else np.array([0.0, 0.0, 1.0])
+    return up / np.linalg.norm(up)
+
+
+def level_rotation(up):
+    """Rotation taking `up` onto +z, so heights are measured along gravity."""
+    c = float(np.dot(up, [0.0, 0.0, 1.0]))
+    if c > 1 - 1e-9:
+        return np.eye(3), 0.0
+    v = np.cross(up, [0.0, 0.0, 1.0])
+    K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + K + K @ K / (1 + c), float(np.degrees(np.arccos(np.clip(c, -1, 1))))
+
+
 def voxel_mean(xyz, rgb, voxel):
     """One point per occupied voxel: the centroid, with the mean colour."""
     ij = np.floor(xyz / voxel).astype(np.int64)
@@ -183,6 +220,13 @@ def main():
               f"{lc['sigma']['rotvec_deg'][0]:.2f} deg / {lc['sigma']['t_m'][0] * 100:.1f} cm")
 
     sel = np.flatnonzero((L["t"] >= t0 + a.orbit[0]) & (L["t"] < t0 + a.orbit[1]))[::a.stride]
+    # Level the frame. Heights were measured perpendicular to each scan's fitted ground, which is
+    # gravity, but x and y came from the world frame's horizontal axes, which are not. The two halves
+    # of the frame disagreed by the rig's tilt at the first scan. Build the whole thing in the world
+    # and rotate it onto gravity, exactly as run_da3_posed does, so the clouds are comparable.
+    R_up, tilt = level_rotation(world_up(lt, L, sel))
+    if tilt > 0.5:
+        print(f"levelled: the world z was {tilt:.1f} deg off vertical, rotated onto gravity")
     pts, hts, fits, centres, cols = [], [], [], [], []
     n_close, n_got, n_tot = 0, 0, 0
     for j in sel:
@@ -195,9 +239,11 @@ def main():
             cut &= s.h < a.z_max
         if not cut.any():
             continue
-        pts.append(s.world_xy(s.xyz[cut, :2]) if a.no_pedestal          # a scene: no re-centring
-                   else (s.xyz[cut, :2] - s.c) @ s.T[:2, :2].T)         # an object: re-centred
-        hts.append(s.h[cut])
+        w = s.xyz[cut] @ s.T[:3, :3].T + s.T[:3, 3]                     # world, 3D
+        cw = np.array(a.centre) if a.no_pedestal else s.world_xy(s.c)   # this scan's origin, world
+        gw = float(np.median(w[:, 2] - s.h[cut]))                       # ground under these points
+        pts.append(((w - np.r_[cw, gw]) @ R_up.T)[:, :2])
+        hts.append(((w - np.r_[cw, gw]) @ R_up.T)[:, 2])
         fits.append(s.fit); centres.append(s.world_xy(s.c))
         if photo:
             c = np.tile(np.array(a.no_colour, np.uint8), (int(cut.sum()), 1))
@@ -219,8 +265,6 @@ def main():
         raise SystemExit("no scan passed the pedestal fit; check --centre / --pedestal-radius")
 
     xy = np.concatenate(pts); h = np.concatenate(hts); centres = np.array(centres)
-    if a.no_pedestal:
-        xy = xy - np.array(a.centre)                            # one shift, as the radar export does
     xyz = np.column_stack([xy, h])
 
     if photo:

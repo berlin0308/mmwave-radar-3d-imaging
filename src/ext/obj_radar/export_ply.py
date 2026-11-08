@@ -45,7 +45,8 @@ from ...calib.lidar import LidarTrace
 from ...calib.transform import joint_path
 from ...recon.closeup import Scan
 from ...grt.occupancy import GridGeometry
-from ..obj_lidar.export_ply import sample_colour, FreeScan, voxel_mean, write_ply
+from ..obj_lidar.export_ply import (sample_colour, FreeScan, voxel_mean, write_ply,
+                                    world_up, level_rotation)
 
 CAM = "calib/camera_fisheye_iq1m.json"
 
@@ -159,6 +160,10 @@ def main():
             return img
 
     sel = np.flatnonzero((L["t"] >= t0 + a.orbit[0]) & (L["t"] < t0 + a.orbit[1]))[::a.stride]
+    # the same levelling the LiDAR and camera exports apply, so all three share one gravity frame
+    R_up, tilt = level_rotation(world_up(lt, L, sel))
+    if tilt > 0.5:
+        print(f"levelled: the world z was {tilt:.1f} deg off vertical, rotated onto gravity")
     pts, hts, cols, used, n_frames = [], [], [], 0, 0
     n_got, n_tot = 0, 0
     scans = []                                   # (t, refined centre in world xy, ground z in world) per fitted scan
@@ -209,18 +214,15 @@ def main():
                 continue
             xyz = G.xyz(cells)
         h = xyz[:, 2] - ground_z
-        if a.scene:
-            w = s.world_xy(xyz[:, :2])                        # no re-centring: it is a pedestal fit
-            m = (np.hypot(*(w - s.world_xy(s.c)).T) < a.radius) & (h > a.z_min) & (h < a.z_max)
-            if not m.any():
-                continue
-            pts.append(w[m])
-        else:
-            m = (np.hypot(*(xyz[:, :2] - s.c).T) < a.radius) & (h > a.z_min) & (h < a.z_max)
-            if not m.any():
-                continue
-            pts.append((xyz[m, :2] - s.c) @ s.T[:2, :2].T)
-        hts.append(h[m])
+        m = (np.hypot(*(xyz[:, :2] - s.c).T) < a.radius) & (h > a.z_min) & (h < a.z_max)
+        if not m.any():
+            continue
+        w = xyz[m] @ s.T[:3, :3].T + s.T[:3, 3]                         # world, 3D
+        cw = np.array(a.centre) if a.no_pedestal else s.world_xy(s.c)   # this scan's origin, world
+        gw = float((s.T[:3, :3] @ np.r_[s.c, ground_z] + s.T[:3, 3])[2]) if not a.no_pedestal \
+            else float((s.T[:3, :3] @ np.r_[0.0, 0.0, ground_z] + s.T[:3, 3])[2])
+        q = (w - np.r_[cw, gw]) @ R_up.T
+        pts.append(q[:, :2]); hts.append(q[:, 2])
         if photo:
             c = np.tile(grey, (int(m.sum()), 1))
             # ts_d[k] is the radar frame these cells came from; t is the LiDAR scan that gave the
@@ -245,10 +247,12 @@ def main():
         # shift is applied once below, for every source together; applying it here as well would move
         # the cloud twice, which is what it used to do.
         rel = cf_xyz[:, :2] - s_c[j]
-        d = cf_xyz[:, :2] if a.scene else rel
         m = (np.hypot(*rel.T) < a.radius) & (h > a.z_min) & (h < a.z_max)
         n_frames = len(np.unique(rec["frame"]))
-        pts, hts = [d[m]], [h[m]]
+        # same construction as the GRT branch: world, minus this scan's origin, then levelled
+        axy = np.tile(a.centre, (int(m.sum()), 1)) if a.no_pedestal else s_c[j][m]
+        q = (cf_xyz[m] - np.column_stack([axy, s_g[j][m]])) @ R_up.T
+        pts, hts = [q[:, :2]], [q[:, 2]]
         if photo:
             sub = np.flatnonzero(m)
             c = np.tile(grey, (len(sub), 1))
@@ -279,10 +283,7 @@ def main():
 
     xy = np.concatenate(pts); h = np.concatenate(hts)
     if a.scene:
-        c_ref = (np.array(a.centre) if a.no_pedestal
-                 else np.array([r[1] for r in scans]).mean(0))    # one shift, so the object is the origin
-        xy = xy - c_ref
-        print(f"scene: world frame, shifted so the refined centre {c_ref.round(2)} is the origin")
+        print("scene: world frame, levelled, with --centre at the origin")
     xyz = np.column_stack([xy, h])
 
     if photo:

@@ -110,6 +110,10 @@ against the statue's 1.79 m.
 | RGB, DA3 pose-free + Sim3 | 46,454 | 1.47 m | 1.4 cm | 2.2 cm | 72 % / 76 % | 1.94 cm |
 | RGB, DA3 with poses, 32 frames | 50,637 | 1.70 m | 1.1 cm | 1.7 cm | 82 % / 81 % | 1.40 cm |
 | RGB, DA3 with poses, 96 frames | 79,734 | 1.73 m | 1.0 cm | 0.9 cm | 82 % / 88 % | 1.01 cm |
+
+*Superseded on 2026-11-08: all of these were measured in a frame that was not level. The corrected
+figures are in "Everything was measured in a frame that was not level" below — DA3 0.51 cm, GRT
+5.46 cm, CFAR 13.26 cm.*
 | LiDAR (reference) | 75,714 | 1.79 m | — | — | — | — |
 
 *Both directions of the nearest-point distance, on 2 cm voxels, in the band 0.25–2.2 m and within
@@ -513,6 +517,45 @@ captures were never affected, because there the centre is close.
 Worth keeping as a check: a ground estimate should sit about 1.4 m below the sensor on this rig, and
 the spread of the ground over a trace should not exceed the spread of the trajectory's own z by much.
 Both of these bugs were invisible in the figures and obvious in one printed number.
+
+
+### Everything was measured in a frame that was not level (2026-11-08)
+
+Noticed by eye in the viewer: the 11/05 camera cloud leans. Measuring the centroid drift with height
+confirmed it — the two LiDAR clouds drift +8 and +11 cm per metre, the 11/03 camera cloud +18, and the
+11/05 camera cloud **−38**, the other way and four times as far.
+
+**The world frame's z is the rig's z at the first LiDAR scan, not gravity.** Recovered from the ground
+planes, the world z is 6.3° off vertical on 11/03 and **21.7°** on 11/05, and the horizontal components
+(+0.104 and −0.356) carry the signs and sizes of the leans. The reason 11/05 is so much worse is in the
+capture, not the code: the rig is tilted a median 23° there (45° at most, and the IMU agrees), because a
+1.8 m statue seen from 1 m has to be aimed up at. The two walking captures are only 1.6 and 1.8° off.
+
+Worse, the two halves of the object frame disagreed with each other. Height came from each scan's
+fitted ground, which **is** gravity; x and y came from the world's horizontal axes, which are not. All
+three exports are now built the same way — world 3D, minus that scan's origin, rotated onto the
+vertical measured from the ground planes — so the clouds finally share one frame.
+
+Every number improves, and the ones that were worst improve most:
+
+| | before | after |
+|---|---|---|
+| DA3, 11/03 | 0.90 cm | **0.51 cm** |
+| DA3, 11/05 | 3.92 cm | **1.09 cm** |
+| GRT, 11/03 | 7.35 cm | **5.46 cm** |
+| GRT, 11/05 | 6.67 cm | **4.27 cm** |
+| CFAR, 11/03 | 13.70 cm | **13.26 cm** |
+
+The 11/05 camera reconstruction was never four times worse than 11/03's; most of that gap was the
+frame. What is left, 1.09 against 0.51 cm, is about the size of the LiDAR's own cross-day repeatability
+and no longer needs explaining away. The earlier open question about why 11/05 was so much worse is
+closed, and the earlier conclusion that drew on those numbers — that the camera had reached the floor
+of what this comparison can measure — holds more strongly, not less.
+
+Two things worth keeping. A tilt that costs 20° shows up as a lean of 40 cm per metre and is obvious in
+a viewer; it is invisible in any single number, and nothing in the pipeline complained. And a frame
+whose height and horizontal axes come from different references will look right in both halves and be
+wrong as a whole.
 
 
 ## A viewer for all of it (2026-11-07)
