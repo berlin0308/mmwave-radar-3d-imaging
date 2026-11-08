@@ -20,19 +20,34 @@ a shape. It is there as the baseline the model is supposed to beat, not as a rec
 Per scan the object's centre is refined on its pedestal exactly as the LiDAR export does, and the local
 ground comes from the LiDAR points of that instant (the GRT grid has no ground fit of its own).
 
+`--colour photo` takes the colour from the camera instead of the height, the same way the LiDAR export
+does: the points of each frame are projected into the camera image of that same instant through the
+fisheye model and the rig solve, and the pixel they land on is the colour.
+
+For GRT that is geometrically honest — the occupancy grid has 64 elevation bins and its cells are
+already in the LiDAR frame, so a cell is projected from where the model says it is. For CFAR it is not:
+those detections carry no usable elevation and are placed at the radar's own height, so the colour is
+whatever the camera sees in that direction **at radar height**, which is right for a wall and wrong for
+anything low or high. It is still worth having — it says what the radar was pointed at — but it is not
+the colour of the thing that returned the echo. Points with no colour keep `--no-colour` grey.
+
 --scene widens the cut-out and drops the per-scan re-centring, for the background layer of the viewer.
 The re-centring is what takes the odometry's jitter out of the object, but it is a correction measured
 on the pedestal: applied to something 10 m away it would move that thing by the same amount for no
 reason. So the scene is accumulated in the world frame and only shifted, once, so that the refined
 pedestal centre is the origin — the same thing `src.ext.obj_lidar.export_scene` does for the LiDAR.
 """
-import argparse, os
+import argparse, json, os
 
 import numpy as np
 
 from ...calib.lidar import LidarTrace
+from ...calib.transform import joint_path
 from ...recon.accumulate import height_above_ground
 from ...recon.closeup import Scan
+from ..obj_lidar.export_ply import sample_colour
+
+CAM = "calib/camera_fisheye_iq1m.json"
 
 
 class FreeScan:
@@ -89,6 +104,11 @@ def main():
     ap.add_argument("--z-max", type=float, default=2.6)
     ap.add_argument("--stride", type=int, default=2, help="use every n-th LiDAR scan")
     ap.add_argument("--voxel", type=float, default=0.02)
+    ap.add_argument("--colour", choices=("height", "photo"), default="height")
+    ap.add_argument("--frames-dir", default=None,
+                    help="--colour photo: dir of camera frames named <index>.jpg, index into camera/ts")
+    ap.add_argument("--no-colour", type=int, nargs=3, default=(110, 110, 115),
+                    help="--colour photo: grey for points the camera could not give a colour")
     ap.add_argument("--poses-dir", default="data/poses")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -123,8 +143,49 @@ def main():
         cf_xyz, cf_t = rec["xyz"][keep], P["t"][rec["frame"][keep]]
         print(f"CFAR {keep.sum():,} of {len(keep):,} points" + ("" if a.all_detections else " pass the static filter"))
 
+    photo = a.colour == "photo"
+    if photo:
+        if not a.frames_dir:
+            raise SystemExit("--colour photo needs --frames-dir")
+        import matplotlib.image as mpimg
+        cam = json.load(open(CAM))
+        lc = json.load(open(joint_path(a.trace)))["lidar_to_camera"]
+        R_lc, t_lc = np.array(lc["R"]), np.array(lc["t_m"])
+        cam_ts = np.fromfile(os.path.join(a.trace, "camera", "ts"), "<f8")
+        grey = np.array(a.no_colour, np.uint8)
+        # what the clocks allow, before any choice this script makes: every radar frame against its
+        # nearest camera frame. 20 Hz and 30 Hz beat with a 100 ms period, so a stride that is a
+        # multiple of 100 ms always lands on the same phase and flatters the number below.
+        _r = np.fromfile(os.path.join(a.trace, "radar", "ts"), "<f8")
+        _k = np.searchsorted(cam_ts, _r).clip(1, len(cam_ts) - 1)
+        _d = np.minimum(np.abs(cam_ts[_k] - _r), np.abs(cam_ts[_k - 1] - _r)) * 1000
+        print(f"temporal alignment, every radar frame to its nearest camera frame: "
+              f"median {np.median(_d):.1f} ms, 95th {np.percentile(_d, 95):.1f} ms, max {_d.max():.1f} ms")
+        print(f"photo colour: {len(cam_ts)} camera frames"
+              + ("" if a.source == "grt" else "; CFAR has no elevation, so the colour is sampled"
+                                              " at the radar's height, not at the target"))
+
+        dt_cam = []                              # |camera time - the radar instant the points are from|
+        _cache = {}
+
+        def frame_index(t_unix):
+            """Nearest camera frame BY TIMESTAMP. The streams start seconds apart and run at
+            different rates, so a frame number would be the wrong frame; see rig-health."""
+            k = int(np.argmin(np.abs(cam_ts - t_unix)))
+            dt_cam.append(abs(float(cam_ts[k] - t_unix)))
+            return k
+
+        def frame_by_index(k):
+            if k in _cache:
+                return _cache[k]
+            f = os.path.join(a.frames_dir, f"{k:06d}.jpg")
+            img = mpimg.imread(f) if os.path.exists(f) else None
+            _cache.clear(); _cache[k] = img      # one at a time: these are 1920x1080
+            return img
+
     sel = np.flatnonzero((L["t"] >= t0 + a.orbit[0]) & (L["t"] < t0 + a.orbit[1]))[::a.stride]
-    pts, hts, used, n_frames = [], [], 0, 0
+    pts, hts, cols, used, n_frames = [], [], [], 0, 0
+    n_got, n_tot = 0, 0
     scans = []                                   # (t, refined centre in world xy, ground z in world) per fitted scan
     for j in sel:
         t = L["t"][j]
@@ -141,7 +202,7 @@ def main():
         if near.sum() < 200:
             continue
         ground_z = float(np.median(s.xyz[near, 2] - s.h[near]))
-        scans.append((t, s.world_xy(s.c), float((s.T[:3, :3] @ np.r_[s.c, ground_z] + s.T[:3, 3])[2])))
+        scans.append((t, s.world_xy(s.c), float((s.T[:3, :3] @ np.r_[s.c, ground_z] + s.T[:3, 3])[2]), s.T))
 
         if a.source == "cfar":
             continue
@@ -174,6 +235,17 @@ def main():
                 continue
             pts.append((xyz[m, :2] - s.c) @ s.T[:2, :2].T)
         hts.append(h[m])
+        if photo:
+            c = np.tile(grey, (int(m.sum()), 1))
+            # ts_d[k] is the radar frame these cells came from; t is the LiDAR scan that gave the
+            # pose. They are within --max-dt of each other and the camera is matched to the radar.
+            img = frame_by_index(frame_index(ts_d[k]))
+            if img is not None:
+                cc, got = sample_colour(xyz[m], img, R_lc, t_lc, cam)
+                c[got] = cc[got]
+                n_got += int(got.sum())
+            n_tot += int(m.sum())
+            cols.append(c)
 
     if a.source == "cfar":
         # every detection goes to the scan nearest it in time: that scan's refined centre and ground
@@ -187,6 +259,30 @@ def main():
         m = (np.hypot(*d.T) < a.radius) & (h > a.z_min) & (h < a.z_max)
         n_frames = len(np.unique(rec["frame"]))
         pts, hts = [d[m]], [h[m]]
+        if photo:
+            sub = np.flatnonzero(m)
+            c = np.tile(grey, (len(sub), 1))
+            s_T = [r[3] for r in scans]
+            # every detection carries its own radar timestamp, so the camera frame is chosen per
+            # point, not per LiDAR scan: radar runs at 20 Hz against the LiDAR's 10, and grouping by
+            # scan would use a frame up to 50 ms stale. The pose is still the scan's, which is the
+            # best available and is what the point's world position was built from.
+            kc = np.array([frame_index(tt) for tt in cf_t[sub]])
+            order = np.argsort(kc, kind="stable")
+            for kk in np.unique(kc):
+                sel_p = order[np.searchsorted(kc[order], kk):np.searchsorted(kc[order], kk, "right")]
+                img = frame_by_index(kk)
+                if img is None:
+                    continue
+                for jj in np.unique(j[sub][sel_p]):
+                    q = sel_p[j[sub][sel_p] == jj]
+                    T = s_T[jj]
+                    xs = (cf_xyz[sub[q]] - T[:3, 3]) @ T[:3, :3]
+                    cc, got = sample_colour(xs, img, R_lc, t_lc, cam)
+                    c[q[got]] = cc[got]
+                    n_got += int(got.sum())
+            n_tot += len(sub)
+            cols = [c]
 
     if not pts:
         raise SystemExit("nothing landed on the object; check --centre, --threshold and --orbit")
@@ -199,8 +295,20 @@ def main():
         print(f"scene: world frame, shifted so the refined centre {c_ref.round(2)} is the origin")
     xyz = np.column_stack([xy, h])
 
-    import matplotlib
-    rgb = (matplotlib.colormaps["turbo"](np.clip(h / (2.5 if a.scene else 2.2), 0, 1))[:, :3] * 255).astype(np.uint8)
+    if photo:
+        rgb = np.concatenate(cols)
+        d = np.array(dt_cam)
+        print(f"photo colour: {n_got:,} of {n_tot:,} points got a pixel "
+              f"({100 * n_got / max(n_tot, 1):.0f}%)")
+        print(f"  the {len(d):,} frames actually used: median {np.median(d) * 1000:.1f} ms, "
+              f"max {d.max() * 1000:.1f} ms")
+        if np.median(d) * 1000 < 0.5 * np.median(_d):
+            print(f"  (that is better than the stream's {np.median(_d):.1f} ms only because this stride"
+                  f" is a multiple of the 100 ms beat between 20 and 30 Hz, so every sample lands on"
+                  f" the same phase — not because the clocks are tighter than they are)")
+    else:
+        import matplotlib
+        rgb = (matplotlib.colormaps["turbo"](np.clip(h / (2.5 if a.scene else 2.2), 0, 1))[:, :3] * 255).astype(np.uint8)
 
     n_raw = len(xyz)
     if a.voxel > 0:

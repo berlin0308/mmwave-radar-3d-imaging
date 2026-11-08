@@ -399,6 +399,42 @@ frames in 25,836. It is the longest trace in the dataset and the only one after 
 run on it.
 
 
+### Colouring the radar from the camera (2026-11-08)
+
+`src/ext/obj_radar/export_ply.py --colour photo` does for the radar what the LiDAR export already did:
+each frame's points are projected into the camera image of that same instant and take the pixel they
+land on. **85 %** of the GRT cells and **98 %** of the CFAR detections get one.
+
+The two are not equally honest about it. GRT's occupancy grid has 64 elevation bins and its cells are
+already in the LiDAR frame, so a cell is projected from where the model says it is. CFAR detections
+carry no usable elevation and sit at the radar's own height, so their colour is whatever the camera
+sees in that direction *at radar height* — right for a wall, wrong for anything low or high. It still
+says what the radar was pointed at; it is not the colour of the thing that returned the echo.
+
+What it mostly shows is the fog again. Where the LiDAR cloud takes colour and reads as a statue, GRT's
+takes colour and reads as a statue-coloured cloud: the pixels are sampled correctly and the points are
+still not on a surface, so the colour smears across the cut-out rather than painting anything.
+
+**Temporal alignment.** The colour is only as good as the frame it comes from, and this is the one
+place where the rig's three rates matter. Radar runs at 20 Hz, the camera at 30, the LiDAR at 10, and
+they start seconds apart, so the camera frame is chosen **by timestamp from the radar instant** — for
+GRT the dump's own `ts.npy`, for CFAR each detection's own radar time, never the LiDAR scan that
+supplied the pose and never a frame number. Across the whole trace every radar frame is within
+**8.5 ms** of a camera frame (95th 11.2, max 24.9), which is the floor the 30 Hz camera allows.
+
+One trap worth recording. The export first reported a 1.5 ms median, which is not a better clock but
+an artefact of sampling: 20 Hz and 30 Hz beat with a 100 ms period, so a stride that is a multiple of
+100 ms always lands on the same phase. The 200 ms stride used here does exactly that. The script now
+prints the stream-wide figure alongside the one for the frames it used, and says so when the stride has
+flattered it.
+
+![Radar coloured from the camera](../../figures/radar_rgb_scotty_1103.png)
+
+*The LiDAR, GRT and CFAR clouds with colour from the camera rather than from height. The palette is
+dusk — this trace was recorded at 17:01 — so everything is blue and dark; that is the scene, not the
+sampling. `--colour photo --frames-dir <dir of every camera frame, named by index>`.*
+
+
 ## A viewer for all of it (2026-11-07)
 
 `src/ext/viewer/serve.py` serves `index.html`, a three.js page (r160, vendored, so it works offline)
