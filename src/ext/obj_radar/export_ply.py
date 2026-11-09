@@ -162,6 +162,18 @@ def main():
     sel = np.flatnonzero((L["t"] >= t0 + a.orbit[0]) & (L["t"] < t0 + a.orbit[1]))[::a.stride]
     # the same levelling the LiDAR and camera exports apply, so all three share one gravity frame
     R_up, tilt = level_rotation(world_up(lt, L, sel))
+    # The cut-out belongs to the levelled frame, so it is applied after the rotation; the mask built
+    # before it is only a generous superset. Cutting first carves a cylinder about the world's tilted
+    # z and then tips it over, which on a capture with the rig aimed up removes part of the object.
+    # Same fix, same reason, as in obj_lidar.export_ply.
+    _sin_t = float(np.sin(np.radians(tilt)))
+    _pre_r = a.radius + _sin_t * max(abs(a.z_max), abs(a.z_min))
+    _pre_lo, _pre_hi = a.z_min - _sin_t * _pre_r, a.z_max + _sin_t * _pre_r
+
+    def _level_cut(q):
+        """The cut that counts, in the levelled frame: returns the keep mask for rotated points."""
+        k = (np.hypot(*q[:, :2].T) < a.radius) & (q[:, 2] > a.z_min) & (q[:, 2] < a.z_max)
+        return k
     if tilt > 0.5:
         print(f"levelled: the world z was {tilt:.1f} deg off vertical, rotated onto gravity")
     pts, hts, cols, used, n_frames = [], [], [], 0, 0
@@ -214,7 +226,7 @@ def main():
                 continue
             xyz = G.xyz(cells)
         h = xyz[:, 2] - ground_z
-        m = (np.hypot(*(xyz[:, :2] - s.c).T) < a.radius) & (h > a.z_min) & (h < a.z_max)
+        m = (np.hypot(*(xyz[:, :2] - s.c).T) < _pre_r) & (h > _pre_lo) & (h < _pre_hi)
         if not m.any():
             continue
         w = xyz[m] @ s.T[:3, :3].T + s.T[:3, 3]                         # world, 3D
@@ -222,6 +234,11 @@ def main():
         gw = float((s.T[:3, :3] @ np.r_[s.c, ground_z] + s.T[:3, 3])[2]) if not a.no_pedestal \
             else float((s.T[:3, :3] @ np.r_[0.0, 0.0, ground_z] + s.T[:3, 3])[2])
         q = (w - np.r_[cw, gw]) @ R_up.T
+        keep = _level_cut(q)
+        if not keep.any():
+            continue
+        m[m] = keep                                                     # so colour stays aligned
+        q = q[keep]
         pts.append(q[:, :2]); hts.append(q[:, 2])
         if photo:
             c = np.tile(grey, (int(m.sum()), 1))
@@ -247,11 +264,14 @@ def main():
         # shift is applied once below, for every source together; applying it here as well would move
         # the cloud twice, which is what it used to do.
         rel = cf_xyz[:, :2] - s_c[j]
-        m = (np.hypot(*rel.T) < a.radius) & (h > a.z_min) & (h < a.z_max)
+        m = (np.hypot(*rel.T) < _pre_r) & (h > _pre_lo) & (h < _pre_hi)
         n_frames = len(np.unique(rec["frame"]))
         # same construction as the GRT branch: world, minus this scan's origin, then levelled
         axy = np.tile(a.centre, (int(m.sum()), 1)) if a.no_pedestal else s_c[j][m]
         q = (cf_xyz[m] - np.column_stack([axy, s_g[j][m]])) @ R_up.T
+        keep = _level_cut(q)
+        m[m] = keep                                                     # so colour stays aligned
+        q = q[keep]
         pts, hts = [q[:, :2]], [q[:, 2]]
         if photo:
             sub = np.flatnonzero(m)

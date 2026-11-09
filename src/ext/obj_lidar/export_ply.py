@@ -227,6 +227,16 @@ def main():
     R_up, tilt = level_rotation(world_up(lt, L, sel))
     if tilt > 0.5:
         print(f"levelled: the world z was {tilt:.1f} deg off vertical, rotated onto gravity")
+    # The cut-out belongs to the levelled frame, so it has to be applied after the rotation. Cutting
+    # first carves a cylinder about the world's tilted z and then tips it over: on 11/05, where the rig
+    # is aimed up at a close statue and the correction is 21.7 deg, that sliced the top off the object
+    # (1.63 m of a 1.79 m statue) and left a nearly rotationally symmetric plinth, on which a cross-day
+    # yaw fit has nothing to lock onto. The pre-cut below is only a generous superset, to keep the
+    # per-scan work down; the cut that counts is made in the levelled frame.
+    sin_t = float(np.sin(np.radians(tilt)))
+    z_cap = a.z_max if a.z_max is not None else 5.0
+    pre_r = a.radius + sin_t * z_cap
+    pre_zlo, pre_zhi = a.z_min - sin_t * pre_r, (None if a.z_max is None else a.z_max + sin_t * pre_r)
     pts, hts, fits, centres, cols = [], [], [], [], []
     n_close, n_got, n_tot = 0, 0, 0
     for j in sel:
@@ -234,16 +244,24 @@ def main():
              else Scan(lt, L, L["t"][j], c_guess, radius, a.slice))
         if s.fit < 0.3 or s.n_slice < 200:
             continue
-        cut = s.cut(a.radius) & (s.h > a.z_min)
-        if a.z_max is not None:
-            cut &= s.h < a.z_max
+        cut = s.cut(pre_r) & (s.h > pre_zlo)
+        if pre_zhi is not None:
+            cut &= s.h < pre_zhi
         if not cut.any():
             continue
         w = s.xyz[cut] @ s.T[:3, :3].T + s.T[:3, 3]                     # world, 3D
         cw = np.array(a.centre) if a.no_pedestal else s.world_xy(s.c)   # this scan's origin, world
         gw = float(np.median(w[:, 2] - s.h[cut]))                       # ground under these points
-        pts.append(((w - np.r_[cw, gw]) @ R_up.T)[:, :2])
-        hts.append(((w - np.r_[cw, gw]) @ R_up.T)[:, 2])
+        lv = (w - np.r_[cw, gw]) @ R_up.T                               # levelled, about this scan
+        keep = (np.hypot(*lv[:, :2].T) < a.radius) & (lv[:, 2] > a.z_min)
+        if a.z_max is not None:
+            keep &= lv[:, 2] < a.z_max
+        if not keep.any():
+            continue
+        cut[cut] = keep                                                 # so colour stays aligned
+        lv = lv[keep]
+        pts.append(lv[:, :2])
+        hts.append(lv[:, 2])
         fits.append(s.fit); centres.append(s.world_xy(s.c))
         if photo:
             c = np.tile(np.array(a.no_colour, np.uint8), (int(cut.sum()), 1))

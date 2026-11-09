@@ -212,7 +212,7 @@ The main deliverable; needs section 6 first. Radar points projected into the ima
 
 ## 8. Orbits around objects
 
-*[obj-orbit-360](experiments/obj-orbit-360/README.md) · data partly recorded (10/29); poses, static-world filter, accumulation and a first close-up working (11/1); Scotty reconstructed from radar, LiDAR and camera in one object frame, with a viewer (11/7); the per-object table across car / tree / wall still pending*
+*[obj-orbit-360](experiments/obj-orbit-360/README.md) · data partly recorded (10/29); poses, static-world filter, accumulation and a first close-up working (11/1); Scotty reconstructed from radar, LiDAR and camera in one object frame, with a viewer (11/7); four captures, and the object frame found to have been tilted all along (11/8); the per-object table across car / tree / wall still pending*
 
 Session 2 orbited a Jeep (`15-49-40`, min 11–17), the Walking to the Sky sculpture (`16-12-38`, 5:30–9:40, rig often tilted up) and the Scotty statue (`16-22-36`, 2:59–3:45, partial). Session 3 went back to Scotty (`2026-11-03.17-01-12`, 30–165 s): two passes in opposite directions at 2.6 m, on which the pedestal repeats to 2 cm, and a six-turn spin (`17-18-46`) on which the odometry stays within 26° of the IMU. All long traces of that session went through the same chain as the Jeep and Scotty of 10/29, with the numbers per trace in the [log](notes/sessions/2026-11-03.md). Static radar points sit 1 cm from the LiDAR on the new orbit, and in a corridor CFAR points spread well outside the walls, probably multipath. A tree, a GHC wall and a small object with nothing behind it are still to record. Expected: the car bright from every side, the small object smeared by the 14° beam, the tree weak, the wall lit only when faced squarely.
 
@@ -233,11 +233,11 @@ any gap between them is a disagreement rather than a fit residual. The LiDAR is 
 points, 1.79 m tall.
 
 The two radar clouds fail in opposite directions. GRT's occupancy, accumulated over the orbit, covers
-the LiDAR completely — 99 % of LiDAR points have a GRT point within 5 cm — but only 22 % of its own
+the LiDAR completely — 99 % of LiDAR points have a GRT point within 5 cm — but only a third of its own
 points are that close to the LiDAR, and it fills the cut-out to its 2.6 m ceiling: a fog containing the
-object. The CFAR points are the mirror image, 94 % of them within 5 cm of a LiDAR surface and
-explaining 27 % of the object, a band at the radar's height with no shape. A score that only measures
-coverage of the reference would rank the fog first.
+object. The CFAR points are the mirror image, 96 % of them within 5 cm of a LiDAR surface and
+explaining under a quarter of the object, a band at the radar's height with no shape. A score that only
+measures coverage of the reference would rank the fog first.
 
 The camera does much better than either, once it is told where it was. Depth Anything 3 run pose-free
 needs its similarity resolved against something, and the usual shortcuts all fail (a pedestal-radius
@@ -252,11 +252,9 @@ A splat (splatfacto, the same poses, no COLMAP) trains on the same 96 frames. Ch
 estimate against the calibrated one also settled what the capture actually is: not an orbit at 2.6 m but
 two laps in opposite directions with the range wandering 1.9–4.8 m.
 
-On 11/08 the two Scotty-plaza traces of 11/05 went through the same chain, and they settle two things
-the earlier captures could not. The statue was orbited again, in daylight, on a different path; fitted
-onto the 11/03 reconstruction with the scale locked, the two agree to a **0.76 cm** symmetric Chamfer.
-That is the floor this whole comparison can measure, and it puts the camera's 1.01 cm within about
-2.5 mm of it. The other trace is a 122 m loop of the plaza that starts and ends at the same marked
+On 11/08 the two Scotty-plaza traces of 11/05 went through the same chain. The statue was orbited
+again, in daylight, on a different path, which was meant to give the comparison its own floor; that
+cross-day figure has since been withdrawn (see below). The other trace is a 122 m loop of the plaza that starts and ends at the same marked
 spot — the first closed lap in the dataset — and it closes to **0.62 m, 0.5 % of path**, with yaw to
 13° over two full turns. Four traces now also separate what drives the radar's coverage: the plaza is
 walked 1.8x faster than the 11/05 orbit for the same 84–86 %, while the open lawn of the Cut, only
@@ -268,6 +266,21 @@ how fast the rig moves; the accuracy is flat at 0–2 cm across all four.
 *Scotty from each sensor in one object frame, no fit between them: GRT, CFAR, LiDAR, DA3 with the
 calibrated poses, DA3 pose-free, and the overlays. `src/ext/viewer/` serves the same clouds as a page
 that switches between them.*
+
+The last finding of 11/08 is about the frame rather than the sensors, and it moves every number in the
+experiment. The object frame took *x* and *y* from the world's horizontal axes — the rig's orientation
+at the first LiDAR scan — and *z* from each scan's fitted ground, which is gravity. Those are not the
+same reference, and on 11/05, where the rig is tilted a median 23° to aim up at a close statue, they
+differ by **21.7°**; on 11/03 by 6.3°. Nothing in the pipeline objected, and no single distance showed
+it: it was seen by eye, as a lean, in the viewer. With all three exports rebuilt about the vertical
+recovered from the ground planes, every within-capture number improves and the worst improve most — the
+camera 0.90 → **0.52 cm** on 11/03 and 3.92 → 1.09 on 11/05, GRT 7.35 → 5.32, CFAR 13.70 → 13.31.
+The cut-out carried the same mistake one level down, being carved about the tilted axis and only then
+tipped upright, which on 11/05 took the top off the reference; it is now made in the levelled frame.
+What did not survive is the cross-capture repeatability figure, because a cylinder about a pedestal is
+not a segmentation and two captures of one object do not cut out the same thing. Comparisons within a
+capture are unaffected — the same cut is applied to both clouds — and those are what the table reports.
+`python -m src.ext.obj_score.compare` is the command behind every figure above.
 
 ---
 

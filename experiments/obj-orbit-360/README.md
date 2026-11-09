@@ -105,26 +105,36 @@ against the statue's 1.79 m.
 
 | Cloud | Points | Top | → LiDAR, median | LiDAR →, median | Within 5 cm | Symmetric trimmed Chamfer |
 |---|---|---|---|---|---|---|
-| radar, GRT p > 0.9 | 283,387 | 2.20 m | 17.1 cm | 1.3 cm | 22 % / 99 % | 7.35 cm |
-| radar, CFAR static | 5,164 | 1.58 m | 1.1 cm | 40.2 cm | 94 % / 27 % | 13.70 cm |
-| RGB, DA3 pose-free + Sim3 | 46,454 | 1.47 m | 1.4 cm | 2.2 cm | 72 % / 76 % | 1.94 cm |
-| RGB, DA3 with poses, 32 frames | 50,637 | 1.70 m | 1.1 cm | 1.7 cm | 82 % / 81 % | 1.40 cm |
-| RGB, DA3 with poses, 96 frames | 79,734 | 1.73 m | 1.0 cm | 0.9 cm | 82 % / 88 % | 1.01 cm |
-
-*Superseded on 2026-11-08: all of these were measured in a frame that was not level. The corrected
-figures are in "Everything was measured in a frame that was not level" below — DA3 0.51 cm, GRT
-5.46 cm, CFAR 13.26 cm.*
-| LiDAR (reference) | 75,714 | 1.79 m | — | — | — | — |
+| radar, GRT p > 0.9 | 282,128 | 2.60 m | 13.4 cm | 1.1 cm | 32 % / 99 % | 5.88 cm |
+| radar, CFAR static | 5,138 | 1.53 m | 1.0 cm | 36.3 cm | 96 % / 22 % | 13.31 cm |
+| RGB, DA3 with poses, 96 frames | 84,932 | 1.76 m | 0.5 cm | 0.6 cm | 99 % / 97 % | **0.52 cm** |
+| LiDAR (reference) | 105,165 | 1.80 m | — | — | — | — |
 
 *Both directions of the nearest-point distance, on 2 cm voxels, in the band 0.25–2.2 m and within
 1.2 m of the axis, so the ground is out of both clouds. The Chamfer averages the nearest 80 % of each
-direction.*
+direction. `python -m src.ext.obj_score.compare` prints exactly this table; the command is in
+Reproduce below.*
+
+These are the levelled figures with the corrected cut-out, re-measured on 2026-11-08. Everything in
+this experiment was first measured in an object frame that was not level — see "Everything was measured
+in a frame that was not level" below for what that was and what it cost (GRT 7.35 → 5.88 cm, CFAR
+13.70 → 13.31, DA3 1.01 → 0.52). The ablation tables further down are still the pre-levelling runs and
+are marked where they appear: they compare configurations against each other, all measured the same
+way, so the ordering they establish stands, but their absolute numbers are not comparable with this
+table.
+
+**This table is the 11/03 capture only.** The same measurement on 11/05 is reported below and should
+not be read as the same kind of number: once the cut is made correctly, the 1.2 m cylinder on that
+capture holds 222,768 LiDAR points reaching 2.24 m, against 105,165 reaching 1.80 m here. Most of the
+difference is not the statue. Scored against that reference GRT comes out at 1.55 cm and DA3 at 4.75 —
+the fog scoring best is the clearest possible sign that the reference has stopped being the object.
 
 The two radar rows fail in opposite ways, and neither is captured by a one-directional number. GRT
-covers the LiDAR completely — 99 % of LiDAR points have a GRT point within 5 cm — but only 22 % of its
+covers the LiDAR completely — 99 % of LiDAR points have a GRT point within 5 cm — but only 33 % of its
 own points are that close to the LiDAR: it is a fog that contains the object. CFAR is the mirror image:
-94 % of its points sit within 5 cm of a LiDAR surface, and it explains 27 % of the object. A model that
-is scored only on how well it covers the reference would rate the fog highest.
+96 % of its points sit within 5 cm of a LiDAR surface, and it explains 23 % of the object. A model that
+is scored only on how well it covers the reference would rate the fog highest. Levelling the frame
+moved both shares (22 → 33 % and 27 → 23 %) without touching the shape of the finding.
 
 ![One object from radar, LiDAR and RGB](../../figures/obj_models_scotty_1103.png)
 
@@ -189,6 +199,9 @@ anything for at all.
 | 16 frames at 504 | 1.82 cm | 1.65 m | 1.1 cm | 2.5 cm |
 | 16 frames at 1008 | 1.94 cm | 1.70 m | 1.2 cm | 2.8 cm |
 | 96 frames at 504 | **1.01 cm** | 1.73 m | 1.0 cm | **0.9 cm** |
+*Pre-levelling (2026-11-07). Every row here was measured the same way against the same
+reference, so the comparison between rows holds; the absolute figures are superseded by the
+levelled table at the top.*
 
 Undistortion is not the win, even though the lens needs it on paper: k1..k4 are small but the model is
 equidistant, so a corner lands 273 px (16 px at DA3's 504-wide working size) from where a pinhole with
@@ -230,6 +243,9 @@ role COLMAP's sparse cloud usually plays, so the chain stays camera-only.
 | 3DGS, Gaussian centres | 5,403 | 1.63 m | 1.5 cm | 4.8 cm | 73 % / 52 % | 3.20 cm |
 | 3DGS, depth rendered at the training views | 366,700 | 2.20 m | 22.2 cm | 0.8 cm | 21 % / 83 % | 9.24 cm |
 | DA3 with the same poses, 96 frames | 79,734 | 1.73 m | 1.0 cm | 0.9 cm | 82 % / 88 % | 1.01 cm |
+*Pre-levelling (2026-11-07). Every row here was measured the same way against the same
+reference, so the comparison between rows holds; the absolute figures are superseded by the
+levelled table at the top.*
 
 Neither splat row is the splat losing at reconstruction; they are two different things being measured,
 and the pair is more informative than either.
@@ -312,6 +328,12 @@ orbit of the statue, and `16-25-42`, a 122 m loop of the whole plaza. Neither ha
 chain. Both answer a question the earlier traces could not.
 
 ### Repeatability: two captures of one statue agree to 0.76 cm
+
+> **Withdrawn 2026-11-08.** This whole subsection was measured in the unlevelled frames and does not
+> survive levelling or the cut-out fix — the levelled figure is 1.09 cm with the old cut and 2.78 cm
+> with the corrected one, both fitting at yaw 180°, because the 11/05 cut-out is not a segmentation of
+> the statue. See "The same bug one level down: the cut-out". The section is kept for the method and
+> for the capture description; do not quote the 0.76 cm.
 
 `16-38-55` is a single lap, 436° about the statue, in daylight at 0.22 m/s and as close as 0.99 m —
 against 11/03's two laps in opposite directions at dusk, 1.93–4.82 m out. Different day, different
@@ -459,9 +481,13 @@ pair was scored:
 | GRT 11/03 vs its own LiDAR | 7.35 cm | 17.1 cm | 1.3 cm |
 | GRT 11/05 vs its own LiDAR | 6.67 cm | 15.3 cm | 1.4 cm |
 
+*Both numbers here are cross-day and carry the caveat above: they were measured in the unlevelled
+frames with the slanted cut. They are quoted against each other, which is the comparison that matters
+for this point, and that comparison is unaffected — but neither is an absolute repeatability figure.*
+
 **The error is systematic, not noise.** Two independent captures — different day, different light,
 different path, one lap against two opposed, 1 m away against 2–5 m — put the model's cloud within
-1.14 cm of itself, barely worse than the LiDAR's own 0.64 cm repeatability. The same cloud is then 7 cm
+1.14 cm of itself, barely worse than the LiDAR's own 0.64 cm on the same measurement. The same cloud is then 7 cm
 from the surface it is supposed to be on, and wrong in the same way both times.
 
 That rules out a whole class of fixes. Averaging more passes will not help, and neither will a longer
@@ -487,6 +513,10 @@ export already did.
 | Scotty 11/05 | 82,676 | 3.9 cm | 3.6 cm | 2.8 cm |
 | plaza loop | 85,796 | 16.0 cm | 5.3 cm | 22.9 cm |
 | the Cut | 590,621 | 61.2 cm | 124.7 cm | 13.9 cm |
+
+*Pre-levelling. The two Scotty rows were re-measured in a level frame the next day and are 0.51 and
+1.09 cm; the plaza and the Cut have not been re-scored, because on those two the number is dominated
+by the reference, as the paragraph below says.*
 
 The two scenes are not four times harder than the object; the **comparison** degrades, in two different
 ways. On the plaza DA3's own points are still good (5.3 cm) and it simply does not cover the square —
@@ -540,22 +570,54 @@ Every number improves, and the ones that were worst improve most:
 
 | | before | after |
 |---|---|---|
-| DA3, 11/03 | 0.90 cm | **0.51 cm** |
-| DA3, 11/05 | 3.92 cm | **1.09 cm** |
-| GRT, 11/03 | 7.35 cm | **5.46 cm** |
-| GRT, 11/05 | 6.67 cm | **4.27 cm** |
-| CFAR, 11/03 | 13.70 cm | **13.26 cm** |
+| DA3, 11/03 | 0.90 cm | **0.52 cm** |
+| GRT, 11/03 | 7.35 cm | **5.88 cm** |
+| CFAR, 11/03 | 13.70 cm | **13.31 cm** |
+
+*11/03 only, and with the corrected cut. The levelling alone, before the cut was fixed, gave 0.51 /
+5.46 / 13.26 on this capture and 1.09 / 4.27 / 8.63 on 11/05; the 11/05 column is left out here because
+the cut-out fix changes what that capture's cut-out contains, as the next subsection describes.*
 
 The 11/05 camera reconstruction was never four times worse than 11/03's; most of that gap was the
-frame. What is left, 1.09 against 0.51 cm, is about the size of the LiDAR's own cross-day repeatability
-and no longer needs explaining away. The earlier open question about why 11/05 was so much worse is
-closed, and the earlier conclusion that drew on those numbers — that the camera had reached the floor
-of what this comparison can measure — holds more strongly, not less.
+frame. Levelling alone took it from 3.92 to 1.09 cm, which closed the open question about why that
+capture looked so much worse. What the cut-out fix then showed is that the remaining 11/05 figure was
+never measuring only the statue either — see the next subsection.
 
 Two things worth keeping. A tilt that costs 20° shows up as a lean of 40 cm per metre and is obvious in
 a viewer; it is invisible in any single number, and nothing in the pipeline complained. And a frame
 whose height and horizontal axes come from different references will look right in both halves and be
 wrong as a whole.
+
+### The same bug one level down: the cut-out (2026-11-08)
+
+Levelling the clouds did not level the **cut**. Both exports built the mask the old way — a cylinder of
+`--radius` about the world's horizontal axes, a height band from the gravity-referenced ground — and
+only then rotated. The cut-out was therefore a cylinder tipped over by the levelling angle. At 11/03's
+6.3° that costs almost nothing. At 11/05's 21.7° it sliced the top off the object: the LiDAR reference
+there stopped at **1.63 m of a 1.79 m statue**, and what was left — plinth and cylinder, with the dog
+gone — is close to rotationally symmetric.
+
+That is what gave the cross-day fit nothing to lock onto. `src/ext/obj_lidar/export_ply.py` and
+`src/ext/obj_radar/export_ply.py` now pre-cut a generous superset, rotate, and apply the real cut in
+the levelled frame. Re-exported, the 11/03 reference goes 102,743 → 105,165 points and 1.79 → 1.80 m
+tall, and its numbers barely move (GRT 5.46 → 5.88 cm, CFAR 13.26 → 13.31, DA3 0.51 → 0.52): at 6° the
+two cuts are nearly the same cylinder. The 11/05 reference changes out of all recognition — 99,025
+points reaching 1.63 m become 222,768 reaching 2.24 — and with it every 11/05 score: GRT 4.27 → 1.55 cm,
+DA3 1.09 → 4.75. GRT is not suddenly four times better at reconstructing a statue. The reference has
+become a cloud of the statue *and its surroundings*, and a fog covers that well.
+
+**The cross-day repeatability figure does not survive any of this and is withdrawn.** It was 0.76 cm
+(and 0.64 cm in the GRT comparison below) measured in the unlevelled frames. Levelled, with the old
+slanted cut, the same fit gives 1.09 cm and settles at yaw 180°; with the corrected cut it gives
+2.78 cm, again at 180°, because the 11/05 cut-out now admits a good deal that is not the statue — at
+that capture's range the cylinder about the pedestal reaches other things. A ±2.5° search over residual
+tilt moves it by 0.03 cm, so this is not a levelling error left over.
+
+What it means is that a fixed cylinder is not a segmentation. Within one capture it is harmless,
+because the same cut is applied to both clouds being compared and the comparison is still like for
+like — every number in the table above is of that kind. Across two captures it is not, and the honest
+position is that **this experiment does not currently have a repeatability figure**. Getting one needs
+the object segmented rather than cut out, which is the open item on registering scans on the object.
 
 
 ## A viewer for all of it (2026-11-07)
@@ -630,17 +692,31 @@ not opened from disk, since ES modules and `fetch` do not work over `file://`.
 Pending for the object sweep (car, tree, wall). Expected: the car is bright from every side, the small
 metal object is smeared by the ~14° beam, the tree is weak, the wall only lights up when faced squarely.
 
-Settled for Scotty, 2026-11-07. Put in one object frame and measured against the LiDAR with no fit, the
-camera reconstructs this object to about a centimetre (1.01 cm symmetric Chamfer, 1.73 m of its 1.79 m
-height) once it is given the poses the rig already provides, while the radar does not reconstruct it at
-all: GRT contains the object in a fog that is 7.35 cm from the LiDAR on its own points, and the CFAR
-chain puts a few hundred accurate points on it and explains a quarter of it. The useful statement is
-not a single distance but the pair: the radar's two failures are opposite, and either one looks good
-under a one-directional score.
+Settled for Scotty, 2026-11-07, re-measured in a level frame 2026-11-08. Put in one object frame and
+measured against the LiDAR with no fit, the camera reconstructs this object to **half a centimetre**
+(0.52 cm symmetric Chamfer, 1.76 m of its 1.80 m height) once it is given the poses the rig already
+provides, while the radar does not reconstruct it at all: GRT contains the object in a fog that is
+13.4 cm from the LiDAR on its own points, and the CFAR chain puts a few thousand accurate points on it
+and explains under a quarter of it. The useful statement is not a single distance but the pair: the
+radar's two failures are opposite, and either one looks good under a one-directional score.
+
+How far this can be pushed is now the open question rather than a settled one: the cross-day
+repeatability that used to answer it has been withdrawn, because a fixed cylinder around a pedestal is
+not a segmentation of the object and two captures do not cut out the same thing. Establishing a real
+floor needs the object segmented, which is the open item on registering scans against the object
+itself.
 
 ## Open items
 - ~~Drift on the orbit itself is to be measured by closing a lap next time~~ — done on 2026-11-05:
   0.62 m over 121.9 m, 0.5 %, on a marked spot (the plaza loop above).
+- **No repeatability figure.** The 0.76 cm is withdrawn (see the cut-out section). A cylinder about the
+  pedestal is not a segmentation, and two captures of one object do not cut out the same thing, so
+  cross-capture scores are not like for like. This is the same open item as "register the scans on the
+  object itself" below, and it now blocks a headline number rather than only sharpening one.
+- **The 11/05 object cut-out admits things that are not the statue.** With the cut made correctly in the
+  levelled frame, the 1.2 m cylinder on that capture holds 222k points against 11/03's 105k and reaches
+  2.19 m. Nothing is wrong with the cut; the capture is simply close enough to the surroundings that a
+  cylinder cannot separate them.
 - Odometry yaw still slips ~150° over the Jeep window while standing still and spinning (785–890 s); a loop closure or the IMU as a yaw prior would fix it. The orbit itself is unaffected. A six-turn spin in a structure-rich atrium (`2026-11-03.17-18-46`) stays within 26°, so the open lot may be the cause rather than the spin.
 - Decide how to segment each object in the LiDAR layer (the Jeep is the cluster at the orbit centre)
 - The LiDAR cut-out of an object is only as sharp as the odometry's yaw; the pedestal fit fixes the position, not the rotation. Registering the scans on the object itself (ICP on the cut-out) is the next step for a crisp model.
@@ -731,6 +807,12 @@ CUDA_VISIBLE_DEVICES=1 ~/miniconda3/envs/kplanes/bin/ns-export gaussian-splat \
 ~/miniconda3/envs/kplanes/bin/ns-viewer \
     --load-config /data/christineh/gs_scotty/runs/scotty/splatfacto/objonly/config.yml \
     --viewer.websocket-port 7007 --viewer.websocket-host 127.0.0.1
+
+# the table: every cloud against the LiDAR, nothing fitted
+.venv/bin/python -m src.ext.obj_score.compare --reference out/scotty_lidar_rgb.ply \
+    "radar, GRT p > 0.9=out/scotty_radar_rgb.ply" \
+    "radar, CFAR static=out/scotty_cfar_rgb.ply" \
+    "RGB, DA3 with poses, 96 frames=out/da3_posed_n96_r504/object.ply"
 
 # the scene layers, and the figures
 .venv/bin/python -m src.ext.obj_lidar.export_scene 2026-11-03.17-01-12 --centre -13.07 -9.86 \

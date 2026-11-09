@@ -15,21 +15,38 @@ Against the LiDAR, symmetric trimmed Chamfer, no fit:
 
 | | Chamfer | → LiDAR | LiDAR → |
 |---|---|---|---|
-| radar, GRT p > 0.9 | 7.35 cm | 17.1 cm | 1.3 cm |
-| radar, CFAR static | 13.70 cm | 1.1 cm | 40.2 cm |
-| 3DGS, rendered depth | 9.24 cm | 22.2 cm | 0.8 cm |
-| RGB, DA3 + the rig's poses, 96 frames | **1.01 cm** | 1.0 cm | 0.9 cm |
+| radar, GRT p > 0.9 | 5.88 cm | 13.4 cm | 1.1 cm |
+| radar, CFAR static | 13.31 cm | 1.0 cm | 36.3 cm |
+| 3DGS, rendered depth | 9.24 cm* | 22.2 cm | 0.8 cm |
+| RGB, DA3 + the rig's poses, 96 frames | **0.52 cm** | 0.5 cm | 0.6 cm |
+
+*\* the splat row is the only one still measured in the old frame; it was not re-run. All others are
+the 11/03 capture, levelled, with the cut made in the levelled frame — see point 1.*
 | LiDAR reference | — | — | — |
 
 Four things that might change how you read your own numbers:
 
-1. **The reference's own repeatability is 0.76 cm.** Scotty orbited twice (11/03 dusk, 11/05 daylight,
-   different paths) and reconstructed independently, the two agree to 0.76 cm. Anything at or below
-   about 1 cm is at the floor of what this comparison can resolve — the camera's 1.01 cm included.
+1. **The object frame was tilted all along, and the numbers above are the corrected ones.** It took
+   *x* and *y* from the world's horizontal axes (the rig's orientation at the first LiDAR scan) and *z*
+   from each scan's fitted ground, which is gravity. Those differ by 6.3° on 11/03 and 21.7° on 11/05,
+   where the rig is aimed up at a close statue. Every within-capture number improved when all three
+   exports were rebuilt about the vertical from the ground planes, and the worst improved most. It was
+   found by eye in the viewer, as a lean; no score showed it. If you have numbers from this experiment
+   dated before 2026-11-08, they are the tilted ones.
+
+   **The 0.76 cm repeatability figure I sent earlier is withdrawn.** It was measured in the tilted
+   frames. The cut-out had the same mistake one level down — carved about the tilted axis, then tipped
+   upright — and on 11/05 that sliced the statue off at 1.63 m of its 1.79. Made correctly, the 1.2 m
+   cylinder on that capture holds 222k LiDAR points reaching 2.24 m against 11/03's 105k reaching 1.80,
+   so the two captures are not cutting out the same thing and a cross-capture score is not like for
+   like. A fixed cylinder is not a segmentation. **This experiment currently has no repeatability
+   figure**; getting one needs the object segmented, which is on the open list.
 
 2. **Both radar clouds fail in opposite directions, and a one-directional score hides it.** 99 % of
-   LiDAR points have a GRT point within 5 cm, but only 22 % of GRT's own points are that close. CFAR is
-   the mirror image at 94 % / 27 %. Scored one way, the fog wins.
+   LiDAR points have a GRT point within 5 cm, but only 32 % of GRT's own points are that close. CFAR is
+   the mirror image at 96 % / 22 %. Scored one way, the fog wins. The 11/05 capture makes the point
+   sharply: against a reference contaminated by its surroundings, GRT scores *best* of everything at
+   1.55 cm. That is a measurement of the cut-out, not of the radar.
 
 3. **GRT needed p > 0.9, not the 0.5 used for scoring,** before its cloud concentrated on the object at
    all. At 0.5 it fills the whole 1.2 m cut-out evenly. The log-odds fusion `GRT.md` recommends over a
