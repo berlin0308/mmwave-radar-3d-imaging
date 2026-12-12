@@ -115,6 +115,8 @@ No fill keeps a similar outline (all score like a constant). On a distinct one, 
 *`2026-11-05.16-34-29` at 30 s. Columns: input and LiDAR, then the four fills. Rows: 3D view in camera colours, depth (near is white, 2–10 m), statue close-up (outline orange distinct, blue similar). MAE against the LiDAR. Numbers: `dense_scotty_1105.json`, `dense_scotty_1105_take2.json`, `dense_scotty_1105_upper_bound.json` in this folder.*
 
 ## Conclusion
+Added 12/12: the least-squares solve on a blank guide keeps 65 and 64 % of the distinct outline on the two takes, against 77 and 78 % with the photo, so the 12 to 14 points are the photo's share. Frames from the day and night walks are in [night-orbit](../night-orbit/README.md).
+
 Pending: one scene only. Next are a scene with a depth edge between wide objects (Scotty in front of its wall, the Jeep in front of the car row) and the night pair.
 
 ## Open items

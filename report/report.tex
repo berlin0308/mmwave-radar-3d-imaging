@@ -283,6 +283,8 @@ Joint bilateral gives a pixel the depth of the seeds that have a similar color. 
 
 \paragraph{Day and night} I walked around the statue once before sunset (11/03) and once after dark (11/19) and ran exactly the same code. Figure~\ref{fig:daynight} shows both. The camera frame at night is almost black, while the radar's top view looks the same. The numbers are close too: 92\,\% of the kept points are within 0.5\,m in the daytime and 90\,\% at night. More points pass the static test at night (75\,\% compared with 68\,\%) because I walked more slowly, so most of the scene had a Doppler close to zero and the test could remove less.
 
+I also measured the photos on the same two walks, 45 frames from each. The median brightness drops from 93 to 8 (out of 255), and at night 91\,\% of the pixels are darker than 16. At the places where the LiDAR range steps by more than 1\,m, the median color difference across the step drops from 2.8 to 0.4 Lab units. One thing did not get worse. ORB features still match between frames 0.2\,s apart (about 370 matches on both walks), because the lit windows give enough corners. So I cannot say from this data that a camera loses track at night. What it loses is the color edges that the dense depth needs (Section~\ref{sec:outlines}).
+
 The stacked point cloud is accurate, but it still has the radar's limits. The car is a thick ring around its real outline, and all points lie in one flat plane.
 
 \begin{table}[tb]
@@ -371,7 +373,13 @@ For the pixels within 4\,px of the outline, I check whether a fill puts them on 
 
 \paragraph{At night} I repeated the test on a night take from 11/19, recorded from a spot closer to the statue (2.5\,m instead of 3.3\,m). The photo is dark except for the lit windows, and no part of the outline counts as distinct any more (0\,px with a difference of at least 15, and 277\,px below 7). Every fill keeps 48 to 52\,\% of the outline, close to the 46\,\% of a constant depth. The error above the ground is also about the same for all five fills, 1.22 to 1.30\,m (Figure~\ref{fig:stack}, top row). The radar does not depend on light (Section~\ref{sec:accum-results}), but the dark photo no longer shows where the statue ends.
 
-This test is small: one object, two takes in the daytime and one at night, and only 89 and 134 outline pixels. Still, both daytime takes gave the same result.
+\paragraph{With and without the photo} To see how much of this comes from the photo, I ran the least squares fill again with a blank image in its place. On the two daytime takes it then keeps 65 and 64\,\% of the distinct outline, compared with 77 and 78\,\% with the photo.
+
+I also ran the fills on frames from the two walks of Section~\ref{sec:accum-results}, one frame every 5\,s, which gives 26 frames per walk. On a walk the rig does not stand still, so I take the seeds from the stacked points of the frames within one second. In the daytime 29\,\% of the statue's outline is distinct. At night it is 3\,\%, and 17 of the 26 frames have no distinct pixel at all. Adding the color term to the Gaussian fill, which turns it into joint bilateral, moves the depth by 0.99\,m in the daytime and by 0.22\,m at night (medians over the frames, Figure~\ref{fig:orbitdense}). So at night the result with the photo is almost the result without it.
+
+On the walks the photo did not make the depth more accurate, even in the daytime. The error above the ground is 2.24\,m with the photo and 2.14\,m without, and the least squares fill changes by less than 0.1\,m. The fills are also worse here than on the still takes (about 2.1\,m compared with 1.1 to 1.6\,m).
+
+This test is small: one object, two still takes in the daytime and one at night with only 89 and 134 outline pixels, and two walks on different days. Still, both daytime takes gave the same result.
 
 \begin{table}[tb]
 	\caption{Share of the statue's outline that each fill keeps, for the two daytime takes. A constant depth keeps 46 to 47\,\%.}
@@ -388,6 +396,14 @@ This test is small: one object, two takes in the daytime and one at night, and o
 		\bottomrule
 	\end{tabular}
 \end{table}
+
+\begin{figure}[tb]
+	\centering
+	\fig{orbit_dense_day_night.png}
+	\Description{Two rows, daytime and night. Each row shows the photo with radar seeds and the statue's outline, the depth without the photo, the depth with the photo, the difference between them, and the LiDAR depth.}
+	\caption{Dense depth on one frame of the daytime walk (top) and of the night walk (bottom). From left to right: the photo with the radar seeds and the statue's outline (orange where it has a color edge, blue where it does not), the Gaussian fill, the joint bilateral fill, the difference between the two, and the LiDAR. Each frame is the one where the photo changes the depth by the median amount for its walk. The lit windows in the night photo are blurred because there may be people behind them.}
+	\label{fig:orbitdense}
+\end{figure}
 
 \subsection{Seven radar heights}
 \label{sec:heights}

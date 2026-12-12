@@ -1,0 +1,5399 @@
+{
+ "day": {
+  "trace": "2026-11-03.17-01-12",
+  "window": [
+   30.0,
+   165.0
+  ],
+  "summary": {
+   "frames": 26,
+   "fills": {
+    "Gaussian": {
+     "mae": 2.143812045926832,
+     "mae_object": 1.4505945358102306,
+     "outline_kept_distinct": 0.5346874766634306,
+     "outline_n_distinct": 13391,
+     "outline_kept_similar": 0.4899332719742292,
+     "outline_n_similar": 34768,
+     "outline_kept_all": 0.5023775410618991
+    },
+    "joint bilateral": {
+     "mae": 2.241293131718674,
+     "mae_object": 2.270216828984691,
+     "outline_kept_distinct": 0.6143678590097826,
+     "outline_n_distinct": 13391,
+     "outline_kept_similar": 0.5000862862402209,
+     "outline_n_similar": 34768,
+     "outline_kept_all": 0.5318632031396001
+    },
+    "least squares, blank guide": {
+     "mae": 2.120472420602545,
+     "mae_object": 3.159723479919494,
+     "outline_kept_distinct": 0.5092972892241058,
+     "outline_n_distinct": 13391,
+     "outline_kept_similar": 0.4735101242521859,
+     "outline_n_similar": 34768,
+     "outline_kept_all": 0.48346103532050083
+    },
+    "least squares": {
+     "mae": 2.1034700379635516,
+     "mae_object": 3.1949578123020075,
+     "outline_kept_distinct": 0.5319244268538571,
+     "outline_n_distinct": 13391,
+     "outline_kept_similar": 0.4737977450529222,
+     "outline_n_similar": 34768,
+     "outline_kept_all": 0.4899603397080504
+    },
+    "constant (median seed)": {
+     "mae": 2.9095084110083786,
+     "mae_object": 4.386768077081711,
+     "outline_kept_distinct": 0.4799492196251213,
+     "outline_n_distinct": 13391,
+     "outline_kept_similar": 0.46347215830648875,
+     "outline_n_similar": 34768,
+     "outline_kept_all": 0.46805373865736416
+    }
+   },
+   "seeds_median": 8.0,
+   "luma_median": 97.16666793823242,
+   "outline_px": {
+    "distinct": 1598,
+    "similar": 3919
+   },
+   "photo_changes_m": {
+    "joint bilateral": 0.9936799960763706,
+    "least squares": 0.07236016997563638
+   }
+  },
+  "frames": {
+   "36.0": {
+    "seeds": 9,
+    "frames": 40,
+    "object_px": 807,
+    "range_m": 4.987246106207538,
+    "luma": 101.33333587646484,
+    "outline_px": {
+     "distinct": 40,
+     "similar": 96
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.133564920904841,
+      "mae_object": 3.585062816842078,
+      "outline": {
+       "distinct": {
+        "n_outline": 40,
+        "n": 298,
+        "accuracy": 0.5067114093959731
+       },
+       "similar": {
+        "n_outline": 96,
+        "n": 845,
+        "accuracy": 0.4887573964497041
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.8655571199624266,
+      "mae_object": 3.5809185691088032,
+      "outline": {
+       "distinct": {
+        "n_outline": 40,
+        "n": 298,
+        "accuracy": 0.5067114093959731
+       },
+       "similar": {
+        "n_outline": 96,
+        "n": 845,
+        "accuracy": 0.4887573964497041
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.160489743792896,
+      "mae_object": 3.154427461584909,
+      "outline": {
+       "distinct": {
+        "n_outline": 40,
+        "n": 298,
+        "accuracy": 0.5134228187919463
+       },
+       "similar": {
+        "n_outline": 96,
+        "n": 845,
+        "accuracy": 0.4887573964497041
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.1325839818554577,
+      "mae_object": 3.144675821486427,
+      "outline": {
+       "distinct": {
+        "n_outline": 40,
+        "n": 298,
+        "accuracy": 0.5134228187919463
+       },
+       "similar": {
+        "n_outline": 96,
+        "n": 845,
+        "accuracy": 0.4887573964497041
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.4048724185951924,
+      "mae_object": 2.252693915987448,
+      "outline": {
+       "distinct": {
+        "n_outline": 40,
+        "n": 298,
+        "accuracy": 0.5033557046979866
+       },
+       "similar": {
+        "n_outline": 96,
+        "n": 845,
+        "accuracy": 0.4887573964497041
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.6059873665407616,
+     "least squares": 0.08836997582093963
+    }
+   },
+   "41.0": {
+    "seeds": 7,
+    "frames": 40,
+    "object_px": 1879,
+    "range_m": 3.5239973917980945,
+    "luma": 98.66667175292969,
+    "outline_px": {
+     "distinct": 37,
+     "similar": 144
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.6973493260165307,
+      "mae_object": 0.8192409117059867,
+      "outline": {
+       "distinct": {
+        "n_outline": 37,
+        "n": 312,
+        "accuracy": 0.5512820512820513
+       },
+       "similar": {
+        "n_outline": 144,
+        "n": 1277,
+        "accuracy": 0.533281127642913
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.3011532999726843,
+      "mae_object": 0.8934296271953924,
+      "outline": {
+       "distinct": {
+        "n_outline": 37,
+        "n": 312,
+        "accuracy": 0.34294871794871795
+       },
+       "similar": {
+        "n_outline": 144,
+        "n": 1277,
+        "accuracy": 0.5270164447924823
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.7273183110278196,
+      "mae_object": 1.8048058053666125,
+      "outline": {
+       "distinct": {
+        "n_outline": 37,
+        "n": 312,
+        "accuracy": 0.6314102564102564
+       },
+       "similar": {
+        "n_outline": 144,
+        "n": 1277,
+        "accuracy": 0.4988253719655442
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.6887907400027435,
+      "mae_object": 1.7769642577066043,
+      "outline": {
+       "distinct": {
+        "n_outline": 37,
+        "n": 312,
+        "accuracy": 0.6762820512820513
+       },
+       "similar": {
+        "n_outline": 144,
+        "n": 1277,
+        "accuracy": 0.4988253719655442
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.016477693119425,
+      "mae_object": 3.35738768145887,
+      "outline": {
+       "distinct": {
+        "n_outline": 37,
+        "n": 312,
+        "accuracy": 0.44871794871794873
+       },
+       "similar": {
+        "n_outline": 144,
+        "n": 1277,
+        "accuracy": 0.48707909162098667
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.9844762294402813,
+     "least squares": 0.055457110396792464
+    }
+   },
+   "46.0": {
+    "seeds": 11,
+    "frames": 40,
+    "object_px": 2916,
+    "range_m": 2.883903796462989,
+    "luma": 98.66667175292969,
+    "outline_px": {
+     "distinct": 77,
+     "similar": 143
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.6112895669949918,
+      "mae_object": 1.3503192798230303,
+      "outline": {
+       "distinct": {
+        "n_outline": 77,
+        "n": 645,
+        "accuracy": 0.5333333333333333
+       },
+       "similar": {
+        "n_outline": 143,
+        "n": 1261,
+        "accuracy": 0.4980174464710547
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.6139149982353223,
+      "mae_object": 1.5527150997108254,
+      "outline": {
+       "distinct": {
+        "n_outline": 77,
+        "n": 645,
+        "accuracy": 0.3767441860465116
+       },
+       "similar": {
+        "n_outline": 143,
+        "n": 1261,
+        "accuracy": 0.5495638382236321
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.4553331315330884,
+      "mae_object": 2.627364006155843,
+      "outline": {
+       "distinct": {
+        "n_outline": 77,
+        "n": 645,
+        "accuracy": 0.47131782945736433
+       },
+       "similar": {
+        "n_outline": 143,
+        "n": 1261,
+        "accuracy": 0.5083267248215702
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.4327121914928613,
+      "mae_object": 2.598327827020447,
+      "outline": {
+       "distinct": {
+        "n_outline": 77,
+        "n": 645,
+        "accuracy": 0.4728682170542636
+       },
+       "similar": {
+        "n_outline": 143,
+        "n": 1261,
+        "accuracy": 0.5083267248215702
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.187185406959975,
+      "mae_object": 3.5376647499900153,
+      "outline": {
+       "distinct": {
+        "n_outline": 77,
+        "n": 645,
+        "accuracy": 0.4682170542635659
+       },
+       "similar": {
+        "n_outline": 143,
+        "n": 1261,
+        "accuracy": 0.5059476605868358
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.6307775726890228,
+     "least squares": 0.05839187989232772
+    }
+   },
+   "51.0": {
+    "seeds": 8,
+    "frames": 40,
+    "object_px": 4086,
+    "range_m": 2.5265205873131196,
+    "luma": 81.33333587646484,
+    "outline_px": {
+     "distinct": 163,
+     "similar": 127
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.57915944241217,
+      "mae_object": 2.3650437783948495,
+      "outline": {
+       "distinct": {
+        "n_outline": 163,
+        "n": 1328,
+        "accuracy": 0.5760542168674698
+       },
+       "similar": {
+        "n_outline": 127,
+        "n": 1094,
+        "accuracy": 0.5338208409506399
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 3.028306933117796,
+      "mae_object": 1.2467396362400671,
+      "outline": {
+       "distinct": {
+        "n_outline": 163,
+        "n": 1328,
+        "accuracy": 0.41792168674698793
+       },
+       "similar": {
+        "n_outline": 127,
+        "n": 1094,
+        "accuracy": 0.6151736745886655
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.5548922956486413,
+      "mae_object": 4.029443802415131,
+      "outline": {
+       "distinct": {
+        "n_outline": 163,
+        "n": 1328,
+        "accuracy": 0.4796686746987952
+       },
+       "similar": {
+        "n_outline": 127,
+        "n": 1094,
+        "accuracy": 0.46617915904936014
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.532099254845427,
+      "mae_object": 3.9039497447765195,
+      "outline": {
+       "distinct": {
+        "n_outline": 163,
+        "n": 1328,
+        "accuracy": 0.5436746987951807
+       },
+       "similar": {
+        "n_outline": 127,
+        "n": 1094,
+        "accuracy": 0.4844606946983547
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 4.711549902154048,
+      "mae_object": 7.369716236902994,
+      "outline": {
+       "distinct": {
+        "n_outline": 163,
+        "n": 1328,
+        "accuracy": 0.43448795180722893
+       },
+       "similar": {
+        "n_outline": 127,
+        "n": 1094,
+        "accuracy": 0.45521023765996343
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.7924743515395933,
+     "least squares": 0.12853650096974462
+    }
+   },
+   "56.0": {
+    "seeds": 8,
+    "frames": 40,
+    "object_px": 3821,
+    "range_m": 2.5804686014845295,
+    "luma": 47.0,
+    "outline_px": {
+     "distinct": 104,
+     "similar": 169
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.8041517445606425,
+      "mae_object": 5.7445895815839245,
+      "outline": {
+       "distinct": {
+        "n_outline": 104,
+        "n": 822,
+        "accuracy": 0.5218978102189781
+       },
+       "similar": {
+        "n_outline": 169,
+        "n": 1532,
+        "accuracy": 0.44451697127937334
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.7368656165641703,
+      "mae_object": 5.884974673644536,
+      "outline": {
+       "distinct": {
+        "n_outline": 104,
+        "n": 822,
+        "accuracy": 0.6094890510948905
+       },
+       "similar": {
+        "n_outline": 169,
+        "n": 1532,
+        "accuracy": 0.44843342036553524
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 3.132736452428731,
+      "mae_object": 5.74222921073826,
+      "outline": {
+       "distinct": {
+        "n_outline": 104,
+        "n": 822,
+        "accuracy": 0.5048661800486618
+       },
+       "similar": {
+        "n_outline": 169,
+        "n": 1532,
+        "accuracy": 0.44190600522193213
+       }
+      }
+     },
+     "least squares": {
+      "mae": 3.123244964985516,
+      "mae_object": 5.731584154728847,
+      "outline": {
+       "distinct": {
+        "n_outline": 104,
+        "n": 822,
+        "accuracy": 0.5036496350364964
+       },
+       "similar": {
+        "n_outline": 169,
+        "n": 1532,
+        "accuracy": 0.44190600522193213
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 4.481140833746135,
+      "mae_object": 6.711473612277079,
+      "outline": {
+       "distinct": {
+        "n_outline": 104,
+        "n": 822,
+        "accuracy": 0.5085158150851582
+       },
+       "similar": {
+        "n_outline": 169,
+        "n": 1532,
+        "accuracy": 0.44190600522193213
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.8551428899693861,
+     "least squares": 0.02451485784237416
+    }
+   },
+   "61.0": {
+    "seeds": 10,
+    "frames": 40,
+    "object_px": 4819,
+    "range_m": 2.3188907646218317,
+    "luma": 38.0,
+    "outline_px": {
+     "distinct": 64,
+     "similar": 201
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 3.327988308931768,
+      "mae_object": 3.0208279071569026,
+      "outline": {
+       "distinct": {
+        "n_outline": 64,
+        "n": 570,
+        "accuracy": 0.5543859649122806
+       },
+       "similar": {
+        "n_outline": 201,
+        "n": 1790,
+        "accuracy": 0.4731843575418994
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.9946815290849873,
+      "mae_object": 2.2865134064936963,
+      "outline": {
+       "distinct": {
+        "n_outline": 64,
+        "n": 570,
+        "accuracy": 0.7070175438596491
+       },
+       "similar": {
+        "n_outline": 201,
+        "n": 1790,
+        "accuracy": 0.4910614525139665
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 4.004624376468559,
+      "mae_object": 4.45362261568758,
+      "outline": {
+       "distinct": {
+        "n_outline": 64,
+        "n": 570,
+        "accuracy": 0.43157894736842106
+       },
+       "similar": {
+        "n_outline": 201,
+        "n": 1790,
+        "accuracy": 0.4346368715083799
+       }
+      }
+     },
+     "least squares": {
+      "mae": 4.004561187436713,
+      "mae_object": 4.403749604915125,
+      "outline": {
+       "distinct": {
+        "n_outline": 64,
+        "n": 570,
+        "accuracy": 0.4263157894736842
+       },
+       "similar": {
+        "n_outline": 201,
+        "n": 1790,
+        "accuracy": 0.4346368715083799
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 5.766956569534515,
+      "mae_object": 7.913197003213508,
+      "outline": {
+       "distinct": {
+        "n_outline": 64,
+        "n": 570,
+        "accuracy": 0.4631578947368421
+       },
+       "similar": {
+        "n_outline": 201,
+        "n": 1790,
+        "accuracy": 0.4329608938547486
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.6494890992110467,
+     "least squares": 0.07175722089656665
+    }
+   },
+   "66.0": {
+    "seeds": 12,
+    "frames": 40,
+    "object_px": 5793,
+    "range_m": 1.922826221719003,
+    "luma": 32.66666793823242,
+    "outline_px": {
+     "distinct": 2,
+     "similar": 202
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 3.1742411289278882,
+      "mae_object": 2.6985238554318847,
+      "outline": {
+       "distinct": {
+        "n_outline": 2,
+        "n": 15,
+        "accuracy": 0.26666666666666666
+       },
+       "similar": {
+        "n_outline": 202,
+        "n": 1816,
+        "accuracy": 0.460352422907489
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.754681416085726,
+      "mae_object": 1.9599972555756298,
+      "outline": {
+       "distinct": {
+        "n_outline": 2,
+        "n": 15,
+        "accuracy": 0.9333333333333333
+       },
+       "similar": {
+        "n_outline": 202,
+        "n": 1816,
+        "accuracy": 0.5914096916299559
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 4.428754012696168,
+      "mae_object": 4.797838262187157,
+      "outline": {
+       "distinct": {
+        "n_outline": 2,
+        "n": 15,
+        "accuracy": 0.3333333333333333
+       },
+       "similar": {
+        "n_outline": 202,
+        "n": 1816,
+        "accuracy": 0.45870044052863435
+       }
+      }
+     },
+     "least squares": {
+      "mae": 4.3804297490622846,
+      "mae_object": 4.705350802472445,
+      "outline": {
+       "distinct": {
+        "n_outline": 2,
+        "n": 15,
+        "accuracy": 0.26666666666666666
+       },
+       "similar": {
+        "n_outline": 202,
+        "n": 1816,
+        "accuracy": 0.45980176211453744
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 4.91121755511821,
+      "mae_object": 6.572808597061949,
+      "outline": {
+       "distinct": {
+        "n_outline": 2,
+        "n": 15,
+        "accuracy": 0.26666666666666666
+       },
+       "similar": {
+        "n_outline": 202,
+        "n": 1816,
+        "accuracy": 0.45209251101321585
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.0923855260864221,
+     "least squares": 0.07296311905470611
+    }
+   },
+   "71.0": {
+    "seeds": 7,
+    "frames": 40,
+    "object_px": 5053,
+    "range_m": 1.9303298693087982,
+    "luma": 32.333335876464844,
+    "outline_px": {
+     "distinct": 1,
+     "similar": 275
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.8494734940403075,
+      "mae_object": 4.962402468355518,
+      "outline": {
+       "distinct": {
+        "n_outline": 1,
+        "n": 16,
+        "accuracy": 0.0625
+       },
+       "similar": {
+        "n_outline": 275,
+        "n": 2446,
+        "accuracy": 0.48691741618969747
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.479831269218031,
+      "mae_object": 3.970006024493271,
+      "outline": {
+       "distinct": {
+        "n_outline": 1,
+        "n": 16,
+        "accuracy": 0.9375
+       },
+       "similar": {
+        "n_outline": 275,
+        "n": 2446,
+        "accuracy": 0.45748160261651677
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 3.709088619573332,
+      "mae_object": 6.527782259438935,
+      "outline": {
+       "distinct": {
+        "n_outline": 1,
+        "n": 16,
+        "accuracy": 0.0625
+       },
+       "similar": {
+        "n_outline": 275,
+        "n": 2446,
+        "accuracy": 0.4987735077677841
+       }
+      }
+     },
+     "least squares": {
+      "mae": 3.629327346648711,
+      "mae_object": 6.40141365740236,
+      "outline": {
+       "distinct": {
+        "n_outline": 1,
+        "n": 16,
+        "accuracy": 0.0625
+       },
+       "similar": {
+        "n_outline": 275,
+        "n": 2446,
+        "accuracy": 0.4963205233033524
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 4.924496535971344,
+      "mae_object": 7.219292289154258,
+      "outline": {
+       "distinct": {
+        "n_outline": 1,
+        "n": 16,
+        "accuracy": 0.0625
+       },
+       "similar": {
+        "n_outline": 275,
+        "n": 2446,
+        "accuracy": 0.464022894521668
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.3062625791305529,
+     "least squares": 0.1316280129640744
+    }
+   },
+   "76.0": {
+    "seeds": 7,
+    "frames": 40,
+    "object_px": 4600,
+    "range_m": 2.272560872523007,
+    "luma": 51.0,
+    "outline_px": {
+     "distinct": 9,
+     "similar": 291
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.1540591709488233,
+      "mae_object": 3.9551591669029618,
+      "outline": {
+       "distinct": {
+        "n_outline": 9,
+        "n": 77,
+        "accuracy": 0.38961038961038963
+       },
+       "similar": {
+        "n_outline": 291,
+        "n": 2537,
+        "accuracy": 0.4773354355538037
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.1814329634646636,
+      "mae_object": 4.64585971829861,
+      "outline": {
+       "distinct": {
+        "n_outline": 9,
+        "n": 77,
+        "accuracy": 0.6753246753246753
+       },
+       "similar": {
+        "n_outline": 291,
+        "n": 2537,
+        "accuracy": 0.49073709105242413
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 3.17322837521549,
+      "mae_object": 6.503491237940663,
+      "outline": {
+       "distinct": {
+        "n_outline": 9,
+        "n": 77,
+        "accuracy": 0.4675324675324675
+       },
+       "similar": {
+        "n_outline": 291,
+        "n": 2537,
+        "accuracy": 0.5001970831690974
+       }
+      }
+     },
+     "least squares": {
+      "mae": 3.1137949401314144,
+      "mae_object": 6.486416510928867,
+      "outline": {
+       "distinct": {
+        "n_outline": 9,
+        "n": 77,
+        "accuracy": 0.4675324675324675
+       },
+       "similar": {
+        "n_outline": 291,
+        "n": 2537,
+        "accuracy": 0.5005912495072921
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 7.273965195126953,
+      "mae_object": 10.064736943002787,
+      "outline": {
+       "distinct": {
+        "n_outline": 9,
+        "n": 77,
+        "accuracy": 0.4675324675324675
+       },
+       "similar": {
+        "n_outline": 291,
+        "n": 2537,
+        "accuracy": 0.45683878596767835
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.0756356646181946,
+     "least squares": 0.07137981457253703
+    }
+   },
+   "81.0": {
+    "seeds": 9,
+    "frames": 40,
+    "object_px": 1723,
+    "range_m": 2.8774716281144053,
+    "luma": 98.66667175292969,
+    "outline_px": {
+     "distinct": 42,
+     "similar": 56
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.3525279832381556,
+      "mae_object": 1.575721114135911,
+      "outline": {
+       "distinct": {
+        "n_outline": 42,
+        "n": 355,
+        "accuracy": 0.5774647887323944
+       },
+       "similar": {
+        "n_outline": 56,
+        "n": 525,
+        "accuracy": 0.5923809523809523
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.329943722311969,
+      "mae_object": 2.7992570440396825,
+      "outline": {
+       "distinct": {
+        "n_outline": 42,
+        "n": 355,
+        "accuracy": 0.7605633802816901
+       },
+       "similar": {
+        "n_outline": 56,
+        "n": 525,
+        "accuracy": 0.4685714285714286
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.165001258456742,
+      "mae_object": 3.5551252021758333,
+      "outline": {
+       "distinct": {
+        "n_outline": 42,
+        "n": 355,
+        "accuracy": 0.5126760563380282
+       },
+       "similar": {
+        "n_outline": 56,
+        "n": 525,
+        "accuracy": 0.4685714285714286
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.1270462637057497,
+      "mae_object": 3.6512897278445404,
+      "outline": {
+       "distinct": {
+        "n_outline": 42,
+        "n": 355,
+        "accuracy": 0.5267605633802817
+       },
+       "similar": {
+        "n_outline": 56,
+        "n": 525,
+        "accuracy": 0.4685714285714286
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 3.0555903415729637,
+      "mae_object": 4.860573809317134,
+      "outline": {
+       "distinct": {
+        "n_outline": 42,
+        "n": 355,
+        "accuracy": 0.49577464788732395
+       },
+       "similar": {
+        "n_outline": 56,
+        "n": 525,
+        "accuracy": 0.4533333333333333
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.3982723158737038,
+     "least squares": 0.09707766190245794
+    }
+   },
+   "86.0": {
+    "seeds": 8,
+    "frames": 40,
+    "object_px": 1251,
+    "range_m": 3.346190207550632,
+    "luma": 93.33333587646484,
+    "outline_px": {
+     "distinct": 56,
+     "similar": 27
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.28680029431098,
+      "mae_object": 1.8047581120064902,
+      "outline": {
+       "distinct": {
+        "n_outline": 56,
+        "n": 483,
+        "accuracy": 0.4824016563146998
+       },
+       "similar": {
+        "n_outline": 27,
+        "n": 277,
+        "accuracy": 0.5342960288808665
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.965175647300039,
+      "mae_object": 2.4080060434976773,
+      "outline": {
+       "distinct": {
+        "n_outline": 56,
+        "n": 483,
+        "accuracy": 0.32712215320910976
+       },
+       "similar": {
+        "n_outline": 27,
+        "n": 277,
+        "accuracy": 0.48375451263537905
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.4411129813738315,
+      "mae_object": 3.6918411201476804,
+      "outline": {
+       "distinct": {
+        "n_outline": 56,
+        "n": 483,
+        "accuracy": 0.46790890269151136
+       },
+       "similar": {
+        "n_outline": 27,
+        "n": 277,
+        "accuracy": 0.4584837545126354
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.39694533297075,
+      "mae_object": 3.7240561015298383,
+      "outline": {
+       "distinct": {
+        "n_outline": 56,
+        "n": 483,
+        "accuracy": 0.4865424430641822
+       },
+       "similar": {
+        "n_outline": 27,
+        "n": 277,
+        "accuracy": 0.4584837545126354
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.7013138076266747,
+      "mae_object": 3.693286214311875,
+      "outline": {
+       "distinct": {
+        "n_outline": 56,
+        "n": 483,
+        "accuracy": 0.484472049689441
+       },
+       "similar": {
+        "n_outline": 27,
+        "n": 277,
+        "accuracy": 0.4584837545126354
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.2055269619207405,
+     "least squares": 0.15510914383324095
+    }
+   },
+   "91.0": {
+    "seeds": 6,
+    "frames": 40,
+    "object_px": 3153,
+    "range_m": 2.007586179466028,
+    "luma": 98.0,
+    "outline_px": {
+     "distinct": 85,
+     "similar": 145
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.0353719815914464,
+      "mae_object": 0.8498149263461049,
+      "outline": {
+       "distinct": {
+        "n_outline": 85,
+        "n": 697,
+        "accuracy": 0.5954088952654233
+       },
+       "similar": {
+        "n_outline": 145,
+        "n": 1314,
+        "accuracy": 0.5060882800608828
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 0.7808970683777859,
+      "mae_object": 1.6611574049243643,
+      "outline": {
+       "distinct": {
+        "n_outline": 85,
+        "n": 697,
+        "accuracy": 0.8479196556671449
+       },
+       "similar": {
+        "n_outline": 145,
+        "n": 1314,
+        "accuracy": 0.528158295281583
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.0390401992801765,
+      "mae_object": 1.971362431364492,
+      "outline": {
+       "distinct": {
+        "n_outline": 85,
+        "n": 697,
+        "accuracy": 0.6384505021520803
+       },
+       "similar": {
+        "n_outline": 145,
+        "n": 1314,
+        "accuracy": 0.4771689497716895
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.0084709064828845,
+      "mae_object": 1.989116472044153,
+      "outline": {
+       "distinct": {
+        "n_outline": 85,
+        "n": 697,
+        "accuracy": 0.6628407460545194
+       },
+       "similar": {
+        "n_outline": 145,
+        "n": 1314,
+        "accuracy": 0.4779299847792998
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 1.120523166962051,
+      "mae_object": 2.934530880887254,
+      "outline": {
+       "distinct": {
+        "n_outline": 85,
+        "n": 697,
+        "accuracy": 0.460545193687231
+       },
+       "similar": {
+        "n_outline": 145,
+        "n": 1314,
+        "accuracy": 0.4672754946727549
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.6699208665879406,
+     "least squares": 0.056333388463335306
+    }
+   },
+   "96.0": {
+    "seeds": 5,
+    "frames": 40,
+    "object_px": 2499,
+    "range_m": 2.1739503846936574,
+    "luma": 107.0,
+    "outline_px": {
+     "distinct": 146,
+     "similar": 120
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.4049654831348755,
+      "mae_object": 0.6289961876956599,
+      "outline": {
+       "distinct": {
+        "n_outline": 146,
+        "n": 1244,
+        "accuracy": 0.5393890675241158
+       },
+       "similar": {
+        "n_outline": 120,
+        "n": 1096,
+        "accuracy": 0.5054744525547445
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.1871170589594005,
+      "mae_object": 1.8711548677152374,
+      "outline": {
+       "distinct": {
+        "n_outline": 146,
+        "n": 1244,
+        "accuracy": 0.7821543408360129
+       },
+       "similar": {
+        "n_outline": 120,
+        "n": 1096,
+        "accuracy": 0.5136861313868614
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.2223799830440243,
+      "mae_object": 2.3841148805626196,
+      "outline": {
+       "distinct": {
+        "n_outline": 146,
+        "n": 1244,
+        "accuracy": 0.48231511254019294
+       },
+       "similar": {
+        "n_outline": 120,
+        "n": 1096,
+        "accuracy": 0.4406934306569343
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.2101003645061537,
+      "mae_object": 2.3884574610061966,
+      "outline": {
+       "distinct": {
+        "n_outline": 146,
+        "n": 1244,
+        "accuracy": 0.5152733118971061
+       },
+       "similar": {
+        "n_outline": 120,
+        "n": 1096,
+        "accuracy": 0.4406934306569343
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 1.0738552490097877,
+      "mae_object": 3.340689196596198,
+      "outline": {
+       "distinct": {
+        "n_outline": 146,
+        "n": 1244,
+        "accuracy": 0.46061093247588425
+       },
+       "similar": {
+        "n_outline": 120,
+        "n": 1096,
+        "accuracy": 0.46806569343065696
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.6294002890627732,
+     "least squares": 0.06561461053713823
+    }
+   },
+   "101.0": {
+    "seeds": 8,
+    "frames": 40,
+    "object_px": 1466,
+    "range_m": 2.6287258512797256,
+    "luma": 106.0,
+    "outline_px": {
+     "distinct": 45,
+     "similar": 108
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.4508165426281567,
+      "mae_object": 0.12892088090854553,
+      "outline": {
+       "distinct": {
+        "n_outline": 45,
+        "n": 364,
+        "accuracy": 0.48626373626373626
+       },
+       "similar": {
+        "n_outline": 108,
+        "n": 938,
+        "accuracy": 0.5170575692963753
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.143730082683565,
+      "mae_object": 0.27592459112915857,
+      "outline": {
+       "distinct": {
+        "n_outline": 45,
+        "n": 364,
+        "accuracy": 0.5
+       },
+       "similar": {
+        "n_outline": 108,
+        "n": 938,
+        "accuracy": 0.5298507462686567
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.4506212524598492,
+      "mae_object": 2.27150444018268,
+      "outline": {
+       "distinct": {
+        "n_outline": 45,
+        "n": 364,
+        "accuracy": 0.5274725274725275
+       },
+       "similar": {
+        "n_outline": 108,
+        "n": 938,
+        "accuracy": 0.5010660980810234
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.4340926783130528,
+      "mae_object": 2.273944769113722,
+      "outline": {
+       "distinct": {
+        "n_outline": 45,
+        "n": 364,
+        "accuracy": 0.521978021978022
+       },
+       "similar": {
+        "n_outline": 108,
+        "n": 938,
+        "accuracy": 0.5149253731343284
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 1.7536560634612974,
+      "mae_object": 2.928359108350158,
+      "outline": {
+       "distinct": {
+        "n_outline": 45,
+        "n": 364,
+        "accuracy": 0.5631868131868132
+       },
+       "similar": {
+        "n_outline": 108,
+        "n": 938,
+        "accuracy": 0.46375266524520253
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.4483748960205003,
+     "least squares": 0.03727703964962718
+    }
+   },
+   "106.0": {
+    "seeds": 6,
+    "frames": 40,
+    "object_px": 832,
+    "range_m": 3.696831304294027,
+    "luma": 101.66667175292969,
+    "outline_px": {
+     "distinct": 46,
+     "similar": 78
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.6827141166638322,
+      "mae_object": 1.2925479151161068,
+      "outline": {
+       "distinct": {
+        "n_outline": 46,
+        "n": 387,
+        "accuracy": 0.5142118863049095
+       },
+       "similar": {
+        "n_outline": 78,
+        "n": 714,
+        "accuracy": 0.49299719887955185
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.1287460861838865,
+      "mae_object": 1.452783517123392,
+      "outline": {
+       "distinct": {
+        "n_outline": 46,
+        "n": 387,
+        "accuracy": 0.772609819121447
+       },
+       "similar": {
+        "n_outline": 78,
+        "n": 714,
+        "accuracy": 0.453781512605042
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.5967266456943296,
+      "mae_object": 2.2739601964814726,
+      "outline": {
+       "distinct": {
+        "n_outline": 46,
+        "n": 387,
+        "accuracy": 0.330749354005168
+       },
+       "similar": {
+        "n_outline": 78,
+        "n": 714,
+        "accuracy": 0.47759103641456585
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.5521514124705351,
+      "mae_object": 2.2309101009991847,
+      "outline": {
+       "distinct": {
+        "n_outline": 46,
+        "n": 387,
+        "accuracy": 0.4289405684754522
+       },
+       "similar": {
+        "n_outline": 78,
+        "n": 714,
+        "accuracy": 0.49719887955182074
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.7015038195126904,
+      "mae_object": 1.04813311852979,
+      "outline": {
+       "distinct": {
+        "n_outline": 46,
+        "n": 387,
+        "accuracy": 0.5142118863049095
+       },
+       "similar": {
+        "n_outline": 78,
+        "n": 714,
+        "accuracy": 0.5196078431372549
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.7548153976399384,
+     "least squares": 0.08861068331127109
+    }
+   },
+   "111.0": {
+    "seeds": 6,
+    "frames": 40,
+    "object_px": 1077,
+    "range_m": 3.433477518412191,
+    "luma": 102.0,
+    "outline_px": {
+     "distinct": 76,
+     "similar": 70
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.6274011795512973,
+      "mae_object": 0.9029638868571488,
+      "outline": {
+       "distinct": {
+        "n_outline": 76,
+        "n": 647,
+        "accuracy": 0.5440494590417311
+       },
+       "similar": {
+        "n_outline": 70,
+        "n": 646,
+        "accuracy": 0.49226006191950467
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.982587514453021,
+      "mae_object": 1.1494197614293282,
+      "outline": {
+       "distinct": {
+        "n_outline": 76,
+        "n": 647,
+        "accuracy": 0.15146831530139104
+       },
+       "similar": {
+        "n_outline": 70,
+        "n": 646,
+        "accuracy": 0.46439628482972134
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.2731988888180885,
+      "mae_object": 1.9507522124597005,
+      "outline": {
+       "distinct": {
+        "n_outline": 76,
+        "n": 647,
+        "accuracy": 0.5440494590417311
+       },
+       "similar": {
+        "n_outline": 70,
+        "n": 646,
+        "accuracy": 0.456656346749226
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.2483348560529242,
+      "mae_object": 1.9898338719750988,
+      "outline": {
+       "distinct": {
+        "n_outline": 76,
+        "n": 647,
+        "accuracy": 0.5641421947449768
+       },
+       "similar": {
+        "n_outline": 70,
+        "n": 646,
+        "accuracy": 0.456656346749226
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 1.2308255592083055,
+      "mae_object": 2.943532844246159,
+      "outline": {
+       "distinct": {
+        "n_outline": 76,
+        "n": 647,
+        "accuracy": 0.4559505409582689
+       },
+       "similar": {
+        "n_outline": 70,
+        "n": 646,
+        "accuracy": 0.4907120743034056
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.8998292181638884,
+     "least squares": 0.054632032700905615
+    }
+   },
+   "116.0": {
+    "seeds": 6,
+    "frames": 40,
+    "object_px": 1206,
+    "range_m": 3.2860905466841843,
+    "luma": 102.66667175292969,
+    "outline_px": {
+     "distinct": 81,
+     "similar": 75
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.3311500374463139,
+      "mae_object": 0.8972540040727991,
+      "outline": {
+       "distinct": {
+        "n_outline": 81,
+        "n": 679,
+        "accuracy": 0.5198821796759941
+       },
+       "similar": {
+        "n_outline": 75,
+        "n": 705,
+        "accuracy": 0.5092198581560283
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.1065276369341812,
+      "mae_object": 2.253920251475686,
+      "outline": {
+       "distinct": {
+        "n_outline": 81,
+        "n": 679,
+        "accuracy": 0.8247422680412371
+       },
+       "similar": {
+        "n_outline": 75,
+        "n": 705,
+        "accuracy": 0.5092198581560283
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.3697831662538826,
+      "mae_object": 1.6684723803704375,
+      "outline": {
+       "distinct": {
+        "n_outline": 81,
+        "n": 679,
+        "accuracy": 0.5257731958762887
+       },
+       "similar": {
+        "n_outline": 75,
+        "n": 705,
+        "accuracy": 0.4879432624113475
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.3750085285118487,
+      "mae_object": 1.6812207778748434,
+      "outline": {
+       "distinct": {
+        "n_outline": 81,
+        "n": 679,
+        "accuracy": 0.5478645066273933
+       },
+       "similar": {
+        "n_outline": 75,
+        "n": 705,
+        "accuracy": 0.48652482269503544
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 1.2716998738191243,
+      "mae_object": 2.4986598873657164,
+      "outline": {
+       "distinct": {
+        "n_outline": 81,
+        "n": 679,
+        "accuracy": 0.4801178203240059
+       },
+       "similar": {
+        "n_outline": 75,
+        "n": 705,
+        "accuracy": 0.4581560283687943
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.4600555516326427,
+     "least squares": 0.03288798175261874
+    }
+   },
+   "121.0": {
+    "seeds": 4,
+    "frames": 40,
+    "object_px": 4857,
+    "range_m": 2.054916617052909,
+    "luma": 99.66667175292969,
+    "outline_px": {
+     "distinct": 112,
+     "similar": 246
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 0.957864069632286,
+      "mae_object": 1.5508697917974306,
+      "outline": {
+       "distinct": {
+        "n_outline": 112,
+        "n": 939,
+        "accuracy": 0.503727369542066
+       },
+       "similar": {
+        "n_outline": 246,
+        "n": 2133,
+        "accuracy": 0.4964838255977497
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 0.9981783210314646,
+      "mae_object": 3.000869330918291,
+      "outline": {
+       "distinct": {
+        "n_outline": 112,
+        "n": 939,
+        "accuracy": 0.6336528221512248
+       },
+       "similar": {
+        "n_outline": 246,
+        "n": 2133,
+        "accuracy": 0.46788560712611343
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.0014692875393543,
+      "mae_object": 2.1536037732203064,
+      "outline": {
+       "distinct": {
+        "n_outline": 112,
+        "n": 939,
+        "accuracy": 0.5548455804046858
+       },
+       "similar": {
+        "n_outline": 246,
+        "n": 2133,
+        "accuracy": 0.48476324425691514
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.007355129646499,
+      "mae_object": 2.255656361310166,
+      "outline": {
+       "distinct": {
+        "n_outline": 112,
+        "n": 939,
+        "accuracy": 0.6368477103301384
+       },
+       "similar": {
+        "n_outline": 246,
+        "n": 2133,
+        "accuracy": 0.4716361931551805
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 1.1768285489748818,
+      "mae_object": 3.046358796411258,
+      "outline": {
+       "distinct": {
+        "n_outline": 112,
+        "n": 939,
+        "accuracy": 0.5133120340788072
+       },
+       "similar": {
+        "n_outline": 246,
+        "n": 2133,
+        "accuracy": 0.44960150023441164
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.4970453004061776,
+     "least squares": 0.05144366995871946
+    }
+   },
+   "126.0": {
+    "seeds": 9,
+    "frames": 40,
+    "object_px": 1794,
+    "range_m": 2.8088057902876193,
+    "luma": 96.33333587646484,
+    "outline_px": {
+     "distinct": 73,
+     "similar": 33
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.3961764001742127,
+      "mae_object": 0.6008944092515909,
+      "outline": {
+       "distinct": {
+        "n_outline": 73,
+        "n": 634,
+        "accuracy": 0.5394321766561514
+       },
+       "similar": {
+        "n_outline": 33,
+        "n": 317,
+        "accuracy": 0.5678233438485805
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.415559878529844,
+      "mae_object": 0.9385103448152445,
+      "outline": {
+       "distinct": {
+        "n_outline": 73,
+        "n": 634,
+        "accuracy": 0.4637223974763407
+       },
+       "similar": {
+        "n_outline": 33,
+        "n": 317,
+        "accuracy": 0.5583596214511041
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.572239720461375,
+      "mae_object": 2.7015737564385907,
+      "outline": {
+       "distinct": {
+        "n_outline": 73,
+        "n": 634,
+        "accuracy": 0.49369085173501576
+       },
+       "similar": {
+        "n_outline": 33,
+        "n": 317,
+        "accuracy": 0.4921135646687697
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.5599660028503113,
+      "mae_object": 2.7223785678893537,
+      "outline": {
+       "distinct": {
+        "n_outline": 73,
+        "n": 634,
+        "accuracy": 0.49369085173501576
+       },
+       "similar": {
+        "n_outline": 33,
+        "n": 317,
+        "accuracy": 0.4889589905362776
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.566932313688246,
+      "mae_object": 3.9129623448462882,
+      "outline": {
+       "distinct": {
+        "n_outline": 73,
+        "n": 634,
+        "accuracy": 0.47003154574132494
+       },
+       "similar": {
+        "n_outline": 33,
+        "n": 317,
+        "accuracy": 0.47318611987381703
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.6157395653992783,
+     "least squares": 0.1471773321681581
+    }
+   },
+   "131.0": {
+    "seeds": 7,
+    "frames": 40,
+    "object_px": 4378,
+    "range_m": 2.2412794730817387,
+    "luma": 72.33333587646484,
+    "outline_px": {
+     "distinct": 33,
+     "similar": 260
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.8603929297792585,
+      "mae_object": 7.588550412861573,
+      "outline": {
+       "distinct": {
+        "n_outline": 33,
+        "n": 255,
+        "accuracy": 0.49019607843137253
+       },
+       "similar": {
+        "n_outline": 260,
+        "n": 2275,
+        "accuracy": 0.4703296703296703
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.8132063317826406,
+      "mae_object": 6.439351940762862,
+      "outline": {
+       "distinct": {
+        "n_outline": 33,
+        "n": 255,
+        "accuracy": 0.7490196078431373
+       },
+       "similar": {
+        "n_outline": 260,
+        "n": 2275,
+        "accuracy": 0.5010989010989011
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 3.429503201061926,
+      "mae_object": 7.0638186862397765,
+      "outline": {
+       "distinct": {
+        "n_outline": 33,
+        "n": 255,
+        "accuracy": 0.49019607843137253
+       },
+       "similar": {
+        "n_outline": 260,
+        "n": 2275,
+        "accuracy": 0.4703296703296703
+       }
+      }
+     },
+     "least squares": {
+      "mae": 3.3558768918563215,
+      "mae_object": 7.043115145074158,
+      "outline": {
+       "distinct": {
+        "n_outline": 33,
+        "n": 255,
+        "accuracy": 0.49019607843137253
+       },
+       "similar": {
+        "n_outline": 260,
+        "n": 2275,
+        "accuracy": 0.4712087912087912
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 3.935290426597192,
+      "mae_object": 6.156932390361485,
+      "outline": {
+       "distinct": {
+        "n_outline": 33,
+        "n": 255,
+        "accuracy": 0.45098039215686275
+       },
+       "similar": {
+        "n_outline": 260,
+        "n": 2275,
+        "accuracy": 0.4756043956043956
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.9075680465656408,
+     "least squares": 0.09623084778524507
+    }
+   },
+   "136.0": {
+    "seeds": 9,
+    "frames": 40,
+    "object_px": 4583,
+    "range_m": 1.8434637488637773,
+    "luma": 31.333337783813477,
+    "outline_px": {
+     "distinct": 21,
+     "similar": 205
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 3.904666870741621,
+      "mae_object": 5.6635689317572435,
+      "outline": {
+       "distinct": {
+        "n_outline": 21,
+        "n": 189,
+        "accuracy": 0.5291005291005291
+       },
+       "similar": {
+        "n_outline": 205,
+        "n": 1881,
+        "accuracy": 0.480595427963849
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 3.8040801650101455,
+      "mae_object": 6.025646534576912,
+      "outline": {
+       "distinct": {
+        "n_outline": 21,
+        "n": 189,
+        "accuracy": 0.6984126984126984
+       },
+       "similar": {
+        "n_outline": 205,
+        "n": 1881,
+        "accuracy": 0.4688995215311005
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 5.722660127237412,
+      "mae_object": 8.555753899437663,
+      "outline": {
+       "distinct": {
+        "n_outline": 21,
+        "n": 189,
+        "accuracy": 0.6666666666666666
+       },
+       "similar": {
+        "n_outline": 205,
+        "n": 1881,
+        "accuracy": 0.4704944178628389
+       }
+      }
+     },
+     "least squares": {
+      "mae": 5.626739966338238,
+      "mae_object": 8.50658985299953,
+      "outline": {
+       "distinct": {
+        "n_outline": 21,
+        "n": 189,
+        "accuracy": 0.6666666666666666
+       },
+       "similar": {
+        "n_outline": 205,
+        "n": 1881,
+        "accuracy": 0.4710260499734184
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 4.830433840462762,
+      "mae_object": 6.939559708533481,
+      "outline": {
+       "distinct": {
+        "n_outline": 21,
+        "n": 189,
+        "accuracy": 0.5714285714285714
+       },
+       "similar": {
+        "n_outline": 205,
+        "n": 1881,
+        "accuracy": 0.4715576820839979
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.0884174397108053,
+     "least squares": 0.10600041220791508
+    }
+   },
+   "141.0": {
+    "seeds": 8,
+    "frames": 40,
+    "object_px": 4476,
+    "range_m": 2.0231267954325443,
+    "luma": 34.66666793823242,
+    "outline_px": {
+     "distinct": 8,
+     "similar": 272
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 3.20448941951598,
+      "mae_object": 0.9919419474919131,
+      "outline": {
+       "distinct": {
+        "n_outline": 8,
+        "n": 129,
+        "accuracy": 0.5193798449612403
+       },
+       "similar": {
+        "n_outline": 272,
+        "n": 2341,
+        "accuracy": 0.5032037590773174
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 3.0528538102343874,
+      "mae_object": 1.1201401137619151,
+      "outline": {
+       "distinct": {
+        "n_outline": 8,
+        "n": 129,
+        "accuracy": 0.5193798449612403
+       },
+       "similar": {
+        "n_outline": 272,
+        "n": 2341,
+        "accuracy": 0.49038872276804785
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 3.6299083851924414,
+      "mae_object": 3.2550891375535147,
+      "outline": {
+       "distinct": {
+        "n_outline": 8,
+        "n": 129,
+        "accuracy": 0.5193798449612403
+       },
+       "similar": {
+        "n_outline": 272,
+        "n": 2341,
+        "accuracy": 0.4600598035027766
+       }
+      }
+     },
+     "least squares": {
+      "mae": 3.617836631073252,
+      "mae_object": 3.2452398031175878,
+      "outline": {
+       "distinct": {
+        "n_outline": 8,
+        "n": 129,
+        "accuracy": 0.5503875968992248
+       },
+       "similar": {
+        "n_outline": 272,
+        "n": 2341,
+        "accuracy": 0.458351131994874
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 4.456156961526112,
+      "mae_object": 6.079649265334492,
+      "outline": {
+       "distinct": {
+        "n_outline": 8,
+        "n": 129,
+        "accuracy": 0.6046511627906976
+       },
+       "similar": {
+        "n_outline": 272,
+        "n": 2341,
+        "accuracy": 0.4421187526697992
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.7680505836688277,
+     "least squares": 0.11658342030553497
+    }
+   },
+   "146.0": {
+    "seeds": 9,
+    "frames": 40,
+    "object_px": 4002,
+    "range_m": 2.508451871539801,
+    "luma": 51.0,
+    "outline_px": {
+     "distinct": 46,
+     "similar": 190
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 3.330546424740091,
+      "mae_object": 7.026381137871035,
+      "outline": {
+       "distinct": {
+        "n_outline": 46,
+        "n": 374,
+        "accuracy": 0.5267379679144385
+       },
+       "similar": {
+        "n_outline": 190,
+        "n": 1623,
+        "accuracy": 0.4343807763401109
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.9513282296704277,
+      "mae_object": 7.980304687531376,
+      "outline": {
+       "distinct": {
+        "n_outline": 46,
+        "n": 374,
+        "accuracy": 0.6711229946524064
+       },
+       "similar": {
+        "n_outline": 190,
+        "n": 1623,
+        "accuracy": 0.46395563770794823
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 3.4928561554752293,
+      "mae_object": 6.757497115029668,
+      "outline": {
+       "distinct": {
+        "n_outline": 46,
+        "n": 374,
+        "accuracy": 0.44919786096256686
+       },
+       "similar": {
+        "n_outline": 190,
+        "n": 1623,
+        "accuracy": 0.4430067775723968
+       }
+      }
+     },
+     "least squares": {
+      "mae": 3.4443150193649807,
+      "mae_object": 6.635108559698156,
+      "outline": {
+       "distinct": {
+        "n_outline": 46,
+        "n": 374,
+        "accuracy": 0.4679144385026738
+       },
+       "similar": {
+        "n_outline": 190,
+        "n": 1623,
+        "accuracy": 0.4423906346272335
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 6.698046383714291,
+      "mae_object": 9.622177268216472,
+      "outline": {
+       "distinct": {
+        "n_outline": 46,
+        "n": 374,
+        "accuracy": 0.5080213903743316
+       },
+       "similar": {
+        "n_outline": 190,
+        "n": 1623,
+        "accuracy": 0.4208256315465188
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.3136644528695298,
+     "least squares": 0.08648472748531244
+    }
+   },
+   "151.0": {
+    "seeds": 8,
+    "frames": 40,
+    "object_px": 3389,
+    "range_m": 2.4701799096939334,
+    "luma": 86.66667175292969,
+    "outline_px": {
+     "distinct": 110,
+     "similar": 120
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.333791697268092,
+      "mae_object": 1.1142467481115068,
+      "outline": {
+       "distinct": {
+        "n_outline": 110,
+        "n": 900,
+        "accuracy": 0.54
+       },
+       "similar": {
+        "n_outline": 120,
+        "n": 1060,
+        "accuracy": 0.469811320754717
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.9924056931103833,
+      "mae_object": 2.628397649171389,
+      "outline": {
+       "distinct": {
+        "n_outline": 110,
+        "n": 900,
+        "accuracy": 0.7822222222222223
+       },
+       "similar": {
+        "n_outline": 120,
+        "n": 1060,
+        "accuracy": 0.5037735849056604
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.0804550974121945,
+      "mae_object": 3.0067819370886144,
+      "outline": {
+       "distinct": {
+        "n_outline": 110,
+        "n": 900,
+        "accuracy": 0.5311111111111111
+       },
+       "similar": {
+        "n_outline": 120,
+        "n": 1060,
+        "accuracy": 0.44622641509433963
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.0798938122213535,
+      "mae_object": 3.0686856341332063,
+      "outline": {
+       "distinct": {
+        "n_outline": 110,
+        "n": 900,
+        "accuracy": 0.5244444444444445
+       },
+       "similar": {
+        "n_outline": 120,
+        "n": 1060,
+        "accuracy": 0.44622641509433963
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 3.3535382417567234,
+      "mae_object": 5.3932879159923015,
+      "outline": {
+       "distinct": {
+        "n_outline": 110,
+        "n": 900,
+        "accuracy": 0.4811111111111111
+       },
+       "similar": {
+        "n_outline": 120,
+        "n": 1060,
+        "accuracy": 0.4849056603773585
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.3330582893927188,
+     "least squares": 0.03996034214456533
+    }
+   },
+   "156.0": {
+    "seeds": 7,
+    "frames": 40,
+    "object_px": 4036,
+    "range_m": 2.448678939522245,
+    "luma": 103.66667175292969,
+    "outline_px": {
+     "distinct": 73,
+     "similar": 170
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.5086061146010006,
+      "mae_object": 1.2133281863473995,
+      "outline": {
+       "distinct": {
+        "n_outline": 73,
+        "n": 610,
+        "accuracy": 0.5426229508196722
+       },
+       "similar": {
+        "n_outline": 170,
+        "n": 1488,
+        "accuracy": 0.48655913978494625
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.2994289071545584,
+      "mae_object": 2.3445148998915495,
+      "outline": {
+       "distinct": {
+        "n_outline": 73,
+        "n": 610,
+        "accuracy": 0.8327868852459016
+       },
+       "similar": {
+        "n_outline": 170,
+        "n": 1488,
+        "accuracy": 0.5201612903225806
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.4780121663627832,
+      "mae_object": 3.165019498254079,
+      "outline": {
+       "distinct": {
+        "n_outline": 73,
+        "n": 610,
+        "accuracy": 0.5311475409836065
+       },
+       "similar": {
+        "n_outline": 170,
+        "n": 1488,
+        "accuracy": 0.4576612903225806
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.5162202106313238,
+      "mae_object": 3.2643741142518437,
+      "outline": {
+       "distinct": {
+        "n_outline": 73,
+        "n": 610,
+        "accuracy": 0.5147540983606558
+       },
+       "similar": {
+        "n_outline": 170,
+        "n": 1488,
+        "accuracy": 0.45094086021505375
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.7634264804437936,
+      "mae_object": 4.959770923414775,
+      "outline": {
+       "distinct": {
+        "n_outline": 73,
+        "n": 610,
+        "accuracy": 0.45901639344262296
+       },
+       "similar": {
+        "n_outline": 170,
+        "n": 1488,
+        "accuracy": 0.46639784946236557
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.8619726039234722,
+     "least squares": 0.0732337226343712
+    }
+   },
+   "161.0": {
+    "seeds": 6,
+    "frames": 40,
+    "object_px": 1369,
+    "range_m": 4.057914355557523,
+    "luma": 100.0,
+    "outline_px": {
+     "distinct": 48,
+     "similar": 96
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.648235992381825,
+      "mae_object": 0.5170148061621355,
+      "outline": {
+       "distinct": {
+        "n_outline": 48,
+        "n": 422,
+        "accuracy": 0.5260663507109005
+       },
+       "similar": {
+        "n_outline": 96,
+        "n": 837,
+        "accuracy": 0.5400238948626045
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.3882756495370745,
+      "mae_object": 1.7818820160076896,
+      "outline": {
+       "distinct": {
+        "n_outline": 48,
+        "n": 422,
+        "accuracy": 0.7417061611374408
+       },
+       "similar": {
+        "n_outline": 96,
+        "n": 837,
+        "accuracy": 0.4874551971326165
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.53755947139681,
+      "mae_object": 0.9279301932161894,
+      "outline": {
+       "distinct": {
+        "n_outline": 48,
+        "n": 422,
+        "accuracy": 0.5260663507109005
+       },
+       "similar": {
+        "n_outline": 96,
+        "n": 837,
+        "accuracy": 0.5459976105137395
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.530598401311293,
+      "mae_object": 0.9725394554133192,
+      "outline": {
+       "distinct": {
+        "n_outline": 48,
+        "n": 422,
+        "accuracy": 0.5260663507109005
+       },
+       "similar": {
+        "n_outline": 96,
+        "n": 837,
+        "accuracy": 0.5543608124253285
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 3.0731421731708486,
+      "mae_object": 0.3034443067092683,
+      "outline": {
+       "distinct": {
+        "n_outline": 48,
+        "n": 422,
+        "accuracy": 0.5260663507109005
+       },
+       "similar": {
+        "n_outline": 96,
+        "n": 837,
+        "accuracy": 0.5185185185185185
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.0028837627124598,
+     "least squares": 0.052663366050551316
+    }
+   }
+  },
+  "shown": {
+   "t": 41.0,
+   "seeds": 7,
+   "frames": 40,
+   "object_px": 1879,
+   "range_m": 3.5239973917980945,
+   "luma": 98.66667175292969,
+   "outline_px": {
+    "distinct": 37,
+    "similar": 144
+   },
+   "fills": {
+    "Gaussian": {
+     "mae": 1.6973493260165307,
+     "mae_object": 0.8192409117059867,
+     "outline": {
+      "distinct": {
+       "n_outline": 37,
+       "n": 312,
+       "accuracy": 0.5512820512820513
+      },
+      "similar": {
+       "n_outline": 144,
+       "n": 1277,
+       "accuracy": 0.533281127642913
+      }
+     }
+    },
+    "joint bilateral": {
+     "mae": 2.3011532999726843,
+     "mae_object": 0.8934296271953924,
+     "outline": {
+      "distinct": {
+       "n_outline": 37,
+       "n": 312,
+       "accuracy": 0.34294871794871795
+      },
+      "similar": {
+       "n_outline": 144,
+       "n": 1277,
+       "accuracy": 0.5270164447924823
+      }
+     }
+    },
+    "least squares, blank guide": {
+     "mae": 1.7273183110278196,
+     "mae_object": 1.8048058053666125,
+     "outline": {
+      "distinct": {
+       "n_outline": 37,
+       "n": 312,
+       "accuracy": 0.6314102564102564
+      },
+      "similar": {
+       "n_outline": 144,
+       "n": 1277,
+       "accuracy": 0.4988253719655442
+      }
+     }
+    },
+    "least squares": {
+     "mae": 1.6887907400027435,
+     "mae_object": 1.7769642577066043,
+     "outline": {
+      "distinct": {
+       "n_outline": 37,
+       "n": 312,
+       "accuracy": 0.6762820512820513
+      },
+      "similar": {
+       "n_outline": 144,
+       "n": 1277,
+       "accuracy": 0.4988253719655442
+      }
+     }
+    },
+    "constant (median seed)": {
+     "mae": 2.016477693119425,
+     "mae_object": 3.35738768145887,
+     "outline": {
+      "distinct": {
+       "n_outline": 37,
+       "n": 312,
+       "accuracy": 0.44871794871794873
+      },
+      "similar": {
+       "n_outline": 144,
+       "n": 1277,
+       "accuracy": 0.48707909162098667
+      }
+     }
+    }
+   },
+   "photo_changes_m": {
+    "joint bilateral": 0.9844762294402813,
+    "least squares": 0.055457110396792464
+   }
+  }
+ },
+ "night": {
+  "trace": "2026-11-19.17-55-35",
+  "window": [
+   10.0,
+   143.0
+  ],
+  "summary": {
+   "frames": 26,
+   "fills": {
+    "Gaussian": {
+     "mae": 2.172494529184692,
+     "mae_object": 2.079397545056949,
+     "outline_kept_distinct": 0.5661923242777059,
+     "outline_n_distinct": 2319,
+     "outline_kept_similar": 0.5121488680810715,
+     "outline_n_similar": 75933,
+     "outline_kept_all": 0.5137504472729132
+    },
+    "joint bilateral": {
+     "mae": 2.1724243901690787,
+     "mae_object": 2.039928183969699,
+     "outline_kept_distinct": 0.7744717550668392,
+     "outline_n_distinct": 2319,
+     "outline_kept_similar": 0.5132287674660556,
+     "outline_n_similar": 75933,
+     "outline_kept_all": 0.5209707100138016
+    },
+    "least squares, blank guide": {
+     "mae": 2.150064939217046,
+     "mae_object": 3.8857228324941957,
+     "outline_kept_distinct": 0.5817162570073308,
+     "outline_n_distinct": 2319,
+     "outline_kept_similar": 0.49184149184149184,
+     "outline_n_similar": 75933,
+     "outline_kept_all": 0.4945049327812708
+    },
+    "least squares": {
+     "mae": 2.148673747783289,
+     "mae_object": 3.854078123142288,
+     "outline_kept_distinct": 0.6554549374730487,
+     "outline_n_distinct": 2319,
+     "outline_kept_similar": 0.49068257542833815,
+     "outline_n_similar": 75933,
+     "outline_kept_all": 0.4955656085467464
+    },
+    "constant (median seed)": {
+     "mae": 2.801609150675948,
+     "mae_object": 4.186115631502203,
+     "outline_kept_distinct": 0.47865459249676584,
+     "outline_n_distinct": 2319,
+     "outline_kept_similar": 0.4687026720925026,
+     "outline_n_similar": 75933,
+     "outline_kept_all": 0.4689975975054951
+    }
+   },
+   "seeds_median": 9.0,
+   "luma_median": 7.333333492279053,
+   "outline_px": {
+    "distinct": 271,
+    "similar": 8761
+   },
+   "photo_changes_m": {
+    "joint bilateral": 0.21690062653868097,
+    "least squares": 0.05457089250428385
+   }
+  },
+  "frames": {
+   "16.0": {
+    "seeds": 9,
+    "frames": 40,
+    "object_px": 6250,
+    "range_m": 2.0438860593227353,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 474
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.3727925473753229,
+      "mae_object": 1.4826042004643176,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 474,
+        "n": 4045,
+        "accuracy": 0.5275648949320149
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.3634122692368023,
+      "mae_object": 1.4662233692533309,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 474,
+        "n": 4045,
+        "accuracy": 0.5179233621755254
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.575151889543476,
+      "mae_object": 2.6141646034027475,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 474,
+        "n": 4045,
+        "accuracy": 0.5023485784919653
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.5725821123693482,
+      "mae_object": 2.555363389982608,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 474,
+        "n": 4045,
+        "accuracy": 0.4892459826946848
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.6317017248320327,
+      "mae_object": 3.437358150923517,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 474,
+        "n": 4045,
+        "accuracy": 0.45389369592088996
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.20186893064447092,
+     "least squares": 0.1398984920075295
+    }
+   },
+   "21.0": {
+    "seeds": 8,
+    "frames": 40,
+    "object_px": 5670,
+    "range_m": 2.135530349549744,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 9,
+     "similar": 428
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.7722432148332086,
+      "mae_object": 4.180636180607326,
+      "outline": {
+       "distinct": {
+        "n_outline": 9,
+        "n": 80,
+        "accuracy": 0.6875
+       },
+       "similar": {
+        "n_outline": 428,
+        "n": 3632,
+        "accuracy": 0.4911894273127753
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.8994335035652647,
+      "mae_object": 3.8602751762839613,
+      "outline": {
+       "distinct": {
+        "n_outline": 9,
+        "n": 80,
+        "accuracy": 0.6875
+       },
+       "similar": {
+        "n_outline": 428,
+        "n": 3632,
+        "accuracy": 0.4911894273127753
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.414480011881144,
+      "mae_object": 4.451443766075593,
+      "outline": {
+       "distinct": {
+        "n_outline": 9,
+        "n": 80,
+        "accuracy": 0.6875
+       },
+       "similar": {
+        "n_outline": 428,
+        "n": 3632,
+        "accuracy": 0.4697136563876652
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.3892863163535547,
+      "mae_object": 4.227121783646654,
+      "outline": {
+       "distinct": {
+        "n_outline": 9,
+        "n": 80,
+        "accuracy": 0.6875
+       },
+       "similar": {
+        "n_outline": 428,
+        "n": 3632,
+        "accuracy": 0.4785242290748899
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 6.027768371999287,
+      "mae_object": 8.219460666956481,
+      "outline": {
+       "distinct": {
+        "n_outline": 9,
+        "n": 80,
+        "accuracy": 0.6875
+       },
+       "similar": {
+        "n_outline": 428,
+        "n": 3632,
+        "accuracy": 0.45512114537444937
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.4459058847313118,
+     "least squares": 0.21733847172137336
+    }
+   },
+   "26.0": {
+    "seeds": 7,
+    "frames": 40,
+    "object_px": 4264,
+    "range_m": 2.1197551930344343,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 13,
+     "similar": 239
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.9517479037766179,
+      "mae_object": 2.8619214620523548,
+      "outline": {
+       "distinct": {
+        "n_outline": 13,
+        "n": 105,
+        "accuracy": 0.5523809523809524
+       },
+       "similar": {
+        "n_outline": 239,
+        "n": 2024,
+        "accuracy": 0.5118577075098815
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.8476660204458242,
+      "mae_object": 2.513521161417806,
+      "outline": {
+       "distinct": {
+        "n_outline": 13,
+        "n": 105,
+        "accuracy": 0.8571428571428571
+       },
+       "similar": {
+        "n_outline": 239,
+        "n": 2024,
+        "accuracy": 0.4772727272727273
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.618561581434613,
+      "mae_object": 4.316581528686558,
+      "outline": {
+       "distinct": {
+        "n_outline": 13,
+        "n": 105,
+        "accuracy": 0.5523809523809524
+       },
+       "similar": {
+        "n_outline": 239,
+        "n": 2024,
+        "accuracy": 0.4965415019762846
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.581808616996339,
+      "mae_object": 4.263056671425592,
+      "outline": {
+       "distinct": {
+        "n_outline": 13,
+        "n": 105,
+        "accuracy": 0.5523809523809524
+       },
+       "similar": {
+        "n_outline": 239,
+        "n": 2024,
+        "accuracy": 0.4955533596837945
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 4.210072146440628,
+      "mae_object": 6.445587709085446,
+      "outline": {
+       "distinct": {
+        "n_outline": 13,
+        "n": 105,
+        "accuracy": 0.5523809523809524
+       },
+       "similar": {
+        "n_outline": 239,
+        "n": 2024,
+        "accuracy": 0.4935770750988142
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.14950000019446713,
+     "least squares": 0.051954437093073944
+    }
+   },
+   "31.0": {
+    "seeds": 7,
+    "frames": 40,
+    "object_px": 6578,
+    "range_m": 1.9813760234074693,
+    "luma": 7.0,
+    "outline_px": {
+     "distinct": 14,
+     "similar": 368
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.1687265321362794,
+      "mae_object": 3.163558203795312,
+      "outline": {
+       "distinct": {
+        "n_outline": 14,
+        "n": 122,
+        "accuracy": 0.5081967213114754
+       },
+       "similar": {
+        "n_outline": 368,
+        "n": 3337,
+        "accuracy": 0.5214264309259814
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.1768900528269444,
+      "mae_object": 2.066994398205674,
+      "outline": {
+       "distinct": {
+        "n_outline": 14,
+        "n": 122,
+        "accuracy": 0.8442622950819673
+       },
+       "similar": {
+        "n_outline": 368,
+        "n": 3337,
+        "accuracy": 0.5208270902007791
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.717755646767171,
+      "mae_object": 3.1870116472608636,
+      "outline": {
+       "distinct": {
+        "n_outline": 14,
+        "n": 122,
+        "accuracy": 0.4262295081967213
+       },
+       "similar": {
+        "n_outline": 368,
+        "n": 3337,
+        "accuracy": 0.5109379682349415
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.531231427075117,
+      "mae_object": 3.034397961965254,
+      "outline": {
+       "distinct": {
+        "n_outline": 14,
+        "n": 122,
+        "accuracy": 0.7213114754098361
+       },
+       "similar": {
+        "n_outline": 368,
+        "n": 3337,
+        "accuracy": 0.5070422535211268
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.811375326626071,
+      "mae_object": 4.11812318763575,
+      "outline": {
+       "distinct": {
+        "n_outline": 14,
+        "n": 122,
+        "accuracy": 0.4426229508196721
+       },
+       "similar": {
+        "n_outline": 368,
+        "n": 3337,
+        "accuracy": 0.48756367995205274
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.2266612550790605,
+     "least squares": 0.2781714748114491
+    }
+   },
+   "36.0": {
+    "seeds": 11,
+    "frames": 40,
+    "object_px": 6909,
+    "range_m": 1.8292871784987272,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 274
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 3.781277941321259,
+      "mae_object": 2.1112946055476733,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 274,
+        "n": 2454,
+        "accuracy": 0.5
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 3.7718419535200693,
+      "mae_object": 2.107354610886421,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 274,
+        "n": 2454,
+        "accuracy": 0.49837000814995924
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 4.398376558795865,
+      "mae_object": 4.089022617466159,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 274,
+        "n": 2454,
+        "accuracy": 0.4718826405867971
+       }
+      }
+     },
+     "least squares": {
+      "mae": 4.3267997198096335,
+      "mae_object": 4.028778059451116,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 274,
+        "n": 2454,
+        "accuracy": 0.4751426242868786
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 7.932258658432329,
+      "mae_object": 10.136675911006886,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 274,
+        "n": 2454,
+        "accuracy": 0.44621026894865523
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.05609055785582227,
+     "least squares": 0.1329887038884135
+    }
+   },
+   "41.0": {
+    "seeds": 10,
+    "frames": 40,
+    "object_px": 6432,
+    "range_m": 2.032816317707859,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 373
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 3.544278512900581,
+      "mae_object": 2.852995817703525,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 373,
+        "n": 3269,
+        "accuracy": 0.47996329152646067
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 3.374558531259281,
+      "mae_object": 2.8319362591627146,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 373,
+        "n": 3269,
+        "accuracy": 0.47996329152646067
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 4.652453990813887,
+      "mae_object": 5.102845989657933,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 373,
+        "n": 3269,
+        "accuracy": 0.46313857448761087
+       }
+      }
+     },
+     "least squares": {
+      "mae": 4.642389196662165,
+      "mae_object": 5.084320942851853,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 373,
+        "n": 3269,
+        "accuracy": 0.46313857448761087
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 7.933716136144554,
+      "mae_object": 10.841784607667298,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 373,
+        "n": 3269,
+        "accuracy": 0.4643621902722545
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.3294085155454578,
+     "least squares": 0.039219964156511675
+    }
+   },
+   "46.0": {
+    "seeds": 10,
+    "frames": 40,
+    "object_px": 6011,
+    "range_m": 2.1263733946771075,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 452
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 3.004582565756762,
+      "mae_object": 6.35970238908132,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 452,
+        "n": 3863,
+        "accuracy": 0.510225213564587
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.980186166114629,
+      "mae_object": 6.253028609704548,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 452,
+        "n": 3863,
+        "accuracy": 0.5208387263784623
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.906221913730933,
+      "mae_object": 5.431950147088079,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 452,
+        "n": 3863,
+        "accuracy": 0.46751229614289413
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.8976299040032654,
+      "mae_object": 5.431768793353245,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 452,
+        "n": 3863,
+        "accuracy": 0.4664768314781258
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 3.874907788755732,
+      "mae_object": 5.4057520491761935,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 452,
+        "n": 3863,
+        "accuracy": 0.48071447061869016
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.053995249614674064,
+     "least squares": 0.024497887063320074
+    }
+   },
+   "51.0": {
+    "seeds": 9,
+    "frames": 40,
+    "object_px": 5922,
+    "range_m": 2.1026958042084707,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 458
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.1762625262331046,
+      "mae_object": 1.9377805480313086,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 458,
+        "n": 3965,
+        "accuracy": 0.5238335435056747
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.171827478438048,
+      "mae_object": 1.917135602187739,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 458,
+        "n": 3965,
+        "accuracy": 0.5235813366960907
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.1938676883996417,
+      "mae_object": 3.051646349254202,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 458,
+        "n": 3965,
+        "accuracy": 0.501891551071879
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.200332382843505,
+      "mae_object": 3.0328923915205506,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 458,
+        "n": 3965,
+        "accuracy": 0.501891551071879
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.7918429747258253,
+      "mae_object": 3.294467574527438,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 458,
+        "n": 3965,
+        "accuracy": 0.4842370744010088
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.02078952062834465,
+     "least squares": 0.029519973168466128
+    }
+   },
+   "56.0": {
+    "seeds": 10,
+    "frames": 40,
+    "object_px": 5249,
+    "range_m": 2.1233860895023042,
+    "luma": 8.0,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 453
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.7378601565487684,
+      "mae_object": 1.7198974043643194,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 453,
+        "n": 3876,
+        "accuracy": 0.5123839009287926
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.059445407221569,
+      "mae_object": 1.6780186798853238,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 453,
+        "n": 3876,
+        "accuracy": 0.512125902992776
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.7749857175178774,
+      "mae_object": 3.553504825128311,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 453,
+        "n": 3876,
+        "accuracy": 0.49871001031991746
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.7936489144049919,
+      "mae_object": 3.5371440271898766,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 453,
+        "n": 3876,
+        "accuracy": 0.49742002063983487
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 3.238709055483187,
+      "mae_object": 5.346787464288298,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 453,
+        "n": 3876,
+        "accuracy": 0.4563983488132095
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.514313925210705,
+     "least squares": 0.0779167270860935
+    }
+   },
+   "61.0": {
+    "seeds": 9,
+    "frames": 40,
+    "object_px": 4723,
+    "range_m": 2.2945126128415287,
+    "luma": 7.666666507720947,
+    "outline_px": {
+     "distinct": 55,
+     "similar": 323
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.186579031022567,
+      "mae_object": 1.2714294641507462,
+      "outline": {
+       "distinct": {
+        "n_outline": 55,
+        "n": 459,
+        "accuracy": 0.5816993464052288
+       },
+       "similar": {
+        "n_outline": 323,
+        "n": 2824,
+        "accuracy": 0.5095609065155807
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.2569812580242898,
+      "mae_object": 1.2651519917343288,
+      "outline": {
+       "distinct": {
+        "n_outline": 55,
+        "n": 459,
+        "accuracy": 0.6535947712418301
+       },
+       "similar": {
+        "n_outline": 323,
+        "n": 2824,
+        "accuracy": 0.509915014164306
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.1422646773088556,
+      "mae_object": 2.342141289413468,
+      "outline": {
+       "distinct": {
+        "n_outline": 55,
+        "n": 459,
+        "accuracy": 0.6230936819172114
+       },
+       "similar": {
+        "n_outline": 323,
+        "n": 2824,
+        "accuracy": 0.48796033994334276
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.1313191919297096,
+      "mae_object": 2.275106963854289,
+      "outline": {
+       "distinct": {
+        "n_outline": 55,
+        "n": 459,
+        "accuracy": 0.6470588235294118
+       },
+       "similar": {
+        "n_outline": 323,
+        "n": 2824,
+        "accuracy": 0.4868980169971671
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 1.4942440026848585,
+      "mae_object": 3.2209525634527956,
+      "outline": {
+       "distinct": {
+        "n_outline": 55,
+        "n": 459,
+        "accuracy": 0.5206971677559913
+       },
+       "similar": {
+        "n_outline": 323,
+        "n": 2824,
+        "accuracy": 0.45963172804532576
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.09738710787265244,
+     "least squares": 0.054065912687231606
+    }
+   },
+   "66.0": {
+    "seeds": 5,
+    "frames": 40,
+    "object_px": 4602,
+    "range_m": 2.2919114295759413,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 57,
+     "similar": 333
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.521769406927018,
+      "mae_object": 0.6859230141850013,
+      "outline": {
+       "distinct": {
+        "n_outline": 57,
+        "n": 485,
+        "accuracy": 0.5690721649484536
+       },
+       "similar": {
+        "n_outline": 333,
+        "n": 2888,
+        "accuracy": 0.5626731301939059
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.5151431477471269,
+      "mae_object": 0.6766251253147875,
+      "outline": {
+       "distinct": {
+        "n_outline": 57,
+        "n": 485,
+        "accuracy": 0.7237113402061855
+       },
+       "similar": {
+        "n_outline": 333,
+        "n": 2888,
+        "accuracy": 0.5599030470914127
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.294402638671958,
+      "mae_object": 1.872053409735182,
+      "outline": {
+       "distinct": {
+        "n_outline": 57,
+        "n": 485,
+        "accuracy": 0.5690721649484536
+       },
+       "similar": {
+        "n_outline": 333,
+        "n": 2888,
+        "accuracy": 0.5003462603878116
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.3133657845321316,
+      "mae_object": 1.8747874949844405,
+      "outline": {
+       "distinct": {
+        "n_outline": 57,
+        "n": 485,
+        "accuracy": 0.5690721649484536
+       },
+       "similar": {
+        "n_outline": 333,
+        "n": 2888,
+        "accuracy": 0.4968836565096953
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 1.0874284398009249,
+      "mae_object": 3.561864070295825,
+      "outline": {
+       "distinct": {
+        "n_outline": 57,
+        "n": 485,
+        "accuracy": 0.4309278350515464
+       },
+       "similar": {
+        "n_outline": 333,
+        "n": 2888,
+        "accuracy": 0.4646814404432133
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.2965992488651106,
+     "least squares": 0.042752942567243074
+    }
+   },
+   "71.0": {
+    "seeds": 7,
+    "frames": 40,
+    "object_px": 5321,
+    "range_m": 2.1503538926680448,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 418
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.2599425188313007,
+      "mae_object": 1.7394535669905247,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 418,
+        "n": 3570,
+        "accuracy": 0.503921568627451
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.7735450165757787,
+      "mae_object": 1.6508876297273603,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 418,
+        "n": 3570,
+        "accuracy": 0.5030812324929972
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.994322195051148,
+      "mae_object": 2.033461452531136,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 418,
+        "n": 3570,
+        "accuracy": 0.5095238095238095
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.9949389855565038,
+      "mae_object": 2.0038569025324864,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 418,
+        "n": 3570,
+        "accuracy": 0.5123249299719888
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 1.2481929928264297,
+      "mae_object": 3.219203353941484,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 418,
+        "n": 3570,
+        "accuracy": 0.46106442577030815
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 1.2360781071698579,
+     "least squares": 0.06138158470125086
+    }
+   },
+   "76.0": {
+    "seeds": 7,
+    "frames": 40,
+    "object_px": 4181,
+    "range_m": 2.01990846125803,
+    "luma": 7.666666507720947,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 376
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.2651462009300019,
+      "mae_object": 2.0144697688350917,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 376,
+        "n": 3180,
+        "accuracy": 0.5
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.3280471318154112,
+      "mae_object": 1.9059804700411345,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 376,
+        "n": 3180,
+        "accuracy": 0.5150943396226415
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.1404775004899503,
+      "mae_object": 2.2169409000874203,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 376,
+        "n": 3180,
+        "accuracy": 0.49150943396226415
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.1403254322021639,
+      "mae_object": 2.1947875414296485,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 376,
+        "n": 3180,
+        "accuracy": 0.4937106918238994
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 1.303216124378475,
+      "mae_object": 2.621020780403859,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 376,
+        "n": 3180,
+        "accuracy": 0.4427672955974843
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.19025329890086493,
+     "least squares": 0.017515809687958215
+    }
+   },
+   "81.0": {
+    "seeds": 8,
+    "frames": 40,
+    "object_px": 3182,
+    "range_m": 2.088980007635258,
+    "luma": 7.666666507720947,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 325
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.820741719856797,
+      "mae_object": 2.350358321874071,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 325,
+        "n": 2803,
+        "accuracy": 0.5108811987156618
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.8404211414649772,
+      "mae_object": 2.2986142476282443,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 325,
+        "n": 2803,
+        "accuracy": 0.5187299322154834
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.8199431951115732,
+      "mae_object": 3.7538063023110926,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 325,
+        "n": 2803,
+        "accuracy": 0.48555119514805567
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.789558560549649,
+      "mae_object": 3.7563802015041965,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 325,
+        "n": 2803,
+        "accuracy": 0.48626471637531216
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.0417832170694292,
+      "mae_object": 3.8693147232741656,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 325,
+        "n": 2803,
+        "accuracy": 0.459507670353193
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.058047145210934764,
+     "least squares": 0.04850323468608214
+    }
+   },
+   "86.0": {
+    "seeds": 10,
+    "frames": 40,
+    "object_px": 2502,
+    "range_m": 2.216800886526983,
+    "luma": 7.666666507720947,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 310
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.6642668968013892,
+      "mae_object": 0.9793298087671954,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 310,
+        "n": 2642,
+        "accuracy": 0.5715367146101439
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.6284974199843285,
+      "mae_object": 0.8203146453773106,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 310,
+        "n": 2642,
+        "accuracy": 0.5647236941710825
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.5880049772179439,
+      "mae_object": 3.4481547359419666,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 310,
+        "n": 2642,
+        "accuracy": 0.48448145344436033
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.5637300819883067,
+      "mae_object": 3.3317742030168374,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 310,
+        "n": 2642,
+        "accuracy": 0.4867524602573808
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.4463664468474215,
+      "mae_object": 3.69919830072508,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 310,
+        "n": 2642,
+        "accuracy": 0.4666919000757002
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.2372772510552338,
+     "least squares": 0.07399907361966815
+    }
+   },
+   "91.0": {
+    "seeds": 9,
+    "frames": 40,
+    "object_px": 2273,
+    "range_m": 2.3558812654082057,
+    "luma": 7.666666507720947,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 277
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.250643176701861,
+      "mae_object": 5.758310822433302,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 277,
+        "n": 2374,
+        "accuracy": 0.4823083403538332
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.2543311113978586,
+      "mae_object": 5.735726989893976,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 277,
+        "n": 2374,
+        "accuracy": 0.4844144903117102
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.8586428862651956,
+      "mae_object": 5.363527257705197,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 277,
+        "n": 2374,
+        "accuracy": 0.5332771693344566
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.8120063595184672,
+      "mae_object": 4.947104985734353,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 277,
+        "n": 2374,
+        "accuracy": 0.5151642796967144
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.207612791186553,
+      "mae_object": 3.959264708593864,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 277,
+        "n": 2374,
+        "accuracy": 0.4865206402695872
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.021822227436940803,
+     "least squares": 0.11171489536377531
+    }
+   },
+   "96.0": {
+    "seeds": 10,
+    "frames": 40,
+    "object_px": 2358,
+    "range_m": 2.0471973154441727,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 12,
+     "similar": 227
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.350882276573164,
+      "mae_object": 6.836822886224174,
+      "outline": {
+       "distinct": {
+        "n_outline": 12,
+        "n": 104,
+        "accuracy": 0.6057692307692307
+       },
+       "similar": {
+        "n_outline": 227,
+        "n": 2026,
+        "accuracy": 0.4970384995064166
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.846134811639093,
+      "mae_object": 6.873871643429833,
+      "outline": {
+       "distinct": {
+        "n_outline": 12,
+        "n": 104,
+        "accuracy": 0.625
+       },
+       "similar": {
+        "n_outline": 227,
+        "n": 2026,
+        "accuracy": 0.5093780848963475
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.3682275597744735,
+      "mae_object": 4.269665085257384,
+      "outline": {
+       "distinct": {
+        "n_outline": 12,
+        "n": 104,
+        "accuracy": 0.6057692307692307
+       },
+       "similar": {
+        "n_outline": 227,
+        "n": 2026,
+        "accuracy": 0.510365251727542
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.319963517804772,
+      "mae_object": 4.123853271285709,
+      "outline": {
+       "distinct": {
+        "n_outline": 12,
+        "n": 104,
+        "accuracy": 0.6346153846153846
+       },
+       "similar": {
+        "n_outline": 227,
+        "n": 2026,
+        "accuracy": 0.5034550839091807
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.3175136362021656,
+      "mae_object": 4.254108075368654,
+      "outline": {
+       "distinct": {
+        "n_outline": 12,
+        "n": 104,
+        "accuracy": 0.6057692307692307
+       },
+       "similar": {
+        "n_outline": 227,
+        "n": 2026,
+        "accuracy": 0.49950641658440276
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.6003387349510567,
+     "least squares": 0.13411681364590233
+    }
+   },
+   "101.0": {
+    "seeds": 13,
+    "frames": 40,
+    "object_px": 3469,
+    "range_m": 1.9419287607971383,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 1,
+     "similar": 288
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 3.3890918503579863,
+      "mae_object": 4.44160100924694,
+      "outline": {
+       "distinct": {
+        "n_outline": 1,
+        "n": 14,
+        "accuracy": 0.9285714285714286
+       },
+       "similar": {
+        "n_outline": 288,
+        "n": 2581,
+        "accuracy": 0.5110422316931422
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 3.419347316631858,
+      "mae_object": 4.444819183515823,
+      "outline": {
+       "distinct": {
+        "n_outline": 1,
+        "n": 14,
+        "accuracy": 0.9285714285714286
+       },
+       "similar": {
+        "n_outline": 288,
+        "n": 2581,
+        "accuracy": 0.5114296784192174
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 4.265827883516044,
+      "mae_object": 5.546098252756804,
+      "outline": {
+       "distinct": {
+        "n_outline": 1,
+        "n": 14,
+        "accuracy": 0.07142857142857142
+       },
+       "similar": {
+        "n_outline": 288,
+        "n": 2581,
+        "accuracy": 0.48508330104610614
+       }
+      }
+     },
+     "least squares": {
+      "mae": 3.9954389501025536,
+      "mae_object": 5.149165924165126,
+      "outline": {
+       "distinct": {
+        "n_outline": 1,
+        "n": 14,
+        "accuracy": 0.07142857142857142
+       },
+       "similar": {
+        "n_outline": 288,
+        "n": 2581,
+        "accuracy": 0.47772181325067803
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 7.6507922480603785,
+      "mae_object": 10.338888488449461,
+      "outline": {
+       "distinct": {
+        "n_outline": 1,
+        "n": 14,
+        "accuracy": 0.07142857142857142
+       },
+       "similar": {
+        "n_outline": 288,
+        "n": 2581,
+        "accuracy": 0.45989926385122043
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.10407511083320212,
+     "least squares": 0.34424578119628557
+    }
+   },
+   "106.0": {
+    "seeds": 11,
+    "frames": 40,
+    "object_px": 2989,
+    "range_m": 1.8627626103851926,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 237
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 3.4333517086467973,
+      "mae_object": 1.5461244537366976,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 237,
+        "n": 2135,
+        "accuracy": 0.5189695550351288
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 3.6997772787248375,
+      "mae_object": 1.5532816094628779,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 237,
+        "n": 2135,
+        "accuracy": 0.5189695550351288
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 4.62940078974148,
+      "mae_object": 4.071458745308144,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 237,
+        "n": 2135,
+        "accuracy": 0.5049180327868853
+       }
+      }
+     },
+     "least squares": {
+      "mae": 4.679877126747251,
+      "mae_object": 4.124280102814286,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 237,
+        "n": 2135,
+        "accuracy": 0.5053864168618267
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 3.9922613006482903,
+      "mae_object": 4.856319624616096,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 237,
+        "n": 2135,
+        "accuracy": 0.5035128805620609
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.3109528926597835,
+     "least squares": 0.12411618592294113
+    }
+   },
+   "111.0": {
+    "seeds": 10,
+    "frames": 40,
+    "object_px": 3212,
+    "range_m": 2.0910907280725732,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 267
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 4.034280510065357,
+      "mae_object": 5.275537085247133,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 267,
+        "n": 2419,
+        "accuracy": 0.4836709384042993
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 4.037880882581446,
+      "mae_object": 4.971342559838876,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 267,
+        "n": 2419,
+        "accuracy": 0.4836709384042993
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 3.935746827125127,
+      "mae_object": 5.8040556072891025,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 267,
+        "n": 2419,
+        "accuracy": 0.49855312112443156
+       }
+      }
+     },
+     "least squares": {
+      "mae": 3.9242281410545288,
+      "mae_object": 5.757216007602906,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 267,
+        "n": 2419,
+        "accuracy": 0.4989665150888797
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 6.486429433064028,
+      "mae_object": 10.092396330539914,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 267,
+        "n": 2419,
+        "accuracy": 0.4915254237288136
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.20717706829312998,
+     "least squares": 0.05507587232133608
+    }
+   },
+   "116.0": {
+    "seeds": 9,
+    "frames": 40,
+    "object_px": 2477,
+    "range_m": 2.2360898648054084,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 290
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.167175308791122,
+      "mae_object": 6.349750866404564,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 290,
+        "n": 2529,
+        "accuracy": 0.49110320284697506
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.17302130190011,
+      "mae_object": 6.3961396604260905,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 290,
+        "n": 2529,
+        "accuracy": 0.4903123764333729
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.41943189136796,
+      "mae_object": 4.964035831069211,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 290,
+        "n": 2529,
+        "accuracy": 0.4958481613285884
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.4037054465134724,
+      "mae_object": 4.935904492952162,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 290,
+        "n": 2529,
+        "accuracy": 0.4958481613285884
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 3.9066627166746533,
+      "mae_object": 6.133688924390735,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 290,
+        "n": 2529,
+        "accuracy": 0.4831949387109529
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.022289353816056894,
+     "least squares": 0.023515368058627962
+    }
+   },
+   "121.0": {
+    "seeds": 8,
+    "frames": 40,
+    "object_px": 2383,
+    "range_m": 2.528273874923785,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 287
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.3327212824316885,
+      "mae_object": 2.8524652526751586,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 287,
+        "n": 2518,
+        "accuracy": 0.4892772041302621
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.377590498520208,
+      "mae_object": 2.807635217147053,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 287,
+        "n": 2518,
+        "accuracy": 0.4912629070691025
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.10626219003445,
+      "mae_object": 4.017639362677299,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 287,
+        "n": 2518,
+        "accuracy": 0.48649722001588563
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.1076732033198478,
+      "mae_object": 3.9517760447803787,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 287,
+        "n": 2518,
+        "accuracy": 0.48610007942811756
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 3.0183322846823524,
+      "mae_object": 4.428808097683143,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 287,
+        "n": 2518,
+        "accuracy": 0.4908657664813344
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.36090479374124085,
+     "least squares": 0.043323215620543205
+    }
+   },
+   "126.0": {
+    "seeds": 9,
+    "frames": 40,
+    "object_px": 3275,
+    "range_m": 2.5514414899246933,
+    "luma": 8.0,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 353
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 2.284813021037278,
+      "mae_object": 2.0475004845662244,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 353,
+        "n": 3014,
+        "accuracy": 0.5212342402123424
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 2.3104196594357025,
+      "mae_object": 2.0128619697337244,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 353,
+        "n": 3014,
+        "accuracy": 0.5235567352355673
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 2.218541924285253,
+      "mae_object": 4.527935261296664,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 353,
+        "n": 3014,
+        "accuracy": 0.504313205043132
+       }
+      }
+     },
+     "least squares": {
+      "mae": 2.189674292246731,
+      "mae_object": 4.377452475970448,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 353,
+        "n": 3014,
+        "accuracy": 0.5086264100862641
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 3.2546332684088,
+      "mae_object": 5.334429536607378,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 353,
+        "n": 3014,
+        "accuracy": 0.4608493696084937
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.061229251352068685,
+     "least squares": 0.08524081950888629
+    }
+   },
+   "131.0": {
+    "seeds": 10,
+    "frames": 40,
+    "object_px": 3477,
+    "range_m": 2.5573661457644232,
+    "luma": 8.0,
+    "outline_px": {
+     "distinct": 0,
+     "similar": 342
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.3347513774245894,
+      "mae_object": 1.28104432250415,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 342,
+        "n": 2897,
+        "accuracy": 0.5188125647221263
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.5540120645674047,
+      "mae_object": 1.2557769657685343,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 342,
+        "n": 2897,
+        "accuracy": 0.5205384880911288
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.2711695567048167,
+      "mae_object": 3.1077721689465023,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 342,
+        "n": 2897,
+        "accuracy": 0.4777355885398688
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.2679733572198957,
+      "mae_object": 3.0787263300091237,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 342,
+        "n": 2897,
+        "accuracy": 0.4725578184328616
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 2.3130149604171053,
+      "mae_object": 4.115646082809776,
+      "outline": {
+       "distinct": {
+        "n_outline": 0,
+        "n": 0,
+        "accuracy": NaN
+       },
+       "similar": {
+        "n_outline": 342,
+        "n": 2897,
+        "accuracy": 0.4532274767000345
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.5748912968452425,
+     "least squares": 0.025034274724259523
+    }
+   },
+   "136.0": {
+    "seeds": 7,
+    "frames": 40,
+    "object_px": 3398,
+    "range_m": 2.6155998493866646,
+    "luma": 7.666666507720947,
+    "outline_px": {
+     "distinct": 67,
+     "similar": 279
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.2222406358805258,
+      "mae_object": 1.4578807506909772,
+      "outline": {
+       "distinct": {
+        "n_outline": 67,
+        "n": 563,
+        "accuracy": 0.5364120781527532
+       },
+       "similar": {
+        "n_outline": 279,
+        "n": 2424,
+        "accuracy": 0.5585808580858086
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.4183003272171635,
+      "mae_object": 0.28676161574849446,
+      "outline": {
+       "distinct": {
+        "n_outline": 67,
+        "n": 563,
+        "accuracy": 0.866785079928952
+       },
+       "similar": {
+        "n_outline": 279,
+        "n": 2424,
+        "accuracy": 0.5523927392739274
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 1.2225595944901149,
+      "mae_object": 2.8918284548303177,
+      "outline": {
+       "distinct": {
+        "n_outline": 67,
+        "n": 563,
+        "accuracy": 0.605683836589698
+       },
+       "similar": {
+        "n_outline": 279,
+        "n": 2424,
+        "accuracy": 0.4793729372937294
+       }
+      }
+     },
+     "least squares": {
+      "mae": 1.2362751416780093,
+      "mae_object": 2.8590690784708768,
+      "outline": {
+       "distinct": {
+        "n_outline": 67,
+        "n": 563,
+        "accuracy": 0.8206039076376554
+       },
+       "similar": {
+        "n_outline": 279,
+        "n": 2424,
+        "accuracy": 0.485973597359736
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 1.1967339174123919,
+      "mae_object": 3.2627646988013645,
+      "outline": {
+       "distinct": {
+        "n_outline": 67,
+        "n": 563,
+        "accuracy": 0.4635879218472469
+       },
+       "similar": {
+        "n_outline": 279,
+        "n": 2424,
+        "accuracy": 0.4583333333333333
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.6861938947283731,
+     "least squares": 0.03844181317744277
+    }
+   },
+   "141.0": {
+    "seeds": 8,
+    "frames": 40,
+    "object_px": 3691,
+    "range_m": 2.4678859662795296,
+    "luma": 7.333333492279053,
+    "outline_px": {
+     "distinct": 43,
+     "similar": 310
+    },
+    "fills": {
+     "Gaussian": {
+      "mae": 1.0935332267246236,
+      "mae_object": 1.2788575389036763,
+      "outline": {
+       "distinct": {
+        "n_outline": 43,
+        "n": 387,
+        "accuracy": 0.5607235142118863
+       },
+       "similar": {
+        "n_outline": 310,
+        "n": 2644,
+        "accuracy": 0.49886535552193645
+       }
+      }
+     },
+     "joint bilateral": {
+      "mae": 1.13306462866939,
+      "mae_object": 0.72739565398178,
+      "outline": {
+       "distinct": {
+        "n_outline": 43,
+        "n": 387,
+        "accuracy": 0.8552971576227391
+       },
+       "similar": {
+        "n_outline": 310,
+        "n": 2644,
+        "accuracy": 0.5310136157337367
+       }
+      }
+     },
+     "least squares, blank guide": {
+      "mae": 0.9517414507087324,
+      "mae_object": 2.1219579680779788,
+      "outline": {
+       "distinct": {
+        "n_outline": 43,
+        "n": 387,
+        "accuracy": 0.5607235142118863
+       },
+       "similar": {
+        "n_outline": 310,
+        "n": 2644,
+        "accuracy": 0.4807110438729198
+       }
+      }
+     },
+     "least squares": {
+      "mae": 0.9591039365860905,
+      "mae_object": 2.113170701901566,
+      "outline": {
+       "distinct": {
+        "n_outline": 43,
+        "n": 387,
+        "accuracy": 0.5607235142118863
+       },
+       "similar": {
+        "n_outline": 310,
+        "n": 2644,
+        "accuracy": 0.4799546142208775
+       }
+      }
+     },
+     "constant (median seed)": {
+      "mae": 0.9755802696973779,
+      "mae_object": 3.249323959769435,
+      "outline": {
+       "distinct": {
+        "n_outline": 43,
+        "n": 387,
+        "accuracy": 0.4392764857881137
+       },
+       "similar": {
+        "n_outline": 310,
+        "n": 2644,
+        "accuracy": 0.4583963691376702
+       }
+      }
+     }
+    },
+    "photo_changes_m": {
+     "joint bilateral": 0.22662418478423194,
+     "least squares": 0.03066955162926846
+    }
+   }
+  },
+  "shown": {
+   "t": 141.0,
+   "seeds": 8,
+   "frames": 40,
+   "object_px": 3691,
+   "range_m": 2.4678859662795296,
+   "luma": 7.333333492279053,
+   "outline_px": {
+    "distinct": 43,
+    "similar": 310
+   },
+   "fills": {
+    "Gaussian": {
+     "mae": 1.0935332267246236,
+     "mae_object": 1.2788575389036763,
+     "outline": {
+      "distinct": {
+       "n_outline": 43,
+       "n": 387,
+       "accuracy": 0.5607235142118863
+      },
+      "similar": {
+       "n_outline": 310,
+       "n": 2644,
+       "accuracy": 0.49886535552193645
+      }
+     }
+    },
+    "joint bilateral": {
+     "mae": 1.13306462866939,
+     "mae_object": 0.72739565398178,
+     "outline": {
+      "distinct": {
+       "n_outline": 43,
+       "n": 387,
+       "accuracy": 0.8552971576227391
+      },
+      "similar": {
+       "n_outline": 310,
+       "n": 2644,
+       "accuracy": 0.5310136157337367
+      }
+     }
+    },
+    "least squares, blank guide": {
+     "mae": 0.9517414507087324,
+     "mae_object": 2.1219579680779788,
+     "outline": {
+      "distinct": {
+       "n_outline": 43,
+       "n": 387,
+       "accuracy": 0.5607235142118863
+      },
+      "similar": {
+       "n_outline": 310,
+       "n": 2644,
+       "accuracy": 0.4807110438729198
+      }
+     }
+    },
+    "least squares": {
+     "mae": 0.9591039365860905,
+     "mae_object": 2.113170701901566,
+     "outline": {
+      "distinct": {
+       "n_outline": 43,
+       "n": 387,
+       "accuracy": 0.5607235142118863
+      },
+      "similar": {
+       "n_outline": 310,
+       "n": 2644,
+       "accuracy": 0.4799546142208775
+      }
+     }
+    },
+    "constant (median seed)": {
+     "mae": 0.9755802696973779,
+     "mae_object": 3.249323959769435,
+     "outline": {
+      "distinct": {
+       "n_outline": 43,
+       "n": 387,
+       "accuracy": 0.4392764857881137
+      },
+      "similar": {
+       "n_outline": 310,
+       "n": 2644,
+       "accuracy": 0.4583963691376702
+      }
+     }
+    }
+   },
+   "photo_changes_m": {
+    "joint bilateral": 0.22662418478423194,
+    "least squares": 0.03066955162926846
+   }
+  }
+ },
+ "params": {
+  "centre_day": [
+   -13.17,
+   -9.88
+  ],
+  "centre_night": [
+   -2.76,
+   0.08
+  ],
+  "step": 5.0,
+  "window": 1.0,
+  "radius": 0.9,
+  "scale": 0.25,
+  "sigma_x": 100.0,
+  "sigma_y": 320.0,
+  "sigma_c": 0.08,
+  "ls_sigma": 0.05,
+  "ls_lambda": 1.0
+ }
+}

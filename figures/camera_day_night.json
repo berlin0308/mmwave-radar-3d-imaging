@@ -1,0 +1,856 @@
+{
+ "day": {
+  "trace": "2026-11-03.17-01-12",
+  "window": [
+   30.0,
+   165.0
+  ],
+  "shown": 95.0,
+  "summary": {
+   "frames": 45,
+   "brightness": 93.0,
+   "dark": 0.0071706211419753085,
+   "keypoints": 658.0,
+   "matches": 378.0,
+   "inliers": 300.0,
+   "steps": 67500,
+   "step_contrast_median": 2.8287100791931152,
+   "steps_visible": 0.0821037037037037,
+   "steps_hidden": 0.7555555555555555
+  },
+  "rows": [
+   {
+    "t": 30.0,
+    "brightness": 98.0,
+    "dark": 0.0071706211419753085,
+    "keypoints": 588,
+    "matches": 317,
+    "inliers": 220,
+    "steps": 1500
+   },
+   {
+    "t": 33.0,
+    "brightness": 97.0,
+    "dark": 0.004896315586419753,
+    "keypoints": 680,
+    "matches": 410,
+    "inliers": 313,
+    "steps": 1500
+   },
+   {
+    "t": 36.0,
+    "brightness": 97.0,
+    "dark": 0.005096932870370371,
+    "keypoints": 680,
+    "matches": 357,
+    "inliers": 256,
+    "steps": 1500
+   },
+   {
+    "t": 39.0,
+    "brightness": 94.0,
+    "dark": 0.009558738425925925,
+    "keypoints": 567,
+    "matches": 294,
+    "inliers": 203,
+    "steps": 1500
+   },
+   {
+    "t": 42.0,
+    "brightness": 94.0,
+    "dark": 0.007456114969135803,
+    "keypoints": 585,
+    "matches": 305,
+    "inliers": 226,
+    "steps": 1500
+   },
+   {
+    "t": 45.0,
+    "brightness": 95.0,
+    "dark": 0.007777295524691358,
+    "keypoints": 682,
+    "matches": 319,
+    "inliers": 216,
+    "steps": 1500
+   },
+   {
+    "t": 48.0,
+    "brightness": 94.0,
+    "dark": 0.0025009645061728394,
+    "keypoints": 600,
+    "matches": 281,
+    "inliers": 223,
+    "steps": 1500
+   },
+   {
+    "t": 51.0,
+    "brightness": 77.0,
+    "dark": 0.0069974922839506175,
+    "keypoints": 1306,
+    "matches": 587,
+    "inliers": 381,
+    "steps": 1500
+   },
+   {
+    "t": 54.0,
+    "brightness": 54.0,
+    "dark": 0.02044753086419753,
+    "keypoints": 1497,
+    "matches": 641,
+    "inliers": 481,
+    "steps": 1500
+   },
+   {
+    "t": 57.0,
+    "brightness": 40.0,
+    "dark": 0.06705970293209877,
+    "keypoints": 1550,
+    "matches": 895,
+    "inliers": 701,
+    "steps": 1500
+   },
+   {
+    "t": 60.0,
+    "brightness": 36.0,
+    "dark": 0.08689670138888889,
+    "keypoints": 1659,
+    "matches": 766,
+    "inliers": 607,
+    "steps": 1500
+   },
+   {
+    "t": 63.0,
+    "brightness": 33.0,
+    "dark": 0.09639226466049383,
+    "keypoints": 1714,
+    "matches": 912,
+    "inliers": 717,
+    "steps": 1500
+   },
+   {
+    "t": 66.0,
+    "brightness": 30.0,
+    "dark": 0.12789496527777777,
+    "keypoints": 1532,
+    "matches": 878,
+    "inliers": 703,
+    "steps": 1500
+   },
+   {
+    "t": 69.0,
+    "brightness": 29.0,
+    "dark": 0.12274836033950617,
+    "keypoints": 1284,
+    "matches": 683,
+    "inliers": 540,
+    "steps": 1500
+   },
+   {
+    "t": 72.0,
+    "brightness": 31.0,
+    "dark": 0.09122444058641975,
+    "keypoints": 869,
+    "matches": 509,
+    "inliers": 431,
+    "steps": 1500
+   },
+   {
+    "t": 75.0,
+    "brightness": 42.0,
+    "dark": 0.029024402006172838,
+    "keypoints": 451,
+    "matches": 288,
+    "inliers": 242,
+    "steps": 1500
+   },
+   {
+    "t": 78.0,
+    "brightness": 78.0,
+    "dark": 0.0026813271604938273,
+    "keypoints": 669,
+    "matches": 388,
+    "inliers": 295,
+    "steps": 1500
+   },
+   {
+    "t": 81.0,
+    "brightness": 95.0,
+    "dark": 0.0013329475308641976,
+    "keypoints": 593,
+    "matches": 378,
+    "inliers": 300,
+    "steps": 1500
+   },
+   {
+    "t": 84.0,
+    "brightness": 90.0,
+    "dark": 0.001160300925925926,
+    "keypoints": 658,
+    "matches": 449,
+    "inliers": 344,
+    "steps": 1500
+   },
+   {
+    "t": 87.0,
+    "brightness": 93.0,
+    "dark": 0.0015248842592592592,
+    "keypoints": 577,
+    "matches": 367,
+    "inliers": 276,
+    "steps": 1500
+   },
+   {
+    "t": 90.0,
+    "brightness": 93.0,
+    "dark": 0.002358699845679012,
+    "keypoints": 577,
+    "matches": 235,
+    "inliers": 158,
+    "steps": 1500
+   },
+   {
+    "t": 93.0,
+    "brightness": 97.0,
+    "dark": 0.003107638888888889,
+    "keypoints": 578,
+    "matches": 184,
+    "inliers": 127,
+    "steps": 1500
+   },
+   {
+    "t": 96.0,
+    "brightness": 103.0,
+    "dark": 0.0032547260802469136,
+    "keypoints": 645,
+    "matches": 200,
+    "inliers": 133,
+    "steps": 1500
+   },
+   {
+    "t": 99.0,
+    "brightness": 102.0,
+    "dark": 0.0033646797839506173,
+    "keypoints": 572,
+    "matches": 191,
+    "inliers": 131,
+    "steps": 1500
+   },
+   {
+    "t": 102.0,
+    "brightness": 100.0,
+    "dark": 0.005534336419753086,
+    "keypoints": 571,
+    "matches": 322,
+    "inliers": 229,
+    "steps": 1500
+   },
+   {
+    "t": 105.0,
+    "brightness": 101.0,
+    "dark": 0.009417438271604938,
+    "keypoints": 721,
+    "matches": 422,
+    "inliers": 347,
+    "steps": 1500
+   },
+   {
+    "t": 108.0,
+    "brightness": 97.0,
+    "dark": 0.00750048225308642,
+    "keypoints": 746,
+    "matches": 253,
+    "inliers": 172,
+    "steps": 1500
+   },
+   {
+    "t": 111.0,
+    "brightness": 98.0,
+    "dark": 0.004748746141975309,
+    "keypoints": 626,
+    "matches": 284,
+    "inliers": 204,
+    "steps": 1500
+   },
+   {
+    "t": 114.0,
+    "brightness": 98.0,
+    "dark": 0.0038599537037037036,
+    "keypoints": 497,
+    "matches": 197,
+    "inliers": 144,
+    "steps": 1500
+   },
+   {
+    "t": 117.0,
+    "brightness": 95.0,
+    "dark": 0.0021629050925925926,
+    "keypoints": 580,
+    "matches": 381,
+    "inliers": 314,
+    "steps": 1500
+   },
+   {
+    "t": 120.0,
+    "brightness": 94.0,
+    "dark": 0.001755883487654321,
+    "keypoints": 599,
+    "matches": 193,
+    "inliers": 144,
+    "steps": 1500
+   },
+   {
+    "t": 123.0,
+    "brightness": 93.0,
+    "dark": 0.0017713155864197531,
+    "keypoints": 438,
+    "matches": 157,
+    "inliers": 117,
+    "steps": 1500
+   },
+   {
+    "t": 126.0,
+    "brightness": 92.0,
+    "dark": 0.001566358024691358,
+    "keypoints": 638,
+    "matches": 425,
+    "inliers": 358,
+    "steps": 1500
+   },
+   {
+    "t": 129.0,
+    "brightness": 84.0,
+    "dark": 0.00193335262345679,
+    "keypoints": 658,
+    "matches": 401,
+    "inliers": 302,
+    "steps": 1500
+   },
+   {
+    "t": 132.0,
+    "brightness": 51.0,
+    "dark": 0.016947820216049382,
+    "keypoints": 568,
+    "matches": 349,
+    "inliers": 300,
+    "steps": 1500
+   },
+   {
+    "t": 135.0,
+    "brightness": 31.0,
+    "dark": 0.08344859182098766,
+    "keypoints": 1037,
+    "matches": 625,
+    "inliers": 507,
+    "steps": 1500
+   },
+   {
+    "t": 138.0,
+    "brightness": 30.0,
+    "dark": 0.15160686728395062,
+    "keypoints": 1492,
+    "matches": 832,
+    "inliers": 646,
+    "steps": 1500
+   },
+   {
+    "t": 141.0,
+    "brightness": 32.0,
+    "dark": 0.11711998456790124,
+    "keypoints": 1622,
+    "matches": 771,
+    "inliers": 588,
+    "steps": 1500
+   },
+   {
+    "t": 144.0,
+    "brightness": 36.0,
+    "dark": 0.06426793981481481,
+    "keypoints": 1581,
+    "matches": 777,
+    "inliers": 596,
+    "steps": 1500
+   },
+   {
+    "t": 147.0,
+    "brightness": 51.0,
+    "dark": 0.03548514660493827,
+    "keypoints": 1562,
+    "matches": 879,
+    "inliers": 694,
+    "steps": 1500
+   },
+   {
+    "t": 150.0,
+    "brightness": 72.0,
+    "dark": 0.01880979938271605,
+    "keypoints": 1486,
+    "matches": 843,
+    "inliers": 656,
+    "steps": 1500
+   },
+   {
+    "t": 153.0,
+    "brightness": 82.0,
+    "dark": 0.012172067901234568,
+    "keypoints": 1345,
+    "matches": 575,
+    "inliers": 385,
+    "steps": 1500
+   },
+   {
+    "t": 156.0,
+    "brightness": 100.0,
+    "dark": 0.006029610339506173,
+    "keypoints": 614,
+    "matches": 369,
+    "inliers": 264,
+    "steps": 1500
+   },
+   {
+    "t": 159.0,
+    "brightness": 96.0,
+    "dark": 0.0040335648148148145,
+    "keypoints": 583,
+    "matches": 257,
+    "inliers": 190,
+    "steps": 1500
+   },
+   {
+    "t": 162.0,
+    "brightness": 98.0,
+    "dark": 0.008818479938271605,
+    "keypoints": 555,
+    "matches": 279,
+    "inliers": 208,
+    "steps": 1500
+   }
+  ]
+ },
+ "night": {
+  "trace": "2026-11-19.17-55-35",
+  "window": [
+   10.0,
+   143.0
+  ],
+  "shown": 70.0,
+  "summary": {
+   "frames": 45,
+   "brightness": 8.0,
+   "dark": 0.9088242669753086,
+   "keypoints": 1027.0,
+   "matches": 371.0,
+   "inliers": 294.0,
+   "steps": 67500,
+   "step_contrast_median": 0.40524429082870483,
+   "steps_visible": 0.021777777777777778,
+   "steps_hidden": 0.9416296296296296
+  },
+  "rows": [
+   {
+    "t": 10.0,
+    "brightness": 8.0,
+    "dark": 0.8726191165123457,
+    "keypoints": 508,
+    "matches": 160,
+    "inliers": 138,
+    "steps": 1500
+   },
+   {
+    "t": 13.0,
+    "brightness": 8.0,
+    "dark": 0.8655087770061728,
+    "keypoints": 441,
+    "matches": 132,
+    "inliers": 108,
+    "steps": 1500
+   },
+   {
+    "t": 16.0,
+    "brightness": 8.0,
+    "dark": 0.857124324845679,
+    "keypoints": 497,
+    "matches": 283,
+    "inliers": 256,
+    "steps": 1500
+   },
+   {
+    "t": 19.0,
+    "brightness": 8.0,
+    "dark": 0.8879263117283951,
+    "keypoints": 1263,
+    "matches": 769,
+    "inliers": 697,
+    "steps": 1500
+   },
+   {
+    "t": 22.0,
+    "brightness": 8.0,
+    "dark": 0.9090282600308642,
+    "keypoints": 1364,
+    "matches": 645,
+    "inliers": 593,
+    "steps": 1500
+   },
+   {
+    "t": 25.0,
+    "brightness": 8.0,
+    "dark": 0.9533145254629629,
+    "keypoints": 1005,
+    "matches": 450,
+    "inliers": 417,
+    "steps": 1500
+   },
+   {
+    "t": 28.0,
+    "brightness": 7.0,
+    "dark": 0.9697347608024691,
+    "keypoints": 663,
+    "matches": 149,
+    "inliers": 131,
+    "steps": 1500
+   },
+   {
+    "t": 31.0,
+    "brightness": 7.0,
+    "dark": 0.9478959297839507,
+    "keypoints": 1226,
+    "matches": 460,
+    "inliers": 400,
+    "steps": 1500
+   },
+   {
+    "t": 34.0,
+    "brightness": 7.0,
+    "dark": 0.922758487654321,
+    "keypoints": 1923,
+    "matches": 801,
+    "inliers": 728,
+    "steps": 1500
+   },
+   {
+    "t": 37.0,
+    "brightness": 8.0,
+    "dark": 0.9048837770061728,
+    "keypoints": 2090,
+    "matches": 852,
+    "inliers": 770,
+    "steps": 1500
+   },
+   {
+    "t": 40.0,
+    "brightness": 8.0,
+    "dark": 0.9134799382716049,
+    "keypoints": 1539,
+    "matches": 626,
+    "inliers": 583,
+    "steps": 1500
+   },
+   {
+    "t": 43.0,
+    "brightness": 8.0,
+    "dark": 0.9430541087962963,
+    "keypoints": 1416,
+    "matches": 476,
+    "inliers": 443,
+    "steps": 1500
+   },
+   {
+    "t": 46.0,
+    "brightness": 8.0,
+    "dark": 0.9396108217592593,
+    "keypoints": 1230,
+    "matches": 485,
+    "inliers": 440,
+    "steps": 1500
+   },
+   {
+    "t": 49.0,
+    "brightness": 8.0,
+    "dark": 0.935762924382716,
+    "keypoints": 1041,
+    "matches": 193,
+    "inliers": 168,
+    "steps": 1500
+   },
+   {
+    "t": 52.0,
+    "brightness": 8.0,
+    "dark": 0.916177662037037,
+    "keypoints": 814,
+    "matches": 277,
+    "inliers": 232,
+    "steps": 1500
+   },
+   {
+    "t": 55.0,
+    "brightness": 8.0,
+    "dark": 0.8862229938271605,
+    "keypoints": 667,
+    "matches": 254,
+    "inliers": 212,
+    "steps": 1500
+   },
+   {
+    "t": 58.0,
+    "brightness": 8.0,
+    "dark": 0.8856876929012346,
+    "keypoints": 955,
+    "matches": 330,
+    "inliers": 294,
+    "steps": 1500
+   },
+   {
+    "t": 61.0,
+    "brightness": 8.0,
+    "dark": 0.891880787037037,
+    "keypoints": 831,
+    "matches": 230,
+    "inliers": 164,
+    "steps": 1500
+   },
+   {
+    "t": 64.0,
+    "brightness": 8.0,
+    "dark": 0.9005883487654321,
+    "keypoints": 1139,
+    "matches": 193,
+    "inliers": 144,
+    "steps": 1500
+   },
+   {
+    "t": 67.0,
+    "brightness": 8.0,
+    "dark": 0.9088242669753086,
+    "keypoints": 707,
+    "matches": 166,
+    "inliers": 130,
+    "steps": 1500
+   },
+   {
+    "t": 70.0,
+    "brightness": 8.0,
+    "dark": 0.9145331790123457,
+    "keypoints": 458,
+    "matches": 122,
+    "inliers": 96,
+    "steps": 1500
+   },
+   {
+    "t": 73.0,
+    "brightness": 8.0,
+    "dark": 0.8999831211419753,
+    "keypoints": 616,
+    "matches": 167,
+    "inliers": 151,
+    "steps": 1500
+   },
+   {
+    "t": 76.0,
+    "brightness": 8.0,
+    "dark": 0.8527358217592592,
+    "keypoints": 625,
+    "matches": 112,
+    "inliers": 95,
+    "steps": 1500
+   },
+   {
+    "t": 79.0,
+    "brightness": 8.0,
+    "dark": 0.8529697145061729,
+    "keypoints": 611,
+    "matches": 156,
+    "inliers": 127,
+    "steps": 1500
+   },
+   {
+    "t": 82.0,
+    "brightness": 8.0,
+    "dark": 0.8523943865740741,
+    "keypoints": 365,
+    "matches": 137,
+    "inliers": 118,
+    "steps": 1500
+   },
+   {
+    "t": 85.0,
+    "brightness": 8.0,
+    "dark": 0.8548948688271605,
+    "keypoints": 1005,
+    "matches": 324,
+    "inliers": 284,
+    "steps": 1500
+   },
+   {
+    "t": 88.0,
+    "brightness": 8.0,
+    "dark": 0.8686439043209877,
+    "keypoints": 1211,
+    "matches": 695,
+    "inliers": 617,
+    "steps": 1500
+   },
+   {
+    "t": 91.0,
+    "brightness": 8.0,
+    "dark": 0.9003279320987654,
+    "keypoints": 1516,
+    "matches": 897,
+    "inliers": 817,
+    "steps": 1500
+   },
+   {
+    "t": 94.0,
+    "brightness": 8.0,
+    "dark": 0.9449884259259259,
+    "keypoints": 1379,
+    "matches": 606,
+    "inliers": 550,
+    "steps": 1500
+   },
+   {
+    "t": 97.0,
+    "brightness": 8.0,
+    "dark": 0.947719425154321,
+    "keypoints": 1591,
+    "matches": 592,
+    "inliers": 540,
+    "steps": 1500
+   },
+   {
+    "t": 100.0,
+    "brightness": 8.0,
+    "dark": 0.9227483603395061,
+    "keypoints": 2122,
+    "matches": 855,
+    "inliers": 749,
+    "steps": 1500
+   },
+   {
+    "t": 103.0,
+    "brightness": 8.0,
+    "dark": 0.8999373070987654,
+    "keypoints": 2395,
+    "matches": 1030,
+    "inliers": 894,
+    "steps": 1500
+   },
+   {
+    "t": 106.0,
+    "brightness": 8.0,
+    "dark": 0.8889014274691358,
+    "keypoints": 2487,
+    "matches": 915,
+    "inliers": 800,
+    "steps": 1500
+   },
+   {
+    "t": 109.0,
+    "brightness": 8.0,
+    "dark": 0.9106447723765432,
+    "keypoints": 1703,
+    "matches": 669,
+    "inliers": 615,
+    "steps": 1500
+   },
+   {
+    "t": 112.0,
+    "brightness": 8.0,
+    "dark": 0.9299184992283951,
+    "keypoints": 1722,
+    "matches": 537,
+    "inliers": 474,
+    "steps": 1500
+   },
+   {
+    "t": 115.0,
+    "brightness": 8.0,
+    "dark": 0.9338078703703704,
+    "keypoints": 1697,
+    "matches": 609,
+    "inliers": 549,
+    "steps": 1500
+   },
+   {
+    "t": 118.0,
+    "brightness": 8.0,
+    "dark": 0.9337635030864198,
+    "keypoints": 1384,
+    "matches": 473,
+    "inliers": 432,
+    "steps": 1500
+   },
+   {
+    "t": 121.0,
+    "brightness": 8.0,
+    "dark": 0.9303829089506173,
+    "keypoints": 1027,
+    "matches": 375,
+    "inliers": 333,
+    "steps": 1500
+   },
+   {
+    "t": 124.0,
+    "brightness": 8.0,
+    "dark": 0.9088560956790124,
+    "keypoints": 826,
+    "matches": 292,
+    "inliers": 239,
+    "steps": 1500
+   },
+   {
+    "t": 127.0,
+    "brightness": 8.0,
+    "dark": 0.885727237654321,
+    "keypoints": 749,
+    "matches": 280,
+    "inliers": 235,
+    "steps": 1500
+   },
+   {
+    "t": 130.0,
+    "brightness": 9.0,
+    "dark": 0.8773220486111111,
+    "keypoints": 1345,
+    "matches": 402,
+    "inliers": 319,
+    "steps": 1500
+   },
+   {
+    "t": 133.0,
+    "brightness": 8.0,
+    "dark": 0.887081886574074,
+    "keypoints": 862,
+    "matches": 371,
+    "inliers": 289,
+    "steps": 1500
+   },
+   {
+    "t": 136.0,
+    "brightness": 8.0,
+    "dark": 0.8919844714506173,
+    "keypoints": 915,
+    "matches": 223,
+    "inliers": 171,
+    "steps": 1500
+   },
+   {
+    "t": 139.0,
+    "brightness": 8.0,
+    "dark": 0.9089756944444445,
+    "keypoints": 712,
+    "matches": 216,
+    "inliers": 175,
+    "steps": 1500
+   },
+   {
+    "t": 142.0,
+    "brightness": 8.0,
+    "dark": 0.9147371720679013,
+    "keypoints": 629,
+    "matches": 217,
+    "inliers": 167,
+    "steps": 1500
+   }
+  ]
+ }
+}

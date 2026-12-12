@@ -138,6 +138,8 @@ def main():
     row_v = np.interp(cols_u, uvs[order, 0], uvs[order, 1]); jn = np.abs(cols_u[:, None] - uvs[None, :, 0]).argmin(axis=1)
     fills["edge-aware least squares"], conf["edge-aware least squares"] = wls_fill(
         lab, np.stack([cols_u, row_v], axis=1), d[jn], a.ls_sigma, a.ls_lambda, radius=0, weight=w[jn])
+    # the same solve on a blank guide: what the least-squares fill does without the photo (in the JSON, not drawn)
+    fills["least squares, blank guide"] = wls_fill(np.zeros_like(lab), np.stack([cols_u, row_v], axis=1), d[jn], a.ls_sigma, a.ls_lambda, radius=0, weight=w[jn])[0]
     fills["constant (median seed)"] = np.full((H, W), float(np.median(d)))
     sure = {k: c > a.min_conf * c.max() for k, c in conf.items()}
 

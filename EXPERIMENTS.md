@@ -282,6 +282,12 @@ GRT on the same orbit ([GRT.md](GRT.md) §12): at p > 0.9 it scores as by day (C
 
 ![Day and night orbits of the statue](figures/day_night_scotty.png)
 
+The camera on the same two walks (12/12). Over 45 frames per walk the median brightness falls from 93 to 8 of 255, and the color difference across the LiDAR's depth steps from 2.8 to 0.4 Lab units. ORB matching between frames does not drop (378 against 371 matches), so this is not evidence that a camera loses track at night. The dense fills were then run on 26 frames per walk with and without the photo, with seeds taken from the stacked points. By day 29 % of the statue's outline has a color edge and the photo moves the joint bilateral depth by 0.99 m; at night 3 % and 0.22 m. On the walks the photo does not lower the error even by day (2.24 against 2.14 m above the ground). On the still daytime takes it does help least squares: 77–78 % of the distinct outline kept, against 64–65 % for the same solve on a blank guide.
+
+![Day against night, four numbers](figures/day_night_bars.png)
+
+![Dense depth on the walks, with and without the photo](figures/orbit_dense_day_night.png)
+
 ---
 
 ## 9. Candidate extensions
