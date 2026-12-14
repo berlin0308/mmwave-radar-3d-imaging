@@ -80,9 +80,9 @@ I borrowed a handheld rig from the CMU WiSE Lab that carries the radar, a fishey
 
 \begin{figure}[tb]
 	\centering
-	\fig[0.75\linewidth]{overview.png}
-	\Description{Block diagram of the pipeline from the radar, camera and LiDAR to a 3D point cloud and a dense depth map.}
-	\caption{Overview of the project. The radar points go through my processing chain and the calibration. While walking, the static points are stacked into a 3D point cloud. On one photo, the points become depth seeds and are filled into a dense depth map. Both outputs are compared with the LiDAR. The small images are real outputs from each step.}
+	\fig[0.8\linewidth]{overview.png}
+	\Description{Diagram of the pipeline from the camera, LiDAR and radar through calibration to a fused depth map and a 3D point cloud.}
+	\caption{Overview of the project. The radar samples go through the classical chain that I wrote, or through the pretrained GRT model. A flat board gives the calibration between the camera, the LiDAR and the radar. On the right are the two outputs: the depth map from the radar and one photo, by day and at night, and the radar point cloud stacked over a walk, next to the LiDAR's.}
 	\label{fig:overview}
 \end{figure}
 
@@ -90,7 +90,15 @@ I borrowed a handheld rig from the CMU WiSE Lab that carries the radar, a fishey
 \section{The rig and the radar}
 \label{sec:chain}
 
-\paragraph{Rig and data} The rig is the WiSE Lab's handheld data-collection platform, the same kind that was used to collect the GRT dataset~\citep{Huang:GRT:2025}. It carries a TI AWR1843Boost radar with a DCA1000 board that records the raw samples (20 frames per second), a fisheye camera ($1920 \times 1080$, 30\,fps), an Ouster OS0-128 LiDAR (10\,Hz) and an IMU. All streams are recorded on one clock, and I match them by timestamp. I recorded on five days between 10/21 and 11/19: a board at taped distances indoors, eight board positions for the calibration, walks around a parked car and around the Scotty statue, and still takes in front of the statue. All processing is in Python.
+\paragraph{Rig and data} The rig is the WiSE Lab's handheld data-collection platform, the same kind that was used to collect the GRT dataset~\citep{Huang:GRT:2025}. It carries a TI AWR1843Boost radar with a DCA1000 board that records the raw samples (20 frames per second), a fisheye camera ($1920 \times 1080$, 30\,fps), an Ouster OS0-128 LiDAR (10\,Hz) and an IMU. All streams are recorded on one clock, and I match them by timestamp. I recorded on five days between 10/21 and 11/19: a board at taped distances indoors, eight board positions for the calibration, walks around a parked car and around the Scotty statue, and still takes in front of the statue. All processing is in Python. Figure~\ref{fig:radarchain} shows how the radar samples become points. The next paragraphs go through the steps.
+
+\begin{figure}[tb]
+	\centering
+	\fig[0.9\linewidth]{radar_chain.png}
+	\Description{The rig with the radar board marked, the timing of one chirp, the steps of the classical chain from the time signal to a point cloud, and the learned path through GRT.}
+	\caption{From one chirp to radar points. Left: the rig with the radar board marked, and the timing of one chirp. Middle: the classical chain. An FFT over the samples of a chirp gives the range spectrum, a second FFT over the chirps gives the range-Doppler map, CFAR picks the detections, and the angle of arrival turns them into points. Right: the learned path. GRT takes the whole cube of range, Doppler, azimuth and elevation and predicts a 3D occupancy grid.}
+	\label{fig:radarchain}
+\end{figure}
 
 \paragraph{Range} The radar sends a chirp, a signal whose frequency rises linearly with slope $S$ over a bandwidth $B$. The echo from a target at range $r$ comes back after a delay $\tau = 2r/c$. Mixing it with the chirp that is still being sent gives a tone with frequency
 \begin{equation}
