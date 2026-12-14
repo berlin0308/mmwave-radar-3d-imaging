@@ -1,0 +1,2461 @@
+{
+ "params": {
+  "sigma": 0.1
+ },
+ "summary": {
+  "day": {
+   "radar only": {
+    "statue": 1.4505945358102306,
+    "all": 2.143812045926832,
+    "covered": 1.0
+   },
+   "radar + photo colors": {
+    "statue": 2.270216828984691,
+    "all": 2.241293131718674,
+    "covered": 1.0
+   },
+   "camera only, scaled by the LiDAR": {
+    "statue": 0.7600827717663343,
+    "all": 0.9120119431872762,
+    "covered": 1.0
+   },
+   "camera depth, scaled by the radar": {
+    "statue": 0.5718554178280502,
+    "all": 1.0223876114802202,
+    "covered": 1.0
+   },
+   "radar, guided by the camera depth": {
+    "statue": 0.2696040137398545,
+    "all": 1.4631576305029652,
+    "covered": 1.0
+   },
+   "learned radar (GRT)": {
+    "statue": 0.3167423428936551,
+    "all": 1.3070668241757586,
+    "covered": 0.9995023548681556
+   },
+   "GRT, filtered with the camera depth": {
+    "statue": 0.3495300697546445,
+    "all": 1.6353285896895509,
+    "covered": 1.0
+   },
+   "camera depth, calibrated by GRT": {
+    "statue": 0.442191794661423,
+    "all": 1.4199025875421014,
+    "covered": 1.0
+   },
+   "scale_radar": 0.35885116007198425,
+   "scale_lidar": 0.36893310487684694,
+   "best_on_statue": {
+    "radar only": 1,
+    "radar + photo colors": 0,
+    "camera only, scaled by the LiDAR": 0,
+    "camera depth, scaled by the radar": 2,
+    "radar, guided by the camera depth": 10,
+    "learned radar (GRT)": 5,
+    "GRT, filtered with the camera depth": 8,
+    "camera depth, calibrated by GRT": 0
+   }
+  },
+  "night": {
+   "radar only": {
+    "statue": 2.079397545056949,
+    "all": 2.172494529184692,
+    "covered": 1.0
+   },
+   "radar + photo colors": {
+    "statue": 2.039928183969699,
+    "all": 2.1724243901690787,
+    "covered": 1.0
+   },
+   "camera only, scaled by the LiDAR": {
+    "statue": 1.7702923144165599,
+    "all": 1.431594191693904,
+    "covered": 1.0
+   },
+   "camera depth, scaled by the radar": {
+    "statue": 1.634499169589388,
+    "all": 1.5451548564144637,
+    "covered": 1.0
+   },
+   "radar, guided by the camera depth": {
+    "statue": 0.25464102223849244,
+    "all": 1.5818622403369376,
+    "covered": 1.0
+   },
+   "learned radar (GRT)": {
+    "statue": 0.3234007981984773,
+    "all": 1.3513364011558338,
+    "covered": 0.9934223915189191
+   },
+   "GRT, filtered with the camera depth": {
+    "statue": 0.2896263485511388,
+    "all": 1.8926288316398878,
+    "covered": 1.0
+   },
+   "camera depth, calibrated by GRT": {
+    "statue": 0.40180924935407286,
+    "all": 1.8925219609974984,
+    "covered": 1.0
+   },
+   "scale_radar": 0.39589364357460693,
+   "scale_lidar": 0.4245639781685342,
+   "best_on_statue": {
+    "radar only": 0,
+    "radar + photo colors": 0,
+    "camera only, scaled by the LiDAR": 0,
+    "camera depth, scaled by the radar": 1,
+    "radar, guided by the camera depth": 10,
+    "learned radar (GRT)": 0,
+    "GRT, filtered with the camera depth": 12,
+    "camera depth, calibrated by GRT": 3
+   }
+  }
+ },
+ "frames": {
+  "day": {
+   "36.0": {
+    "radar only": {
+     "statue": 3.585062816842078,
+     "all": 2.133564920904841,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 3.5809185691088032,
+     "all": 1.8655571199624266,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.6524091112901427,
+     "all": 1.294151125481069,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.29462495131033883,
+     "all": 1.4676732410423594,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 3.0796937174346084,
+     "all": 1.7843608853312904,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.6997769716542639,
+     "all": 1.4162984901701985,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 1.0346600130507073,
+     "all": 2.178431002945298,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 1.516695939059406,
+     "all": 1.687707376216959,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3279301527491164,
+    "scale_lidar": 0.3520089655373755,
+    "seeds": 9
+   },
+   "41.0": {
+    "radar only": {
+     "statue": 0.8192409117059867,
+     "all": 1.6973493260165307,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 0.8934296271953924,
+     "all": 2.3011532999726843,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.616193984736443,
+     "all": 0.960550851533124,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.3087898629973563,
+     "all": 1.1718577686797937,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.20355399574831942,
+     "all": 0.9899085659256178,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.36982486125103253,
+     "all": 1.4567251748498307,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.6861339172634918,
+     "all": 1.7400824157346233,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.7691661506103545,
+     "all": 1.3199762227212946,
+     "covered": 1.0
+    },
+    "scale_radar": 0.325494132295505,
+    "scale_lidar": 0.3553107645337267,
+    "seeds": 7
+   },
+   "46.0": {
+    "radar only": {
+     "statue": 1.3503192798230303,
+     "all": 1.6112895669949918,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.5527150997108254,
+     "all": 2.6139149982353223,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.6482046378984868,
+     "all": 0.9456800880786577,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.4580442593125941,
+     "all": 1.0329511310624535,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.24132519332159802,
+     "all": 1.0657132389638104,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.2749902892216276,
+     "all": 1.378413724031893,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.4078447936732893,
+     "all": 2.062920347523339,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.4466643900899681,
+     "all": 1.987908901527132,
+     "covered": 1.0
+    },
+    "scale_radar": 0.33293799984527683,
+    "scale_lidar": 0.35392944851344044,
+    "seeds": 11
+   },
+   "51.0": {
+    "radar only": {
+     "statue": 2.3650437783948495,
+     "all": 2.57915944241217,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.2467396362400671,
+     "all": 3.028306933117796,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.5949198114769659,
+     "all": 1.0819740063473136,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.5560805426237825,
+     "all": 2.0243414085010234,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.33585525280063566,
+     "all": 1.5279629875236589,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.3079342999027004,
+     "all": 1.1805841563529567,
+     "covered": 0.9853157121879589
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.25518278939601885,
+     "all": 1.6198569859558103,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.3537935903400194,
+     "all": 1.7460616979986303,
+     "covered": 1.0
+    },
+    "scale_radar": 0.4439359943857354,
+    "scale_lidar": 0.3311493647970005,
+    "seeds": 8
+   },
+   "56.0": {
+    "radar only": {
+     "statue": 5.7445895815839245,
+     "all": 2.8041517445606425,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 5.884974673644536,
+     "all": 2.7368656165641703,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.535091986768407,
+     "all": 1.2091142418765248,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.512649367683143,
+     "all": 1.2088597783818722,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 4.883357634921857,
+     "all": 2.0749969540004076,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.23448861038244512,
+     "all": 2.3670425458909605,
+     "covered": 0.9997382884061764
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.3472511273441159,
+     "all": 2.416057003455169,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.52924959773759,
+     "all": 2.207298582144619,
+     "covered": 1.0
+    },
+    "scale_radar": 0.356330370430998,
+    "scale_lidar": 0.35917530135680004,
+    "seeds": 8
+   },
+   "61.0": {
+    "radar only": {
+     "statue": 3.0208279071569026,
+     "all": 3.327988308931768,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.2865134064936963,
+     "all": 2.9946815290849873,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.8164952706035581,
+     "all": 1.4369160434736226,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.963639376670595,
+     "all": 1.554465242662535,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.4847167712445058,
+     "all": 1.5234577571123948,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.5905913048436675,
+     "all": 1.6063555619627239,
+     "covered": 0.9630628761153767
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.3518090121651732,
+     "all": 1.7548885005754755,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.39706790534250713,
+     "all": 1.8203234535998198,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3704700802165949,
+    "scale_lidar": 0.3525253732063458,
+    "seeds": 10
+   },
+   "66.0": {
+    "radar only": {
+     "statue": 2.6985238554318847,
+     "all": 3.1742411289278882,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.9599972555756298,
+     "all": 2.754681416085726,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.434726449941759,
+     "all": 1.9953935089042445,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.5142177269236722,
+     "all": 1.5459536349739917,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.2608309684114581,
+     "all": 1.2306627158133707,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.17996433781083634,
+     "all": 1.783901192469396,
+     "covered": 0.9979285344381149
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.13849059033090985,
+     "all": 1.6508001934232914,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.5608954800459736,
+     "all": 1.6872463072065351,
+     "covered": 1.0
+    },
+    "scale_radar": 0.25625521570134113,
+    "scale_lidar": 0.3608183268134084,
+    "seeds": 12
+   },
+   "71.0": {
+    "radar only": {
+     "statue": 4.962402468355518,
+     "all": 2.8494734940403075,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 3.970006024493271,
+     "all": 2.479831269218031,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.1479084282238037,
+     "all": 1.2088831044891288,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.3997108425103941,
+     "all": 1.313704236336001,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.3244051297907375,
+     "all": 1.746496486385471,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.36416027670857887,
+     "all": 1.0643670689458857,
+     "covered": 0.9742727092816149
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.2509464401243177,
+     "all": 1.484151195065775,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.2893697286648516,
+     "all": 1.4245016408893516,
+     "covered": 1.0
+    },
+    "scale_radar": 0.254738923051612,
+    "scale_lidar": 0.34347246897595335,
+    "seeds": 7
+   },
+   "76.0": {
+    "radar only": {
+     "statue": 3.9551591669029618,
+     "all": 2.1540591709488233,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 4.64585971829861,
+     "all": 2.1814329634646636,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.930806317531311,
+     "all": 0.9464830006954048,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.6368920704020365,
+     "all": 1.0118240918979868,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.2783770590682509,
+     "all": 1.3420863562909227,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.3543428940929133,
+     "all": 1.2785916325415467,
+     "covered": 0.9804347826086957
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.17892125251325852,
+     "all": 1.4289290630046156,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.26365653721292553,
+     "all": 1.2329656607454726,
+     "covered": 1.0
+    },
+    "scale_radar": 0.30786542365802533,
+    "scale_lidar": 0.3415723317520783,
+    "seeds": 7
+   },
+   "81.0": {
+    "radar only": {
+     "statue": 1.575721114135911,
+     "all": 2.3525279832381556,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.7992570440396825,
+     "all": 2.329943722311969,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.6015198361020718,
+     "all": 0.6082870852845256,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.5388493359814294,
+     "all": 0.6072713351379041,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.20707369826825686,
+     "all": 1.7715114672633432,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.19177886874317968,
+     "all": 1.1073664112722257,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.3334307288479437,
+     "all": 1.532201276217905,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.2874078028964819,
+     "all": 1.1148681192054357,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3624979265612522,
+    "scale_lidar": 0.36958705870341113,
+    "seeds": 9
+   },
+   "86.0": {
+    "radar only": {
+     "statue": 1.8047581120064902,
+     "all": 1.28680029431098,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.4080060434976773,
+     "all": 1.965175647300039,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.377832663130842,
+     "all": 0.7400886156013471,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.34742300306215723,
+     "all": 0.7301926842371939,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 2.844939501502739,
+     "all": 1.1879866967495598,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.18773395217441208,
+     "all": 0.9337037175994566,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.4308647312257741,
+     "all": 1.2757532490732029,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.5866251305383328,
+     "all": 0.8442913535705787,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3673574382885441,
+    "scale_lidar": 0.3739810929240758,
+    "seeds": 8
+   },
+   "91.0": {
+    "radar only": {
+     "statue": 0.8498149263461049,
+     "all": 1.0353719815914464,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.6611574049243643,
+     "all": 0.7808970683777859,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.2769914585419049,
+     "all": 0.5011480164682562,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.166742681747026,
+     "all": 0.4878650634332793,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.15447597918976452,
+     "all": 0.5462204482870687,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.33041136973921614,
+     "all": 0.6356805886119747,
+     "covered": 0.9952426260704091
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.17773759525605543,
+     "all": 0.8315960626857573,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.48467549367815116,
+     "all": 0.7055656418310106,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3620860165747233,
+    "scale_lidar": 0.375537605190334,
+    "seeds": 6
+   },
+   "96.0": {
+    "radar only": {
+     "statue": 0.6289961876956599,
+     "all": 1.4049654831348755,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.8711548677152374,
+     "all": 1.1871170589594005,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.2347820675640877,
+     "all": 0.6726683847554731,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.0941915842584913,
+     "all": 0.6798250738830095,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.2054256173789678,
+     "all": 0.9385935474458341,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.2264050377780735,
+     "all": 0.7471385428336959,
+     "covered": 0.9955982392957183
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.21399072093946336,
+     "all": 0.9950545757899572,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.3201039916546154,
+     "all": 0.7964331482842708,
+     "covered": 1.0
+    },
+    "scale_radar": 0.37296420875530106,
+    "scale_lidar": 0.3902735594296186,
+    "seeds": 5
+   },
+   "101.0": {
+    "radar only": {
+     "statue": 0.12892088090854553,
+     "all": 1.4508165426281567,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 0.27592459112915857,
+     "all": 1.143730082683565,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.182656720719152,
+     "all": 0.8783437982958946,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.0100988941370384,
+     "all": 0.9026462887260824,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 1.5642169099561658,
+     "all": 1.4414762685589473,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.42762742851050817,
+     "all": 1.266229120404957,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.477298204737223,
+     "all": 1.894365422912038,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.684066809836107,
+     "all": 1.4714632654770492,
+     "covered": 1.0
+    },
+    "scale_radar": 0.39525647399639585,
+    "scale_lidar": 0.41458143749647314,
+    "seeds": 8
+   },
+   "106.0": {
+    "radar only": {
+     "statue": 1.2925479151161068,
+     "all": 1.6827141166638322,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.452783517123392,
+     "all": 1.1287460861838865,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.40396493879232614,
+     "all": 0.8778737280365423,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.24414510109236975,
+     "all": 0.8697904216276606,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 1.340461254442587,
+     "all": 1.610347625121863,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.7367259216887911,
+     "all": 1.6992365398853242,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 1.0871697379829983,
+     "all": 1.8415466279167578,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 1.3051862143901818,
+     "all": 1.4701740765569795,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3888298433768153,
+    "scale_lidar": 0.4082992466454372,
+    "seeds": 6
+   },
+   "111.0": {
+    "radar only": {
+     "statue": 0.9029638868571488,
+     "all": 1.6274011795512973,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.1494197614293282,
+     "all": 1.982587514453021,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.4884544523021759,
+     "all": 0.6954353334125744,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.33383367575825856,
+     "all": 0.7026824060773118,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.24055831082204054,
+     "all": 1.6114362558981152,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.46892383514194647,
+     "all": 1.3798567234263108,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.7983843771034258,
+     "all": 1.725760193001278,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 1.0335001862053448,
+     "all": 1.372164776382219,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3895075959736571,
+    "scale_lidar": 0.40638052933141083,
+    "seeds": 6
+   },
+   "116.0": {
+    "radar only": {
+     "statue": 0.8972540040727991,
+     "all": 1.3311500374463139,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.253920251475686,
+     "all": 1.1065276369341812,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.6355490556702558,
+     "all": 0.6486896380468403,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.5354830035228507,
+     "all": 0.6386664869820184,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.15800530207508237,
+     "all": 0.8653763443555669,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.3993350693006676,
+     "all": 1.1733557749544021,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.7133056037894808,
+     "all": 1.562175422834569,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 1.1913896846333458,
+     "all": 1.4153035341948512,
+     "covered": 1.0
+    },
+    "scale_radar": 0.38773222937265917,
+    "scale_lidar": 0.3983391834448895,
+    "seeds": 6
+   },
+   "121.0": {
+    "radar only": {
+     "statue": 1.5508697917974306,
+     "all": 0.957864069632286,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 3.000869330918291,
+     "all": 0.9981783210314646,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.9660807673638276,
+     "all": 0.49583158531352367,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.8409942911731244,
+     "all": 0.4800978373065424,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.21068713682846282,
+     "all": 0.5539820164273173,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.263769796564351,
+     "all": 0.7099088774775312,
+     "covered": 0.9944410129709698
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.2068204576219747,
+     "all": 0.7560237578550024,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.418701797503336,
+     "all": 0.6519113006777117,
+     "covered": 1.0
+    },
+    "scale_radar": 0.325331515979711,
+    "scale_lidar": 0.34014835409269406,
+    "seeds": 4
+   },
+   "126.0": {
+    "radar only": {
+     "statue": 0.6008944092515909,
+     "all": 1.3961764001742127,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 0.9385103448152445,
+     "all": 1.415559878529844,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.7845229837155056,
+     "all": 0.7429974489350227,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.7551238046853498,
+     "all": 0.7383337355203842,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.587413777457334,
+     "all": 1.1321523971612857,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.31644909369180774,
+     "all": 1.3355420158099702,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.41514131818692385,
+     "all": 1.9037993509931068,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.4377191992328779,
+     "all": 1.7355377938775862,
+     "covered": 1.0
+    },
+    "scale_radar": 0.36137194971297043,
+    "scale_lidar": 0.36452422132292167,
+    "seeds": 9
+   },
+   "131.0": {
+    "radar only": {
+     "statue": 7.588550412861573,
+     "all": 2.8603929297792585,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 6.439351940762862,
+     "all": 2.8132063317826406,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.8889296660562236,
+     "all": 0.8265925708954523,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.0592924256947316,
+     "all": 1.0047034066345097,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.28196006467773094,
+     "all": 1.5936985239431933,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.31703559209550247,
+     "all": 0.8621645609102725,
+     "covered": 0.9931475559616263
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.185961756621319,
+     "all": 1.0387233751524645,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.36946329118098054,
+     "all": 1.0287786117611426,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3801681788095998,
+    "scale_lidar": 0.35974106255185617,
+    "seeds": 7
+   },
+   "136.0": {
+    "radar only": {
+     "statue": 5.6635689317572435,
+     "all": 3.904666870741621,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 6.025646534576912,
+     "all": 3.8040801650101455,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.4322989734202627,
+     "all": 1.4780633046464162,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.4889986695607987,
+     "all": 1.3470604283101235,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.539536228299291,
+     "all": 1.1844806647468784,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.18283727027081953,
+     "all": 0.8247128349440346,
+     "covered": 0.9943268601352826
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.1422707517129064,
+     "all": 0.9566489735442093,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.42836492374911606,
+     "all": 1.092638138291718,
+     "covered": 1.0
+    },
+    "scale_radar": 0.28581620130920726,
+    "scale_lidar": 0.40467183740998935,
+    "seeds": 9
+   },
+   "141.0": {
+    "radar only": {
+     "statue": 0.9919419474919131,
+     "all": 3.20448941951598,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.1201401137619151,
+     "all": 3.0528538102343874,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.6278800141846972,
+     "all": 2.3854969636172267,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.3818726127397135,
+     "all": 2.230553217097212,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.21907401751057637,
+     "all": 2.3527436302609823,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.5544817434700101,
+     "all": 1.380265233293394,
+     "covered": 0.9772117962466488
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.38952032705232337,
+     "all": 1.6970965711694024,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.33370456772821233,
+     "all": 1.8725269796494095,
+     "covered": 1.0
+    },
+    "scale_radar": 0.25459859808057145,
+    "scale_lidar": 0.4263059000131149,
+    "seeds": 8
+   },
+   "146.0": {
+    "radar only": {
+     "statue": 7.026381137871035,
+     "all": 3.330546424740091,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 7.980304687531376,
+     "all": 2.9513282296704277,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.7356425598171632,
+     "all": 1.1773428564843242,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.6252169196106777,
+     "all": 1.1449626001231443,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 1.1387112137799524,
+     "all": 1.5970185508394064,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.24903501399592837,
+     "all": 1.934339412944077,
+     "covered": 0.9995002498750625
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.26434468294690017,
+     "all": 2.063712742995979,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.41234049243048726,
+     "all": 1.841760042247154,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3634807024007224,
+    "scale_lidar": 0.37707492735338766,
+    "seeds": 9
+   },
+   "151.0": {
+    "radar only": {
+     "statue": 1.1142467481115068,
+     "all": 2.333791697268092,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.628397649171389,
+     "all": 1.9924056931103833,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.9052508120451046,
+     "all": 1.1600394925618243,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.6974896509715027,
+     "all": 1.2082321573837136,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.19012523139108753,
+     "all": 1.4848389924469834,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.3749707309843168,
+     "all": 2.0265000456180524,
+     "covered": 0.9955739156093243
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.3671260405859992,
+     "all": 2.2519278528683664,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.484973120375221,
+     "all": 1.836152085077398,
+     "covered": 1.0
+    },
+    "scale_radar": 0.34804452383751505,
+    "scale_lidar": 0.372169670419226,
+    "seeds": 8
+   },
+   "156.0": {
+    "radar only": {
+     "statue": 1.2133281863473995,
+     "all": 1.5086061146010006,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.3445148998915495,
+     "all": 1.2994289071545584,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.7231920913648305,
+     "all": 0.83803561849295,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.6048614996746711,
+     "all": 0.8317344191038251,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.19081574058073794,
+     "all": 1.0745443295898558,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.2866430329912492,
+     "all": 0.9948770820834308,
+     "covered": 0.9995044598612488
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.2867372101847344,
+     "all": 1.204602072526619,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.3958654503853133,
+     "all": 0.7757697044153988,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3536502086226131,
+    "scale_lidar": 0.36827915105028275,
+    "seeds": 7
+   },
+   "161.0": {
+    "radar only": {
+     "statue": 0.5170148061621355,
+     "all": 2.648235992381825,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.7818820160076896,
+     "all": 2.3882756495370745,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 0.35636085043644794,
+     "all": 0.854035052735522,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.6152427758213147,
+     "all": 1.631626786799145,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.15814037768850997,
+     "all": 2.339232682271929,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.28999420193404485,
+     "all": 1.4031475315444628,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.6287508605285985,
+     "all": 1.3095634452204663,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 1.0628346198590817,
+     "all": 0.9903257001586628,
+     "covered": 1.0
+    },
+    "scale_radar": 0.30083079934364443,
+    "scale_lidar": 0.38241047993413113,
+    "seeds": 6
+   }
+  },
+  "night": {
+   "16.0": {
+    "radar only": {
+     "statue": 1.4826042004643176,
+     "all": 1.3727925473753229,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.4662233692533309,
+     "all": 1.3634122692368023,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.690739911356226,
+     "all": 1.371120771883526,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.971585406503931,
+     "all": 1.3173910424855333,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.2138248472668193,
+     "all": 0.918631768052536,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.17646585377405136,
+     "all": 0.8826648822630435,
+     "covered": 0.98528
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.09094700325584869,
+     "all": 1.766086370820731,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.399832445164016,
+     "all": 1.777660566770001,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3858694097023174,
+    "scale_lidar": 0.3571447346654908,
+    "seeds": 9
+   },
+   "21.0": {
+    "radar only": {
+     "statue": 4.180636180607326,
+     "all": 2.7722432148332086,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 3.8602751762839613,
+     "all": 2.8994335035652647,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.5930019580741002,
+     "all": 1.3550921563754588,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.6676784483666578,
+     "all": 1.3627314566414572,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 3.088687103945951,
+     "all": 2.688707195593731,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.7386243013249543,
+     "all": 1.5138217749370269,
+     "covered": 0.9837742504409172
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.5497631005878101,
+     "all": 1.8802408801675625,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.6870715389330805,
+     "all": 1.4304089599177794,
+     "covered": 1.0
+    },
+    "scale_radar": 0.36968449257037994,
+    "scale_lidar": 0.36190396928127655,
+    "seeds": 8
+   },
+   "26.0": {
+    "radar only": {
+     "statue": 2.8619214620523548,
+     "all": 1.9517479037766179,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.513521161417806,
+     "all": 1.8476660204458242,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.5515923950127337,
+     "all": 1.2127572658882617,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.7446746626514003,
+     "all": 1.2624357787508949,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.8874545327927144,
+     "all": 1.4867939550571099,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.6064262009463,
+     "all": 1.2970320497888708,
+     "covered": 0.8907129455909943
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.6027542565229079,
+     "all": 1.4828542890536807,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.2669326919960637,
+     "all": 1.1091073958411264,
+     "covered": 1.0
+    },
+    "scale_radar": 0.39301517417091736,
+    "scale_lidar": 0.37187916108395336,
+    "seeds": 7
+   },
+   "31.0": {
+    "radar only": {
+     "statue": 3.163558203795312,
+     "all": 2.1687265321362794,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.066994398205674,
+     "all": 2.1768900528269444,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.60384748255765,
+     "all": 1.9388810866838773,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.817301934260704,
+     "all": 1.9880010562766446,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 1.995812023232535,
+     "all": 2.8048483729497606,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.4657122517187578,
+     "all": 1.0726755934392493,
+     "covered": 0.9857099422316814
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.4601076398793648,
+     "all": 1.508456059138362,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.8125109000001153,
+     "all": 1.7486366354216631,
+     "covered": 1.0
+    },
+    "scale_radar": 0.286519134475117,
+    "scale_lidar": 0.3760438653434709,
+    "seeds": 7
+   },
+   "36.0": {
+    "radar only": {
+     "statue": 2.1112946055476733,
+     "all": 3.781277941321259,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.107354610886421,
+     "all": 3.7718419535200693,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.586601943503098,
+     "all": 2.5727796562809573,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.2978439900925762,
+     "all": 2.4214438027459306,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.1743678310281298,
+     "all": 2.8209182628253884,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.17203804327685573,
+     "all": 1.3540583389464496,
+     "covered": 0.9889998552612534
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.10578147630646766,
+     "all": 2.018957328846448,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.20596409991083872,
+     "all": 2.172051632974949,
+     "covered": 1.0
+    },
+    "scale_radar": 0.33575715185148874,
+    "scale_lidar": 0.36865340095236965,
+    "seeds": 11
+   },
+   "41.0": {
+    "radar only": {
+     "statue": 2.852995817703525,
+     "all": 3.544278512900581,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.8319362591627146,
+     "all": 3.374558531259281,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 2.7258437117955823,
+     "all": 3.0687990077511818,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 2.2826761004320666,
+     "all": 2.9663820011973434,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.3626844451224903,
+     "all": 2.815550458889646,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.17297183891203394,
+     "all": 3.543995930648084,
+     "covered": 0.9972014925373134
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.09871569257684193,
+     "all": 3.5648642965959425,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.16152285953954765,
+     "all": 3.2479302699554395,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3314720026184002,
+    "scale_lidar": 0.36766393387215063,
+    "seeds": 10
+   },
+   "46.0": {
+    "radar only": {
+     "statue": 6.35970238908132,
+     "all": 3.004582565756762,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 6.253028609704548,
+     "all": 2.980186166114629,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.815875176506,
+     "all": 1.7782878609540527,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.37265842500723184,
+     "all": 2.435696533248699,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.1820852245498543,
+     "all": 1.3169499672001508,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.21016351348519577,
+     "all": 2.5765517667206614,
+     "covered": 0.9960073199134919
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.14978892509415662,
+     "all": 2.6497286600272965,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.4037860535441297,
+     "all": 2.4872806747621667,
+     "covered": 1.0
+    },
+    "scale_radar": 0.20950244741783247,
+    "scale_lidar": 0.36634327747180645,
+    "seeds": 10
+   },
+   "51.0": {
+    "radar only": {
+     "statue": 1.9377805480313086,
+     "all": 2.1762625262331046,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.917135602187739,
+     "all": 2.171827478438048,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.7577001309134548,
+     "all": 1.8845344719566133,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.5761937731761493,
+     "all": 1.9436703853521564,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.1714238636611209,
+     "all": 1.527892871552948,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.22585637003253045,
+     "all": 2.2639309751709136,
+     "covered": 0.9993245525160419
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.2106530569126566,
+     "all": 2.8065147029000124,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.3844812438562667,
+     "all": 2.6972341719097543,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3733225319939441,
+    "scale_lidar": 0.39321350855096704,
+    "seeds": 9
+   },
+   "56.0": {
+    "radar only": {
+     "statue": 1.7198974043643194,
+     "all": 1.7378601565487684,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.6780186798853238,
+     "all": 2.059445407221569,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.782884497919665,
+     "all": 1.5295113755750256,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 2.6304806391847024,
+     "all": 1.7021188212947589,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.16999929953584492,
+     "all": 1.209142995327311,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.30467751682130706,
+     "all": 1.3486144633652177,
+     "covered": 0.9881882263288245
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.14665066781290143,
+     "all": 1.4503579561234665,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.3504925819338077,
+     "all": 1.463647669545212,
+     "covered": 1.0
+    },
+    "scale_radar": 0.525253707977484,
+    "scale_lidar": 0.42645179860213495,
+    "seeds": 10
+   },
+   "61.0": {
+    "radar only": {
+     "statue": 1.2714294641507462,
+     "all": 1.186579031022567,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.2651519917343288,
+     "all": 1.2569812580242898,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.7926889634296408,
+     "all": 0.8921486669412676,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.843049126793813,
+     "all": 0.8771368126022003,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.45969159762188294,
+     "all": 0.7758787651760184,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.23839290327652085,
+     "all": 1.0414897296639922,
+     "covered": 0.9997882701672666
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.16033856301938862,
+     "all": 1.320925093581878,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.22337113928282162,
+     "all": 1.1077022496410918,
+     "covered": 1.0
+    },
+    "scale_radar": 0.4211586117381322,
+    "scale_lidar": 0.4156822439152779,
+    "seeds": 9
+   },
+   "66.0": {
+    "radar only": {
+     "statue": 0.6859230141850013,
+     "all": 1.521769406927018,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 0.6766251253147875,
+     "all": 1.5151431477471269,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.0238604040985917,
+     "all": 0.6223202343175596,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.1628050299563657,
+     "all": 1.5935470346161122,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.1376965713767072,
+     "all": 1.1973639706090222,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.32285585374975134,
+     "all": 1.1317087542456679,
+     "covered": 0.999348109517601
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.3046261298954865,
+     "all": 1.2107744562173535,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.3136088206925693,
+     "all": 0.8609293549523154,
+     "covered": 1.0
+    },
+    "scale_radar": 0.2961952358093136,
+    "scale_lidar": 0.4136459261035469,
+    "seeds": 5
+   },
+   "71.0": {
+    "radar only": {
+     "statue": 1.7394535669905247,
+     "all": 2.2599425188313007,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.6508876297273603,
+     "all": 1.7735450165757787,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.1595246676430644,
+     "all": 0.7119992435075192,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.280723189009625,
+     "all": 0.7107044956040508,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.2390333932613089,
+     "all": 1.8474048331415,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.17959136351456445,
+     "all": 1.058178696743427,
+     "covered": 0.9992482616049615
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.1703514775340299,
+     "all": 1.118118249117597,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.25592391247635976,
+     "all": 0.871846604742425,
+     "covered": 1.0
+    },
+    "scale_radar": 0.40378843808636483,
+    "scale_lidar": 0.38890592789870077,
+    "seeds": 7
+   },
+   "76.0": {
+    "radar only": {
+     "statue": 2.0144697688350917,
+     "all": 1.2651462009300019,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.9059804700411345,
+     "all": 1.3280471318154112,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.575206961731896,
+     "all": 0.6655413185985048,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.0389225289865398,
+     "all": 1.0999019419322822,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.36230750481475077,
+     "all": 0.9773817021075835,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.44003671909977626,
+     "all": 1.2317539578494756,
+     "covered": 0.9832575938770629
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.3518991020045159,
+     "all": 1.3715558577993852,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.26588481534915714,
+     "all": 1.438750052710677,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3987721129782965,
+    "scale_lidar": 0.46977408868290904,
+    "seeds": 7
+   },
+   "81.0": {
+    "radar only": {
+     "statue": 2.350358321874071,
+     "all": 1.820741719856797,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.2986142476282443,
+     "all": 1.8404211414649772,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.505453371872799,
+     "all": 1.279011979635413,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.6090395379021771,
+     "all": 1.288193057652724,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.5550318447630687,
+     "all": 1.7913817143506297,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.40381467301078927,
+     "all": 1.0852853869356816,
+     "covered": 0.9915147705845381
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.3359781069388563,
+     "all": 1.5728237290219478,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.25467068844330787,
+     "all": 1.8145001694839387,
+     "covered": 1.0
+    },
+    "scale_radar": 0.47686160045447556,
+    "scale_lidar": 0.4629699317885778,
+    "seeds": 8
+   },
+   "86.0": {
+    "radar only": {
+     "statue": 0.9793298087671954,
+     "all": 1.6642668968013892,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 0.8203146453773106,
+     "all": 1.6284974199843285,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 2.079103873079168,
+     "all": 1.1024882404656748,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.910463960390026,
+     "all": 1.14564320606639,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.1466576811640073,
+     "all": 1.2672630427547562,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.36566300209933833,
+     "all": 1.737165800272355,
+     "covered": 0.996802557953637
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.3749634999472309,
+     "all": 2.37042060654038,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.6201171417586743,
+     "all": 2.537579449991788,
+     "covered": 1.0
+    },
+    "scale_radar": 0.46917783339075925,
+    "scale_lidar": 0.4890654349102565,
+    "seeds": 10
+   },
+   "91.0": {
+    "radar only": {
+     "statue": 5.758310822433302,
+     "all": 2.250643176701861,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 5.735726989893976,
+     "all": 2.2543311113978586,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 2.009006885513789,
+     "all": 1.028757667237401,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 2.1051022473618404,
+     "all": 1.063884615839767,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.35352680852684365,
+     "all": 1.6358316091209273,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.8976160826250764,
+     "all": 2.8879793585136286,
+     "covered": 0.9648042234931808
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.9008010817023857,
+     "all": 3.2451719738941174,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 1.0557790807194485,
+     "all": 1.958837946803273,
+     "covered": 1.0
+    },
+    "scale_radar": 0.43238794406933423,
+    "scale_lidar": 0.4226761577349335,
+    "seeds": 9
+   },
+   "96.0": {
+    "radar only": {
+     "statue": 6.836822886224174,
+     "all": 2.350882276573164,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 6.873871643429833,
+     "all": 2.846134811639093,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 3.9178319057661595,
+     "all": 2.375064178389668,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.8231583722039478,
+     "all": 3.1453532857043474,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 2.3687330981767216,
+     "all": 1.2485545958226336,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 1.7315855990936309,
+     "all": 1.108561596940666,
+     "covered": 0.7743850720949957
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 1.4808954416760673,
+     "all": 1.673053914827431,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 2.1788678229179252,
+     "all": 1.8262059751917237,
+     "covered": 1.0
+    },
+    "scale_radar": 0.2030805076913549,
+    "scale_lidar": 0.5095098941294118,
+    "seeds": 10
+   },
+   "101.0": {
+    "radar only": {
+     "statue": 4.44160100924694,
+     "all": 3.3890918503579863,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 4.444819183515823,
+     "all": 3.419347316631858,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 2.187168253604764,
+     "all": 2.1798193122920164,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.4796937761122833,
+     "all": 2.0308390797296973,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.270248651215676,
+     "all": 1.8985795030931556,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.6373397135091914,
+     "all": 2.101165544078851,
+     "covered": 0.9806860766791583
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.5973039613645363,
+     "all": 2.131060349244767,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.9321816740106719,
+     "all": 2.3429866301384874,
+     "covered": 1.0
+    },
+    "scale_radar": 0.4040970289459616,
+    "scale_lidar": 0.49122583142082954,
+    "seeds": 13
+   },
+   "106.0": {
+    "radar only": {
+     "statue": 1.5461244537366976,
+     "all": 3.4333517086467973,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.5532816094628779,
+     "all": 3.6997772787248375,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 5.259833239314224,
+     "all": 4.0967897278902194,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 2.8803604978957127,
+     "all": 3.2114309095948723,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 2.4227359042779475,
+     "all": 3.7068060538813192,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.2919577244631968,
+     "all": 1.2024520320545533,
+     "covered": 0.9712278353964536
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.2726587791560207,
+     "all": 2.134547682323428,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 1.9636071964065753,
+     "all": 4.101383805565248,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3146034761731107,
+    "scale_lidar": 0.47825647115438497,
+    "seeds": 11
+   },
+   "111.0": {
+    "radar only": {
+     "statue": 5.275537085247133,
+     "all": 4.034280510065357,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 4.971342559838876,
+     "all": 4.037880882581446,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 4.124078071891294,
+     "all": 3.103720692125657,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 2.4092788916170056,
+     "all": 3.0571734375219193,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.7031620622709286,
+     "all": 3.99199834501328,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.21402558560580706,
+     "all": 2.771292734330954,
+     "covered": 0.9953300124533001
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.14294344870440315,
+     "all": 2.9420633461730823,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 1.041206348172937,
+     "all": 3.489960151461128,
+     "covered": 1.0
+    },
+    "scale_radar": 0.3388110178302626,
+    "scale_lidar": 0.4739940232969907,
+    "seeds": 10
+   },
+   "116.0": {
+    "radar only": {
+     "statue": 6.349750866404564,
+     "all": 2.167175308791122,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 6.3961396604260905,
+     "all": 2.17302130190011,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 2.767742372214704,
+     "all": 2.116245640274321,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 0.39097809560711366,
+     "all": 3.698837159173265,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 5.268423595512021,
+     "all": 2.230485231603789,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.20039539977837684,
+     "all": 3.5161702121222778,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.15701998563718822,
+     "all": 3.526759946067756,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.8900782825381258,
+     "all": 3.3071233386356065,
+     "covered": 1.0
+    },
+    "scale_radar": 0.20112260726213743,
+    "scale_lidar": 0.41681873310133377,
+    "seeds": 9
+   },
+   "121.0": {
+    "radar only": {
+     "statue": 2.8524652526751586,
+     "all": 2.3327212824316885,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.807635217147053,
+     "all": 2.377590498520208,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.8140102620639456,
+     "all": 1.7168127135981273,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.5998794059265555,
+     "all": 1.7852585181781189,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.17112944027937851,
+     "all": 1.8656374194637229,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.3012551426496411,
+     "all": 2.9383940869383176,
+     "covered": 0.9970625262274444
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.33090133563499957,
+     "all": 2.81172570574721,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.5798839192724711,
+     "all": 2.4553589189243312,
+     "covered": 1.0
+    },
+    "scale_radar": 0.41792359757534053,
+    "scale_lidar": 0.44083721520458263,
+    "seeds": 8
+   },
+   "126.0": {
+    "radar only": {
+     "statue": 2.0475004845662244,
+     "all": 2.284813021037278,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 2.0128619697337244,
+     "all": 2.3104196594357025,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.7095495711194137,
+     "all": 1.4920676115042817,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.667649334713015,
+     "all": 1.4967626782128152,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.10908626337369798,
+     "all": 1.824621920487171,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.3239457426472032,
+     "all": 1.8179826806702688,
+     "covered": 0.9859541984732825
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.22622597941390088,
+     "all": 2.099272890826361,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.4969513043781385,
+     "all": 2.0949137539535547,
+     "covered": 1.0
+    },
+    "scale_radar": 0.46903468896621026,
+    "scale_lidar": 0.4739148243797708,
+    "seeds": 9
+   },
+   "131.0": {
+    "radar only": {
+     "statue": 1.28104432250415,
+     "all": 1.3347513774245894,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 1.2557769657685343,
+     "all": 1.5540120645674047,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.8491203066367274,
+     "all": 1.1412147095711656,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.8693214144457684,
+     "all": 1.1344257825190935,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.1392380881669207,
+     "all": 0.859398851052941,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.39033203858977544,
+     "all": 1.215446866448857,
+     "covered": 0.99712395743457
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.27462656720679113,
+     "all": 1.9050167831122131,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.6368390472804876,
+     "all": 2.02917808384569,
+     "covered": 1.0
+    },
+    "scale_radar": 0.49447033904413895,
+    "scale_lidar": 0.4921056714683506,
+    "seeds": 10
+   },
+   "136.0": {
+    "radar only": {
+     "statue": 1.4578807506909772,
+     "all": 1.2222406358805258,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 0.28676161574849446,
+     "all": 1.4183003272171635,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.669393797172016,
+     "all": 0.699365848279023,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.659958801276599,
+     "all": 0.7004946529337497,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.13268055678918866,
+     "all": 0.7913275305515504,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.5089404120193448,
+     "all": 1.487674758077515,
+     "covered": 0.998234255444379
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.4716769762886663,
+     "all": 1.51163382491638,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.3882621663381198,
+     "all": 1.1749347330527014,
+     "covered": 1.0
+    },
+    "scale_radar": 0.4522054096420508,
+    "scale_lidar": 0.453248446960602,
+    "seeds": 7
+   },
+   "141.0": {
+    "radar only": {
+     "statue": 1.2788575389036763,
+     "all": 1.0935332267246236,
+     "covered": 1.0
+    },
+    "radar + photo colors": {
+     "statue": 0.72739565398178,
+     "all": 1.13306462866939,
+     "covered": 1.0
+    },
+    "camera only, scaled by the LiDAR": {
+     "statue": 1.5287641867491473,
+     "all": 0.6334793509926196,
+     "covered": 1.0
+    },
+    "camera depth, scaled by the radar": {
+     "statue": 1.5621684411715586,
+     "all": 0.6320889166146263,
+     "covered": 1.0
+    },
+    "radar, guided by the camera depth": {
+     "statue": 0.10338549214011504,
+     "all": 0.7774850718941423,
+     "covered": 1.0
+    },
+    "learned radar (GRT)": {
+     "statue": 0.3430293508182845,
+     "all": 1.2455113514386331,
+     "covered": 1.0
+    },
+    "GRT, filtered with the camera depth": {
+     "statue": 0.3095669747744101,
+     "all": 1.3429246412897373,
+     "covered": 1.0
+    },
+    "camera depth, calibrated by GRT": {
+     "statue": 0.33146471337647393,
+     "all": 0.8460347176664238,
+     "covered": 1.0
+    },
+    "scale_radar": 0.4369874811049976,
+    "scale_lidar": 0.4332193777027812,
+    "seeds": 8
+   }
+  }
+ }
+}

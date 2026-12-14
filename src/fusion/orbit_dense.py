@@ -99,7 +99,7 @@ def one_frame(trace, P, pts, T_rl, t_unix, centre, a, tmp):
                                   outline=edge_accuracy(D, sil, ol, cls))
     valid = above & np.isfinite(ref)
     res["photo_changes_m"] = {wp: float(np.abs(fills[wp] - fills[wo])[valid].mean()) for wp, wo in PAIRS}
-    return dict(res=res, small=small, uvs=uvs, d=d, ref=ref, fills=fills, sil=sil, cls=cls)
+    return dict(res=res, small=small, uvs=uvs, d=d, ref=ref, fills=fills, sil=sil, cls=cls, above=above, obj=obj, w=w, lab=lab)
 
 
 def walk(trace, t0, t1, centre, a, tmp):
