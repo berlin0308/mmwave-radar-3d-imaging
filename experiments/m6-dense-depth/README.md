@@ -138,4 +138,4 @@ python -m pytest tests/test_jbu.py tests/test_silhouette.py -q
 ```
 `src/fusion/seeds.py` (persistent cells, sidelobe and first-return rules, projection), `src/fusion/jbu.py` (nearest, Gaussian and joint bilateral fills), `src/fusion/wls.py` (edge-aware least squares), `src/eval/lidar_depth.py` (LiDAR depth in the image, error by distance), `src/eval/silhouette.py` (object outline, distinct/similar split, outline kept), `src/fusion/dense_depth.py` (the figure and a JSON with every number).
 
-[Back to all experiments](../../EXPERIMENTS.md)
+[Back to all experiments](../../docs/experiments.md)

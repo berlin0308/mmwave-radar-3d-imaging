@@ -6,7 +6,7 @@
 Does stacking takes from several radar heights give the dense-depth fills seeds on several image rows, and so better depth? Which part of the statue, the bronze figure or the stone pedestal, does the radar see from each height?
 
 ## Data
-- Night height stack, 11/19 ([SESSIONS.md](../../SESSIONS.md), session 5): `2026-11-19.17-40-44`, `17-43-28`, `17-45-02`, `17-46-37`, `17-48-40`, `17-51-19`, `17-53-30`. Rig static at one mark, 2.5 m from the Scotty statue, raised or lowered between takes. 3–39 s of each take (360 frames); the camera frame and LiDAR scans at 20 s.
+- Night height stack, 11/19 ([docs/sessions.md](../../docs/sessions.md), session 5): `2026-11-19.17-40-44`, `17-43-28`, `17-45-02`, `17-46-37`, `17-48-40`, `17-51-19`, `17-53-30`. Rig static at one mark, 2.5 m from the Scotty statue, raised or lowered between takes. 3–39 s of each take (360 frames); the camera frame and LiDAR scans at 20 s.
 - Reference: the first take, `17-40-44`. Its camera frame is the guide for every fill; its LiDAR is the score.
 - The statue: LiDAR points within 0.9 m of (−2.65, 0.08) in the reference LiDAR frame. Stone pedestal below 1.05 m above the ground, bronze figure above; the figure ends at 1.75 m.
 
@@ -64,8 +64,8 @@ The two takes without a statue seed are a detector effect, not a height or mater
 
 ## Open items
 - What the 1.3 m object beside the statue was (not in the first take; equipment set down, most likely).
-- The elevation from the phase between the array's two rows (hope 1, `x9-elevation`): this stack is the test set, the same statue from six known heights.
-- The LiDAR heights logged on 11/19 (1.41–1.91 m) were wrong; corrected in `SESSIONS.md` and `notes/shots.csv`.
+- The elevation from the phase between the array's two rows: this stack is the test set, the same statue from six known heights.
+- The LiDAR heights logged on 11/19 (1.41–1.91 m) were wrong; corrected in `docs/sessions.md` and `docs/shots.csv`.
 
 ## Reproduce
 ```

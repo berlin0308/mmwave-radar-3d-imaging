@@ -10,7 +10,7 @@ Does the radar reconstruction of an orbited object change at night? Nothing in t
 - Day, for comparison: `2026-11-03.17-01-12`, 30–165 s: two passes around the same statue before dark, radius 2.6 m, 0.34 m/s.
 
 ## Method
-The same commands and settings as the day orbit (`notes/sessions/2026-11-03.md`): KISS-ICP poses with gyro deskew, the radar's Doppler checked against the odometry, CFAR points accumulated in the world frame, the static-world test, the LiDAR layer 0.3–2.5 m above the ground with the same poses as the reference.
+The same commands and settings as the day orbit (`docs/sessions/2026-11-03.md`): KISS-ICP poses with gyro deskew, the radar's Doppler checked against the odometry, CFAR points accumulated in the world frame, the static-world test, the LiDAR layer 0.3–2.5 m above the ground with the same poses as the reference.
 
 ## Results
 
@@ -82,7 +82,7 @@ The night orbit scores as the day one: 90 % against 92 % within 0.5 m, 72 % agai
 With the camera measured as well: the photo is twelve times darker at night and 3 % of the statue's outline still has a color edge (29 % by day), so the photo moves the fused depth by 0.2 m instead of 1.0 m. The radar's 90 % and 92 % are from the same two walks.
 
 ## Open items
-- Done 11/20: GRT on this orbit, scored as on 11/03 and the same way as CFAR, in `GRT.md` §12.
+- Done 11/20: GRT on this orbit, scored as on 11/03 and the same way as CFAR, in `docs/grt.md` §12.
 - The two orbits differ in radius and speed; a strict day/night pair would need the same path.
 - CFAR against GRT on this orbit (proposal item 5).
 
@@ -100,4 +100,4 @@ python -m src.report.day_night_bars
 ```
 The day orbit's `data/recon/2026-11-03.17-01-12/` comes from its own `accumulate` run (same settings, 30–165 s).
 
-[Back to all experiments](../../EXPERIMENTS.md)
+[Back to all experiments](../../docs/experiments.md)

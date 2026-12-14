@@ -18,7 +18,7 @@ What "done" looks like: a point cloud or mesh of the object in one fixed frame, 
 
 ## Where the data is
 
-On `nunga`: `/data/christineh/DATASET/radarhd/2026-10-29/<trace>/` `.../2026-11-03/<trace>/` and `.../2026-11-05/<trace>/` (read-only). The README in `2026-10-29/` explains the format; 11/3 has the same format and config. In this repo, `data/raw/<trace>` links to it. Which session recorded what, and how good each trace is: `SESSIONS.md`.
+On `nunga`: `/data/christineh/DATASET/radarhd/2026-10-29/<trace>/` `.../2026-11-03/<trace>/` and `.../2026-11-05/<trace>/` (read-only). The README in `2026-10-29/` explains the format; 11/3 has the same format and config. In this repo, `data/raw/<trace>` links to it. Which session recorded what, and how good each trace is: `docs/sessions.md`.
 
 Each trace has four folders, all on one Unix-time clock:
 
@@ -87,7 +87,7 @@ The 10/29 and 11/3 traces use this solve by default. Traces from before the LiDA
 
 ## GRT occupancy (learned radar), if you want a denser input
 
-`GRT.md` has the full story. Short version: the released GRT checkpoint runs on our traces unchanged and outputs a 64 × 128 × 64 occupancy grid **already in the LiDAR frame** (no calibration needed, just the LiDAR pose). Dumps for the Scotty and Jeep windows of 10/29 and the four long traces of 11/3 are in `/data/berlin/grt/<trace>/` (`occ3d_logit.npy` float16 `[N, el, az, rng]`, `occ3d_label.npy`, `ts.npy`).
+`docs/grt.md` has the full story. Short version: the released GRT checkpoint runs on our traces unchanged and outputs a 64 × 128 × 64 occupancy grid **already in the LiDAR frame** (no calibration needed, just the LiDAR pose). Dumps for the Scotty and Jeep windows of 10/29 and the four long traces of 11/3 are in `/data/berlin/grt/<trace>/` (`occ3d_logit.npy` float16 `[N, el, az, rng]`, `occ3d_label.npy`, `ts.npy`).
 
 ```python
 from src.grt.occupancy import GridGeometry
@@ -101,6 +101,6 @@ Expect it to be smeared: 14° wide in azimuth, little elevation, first returns b
 
 1. Branch from `main`: `yining/<topic>`. Code in `src/ext/<topic>/`. PR into `main`, small ones.
 2. Use `src/radar`, do not edit it. If it needs a change, say so in the PR.
-3. Results go in `experiments/<id>/README.md` with a line in `EXPERIMENTS.md`. Every figure says which command and commit made it.
+3. Results go in `experiments/<id>/README.md` with a line in `docs/experiments.md`. Every figure says which command and commit made it.
 4. English only in code, figures and docs.
 5. Camera frames show people and plates. Do not publish them without blurring.

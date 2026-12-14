@@ -1,82 +1,80 @@
-# Radar–camera 3D camera (15-663 final project)
+# 3D imaging with a mmWave radar and a camera
 
-Classical FMCW radar (TI AWR1843 + DCA1000 on the WiSE Lab red-rover rig) plus a fisheye camera,
-turned into a 3D camera: raw ADC → range / Doppler / angle → 3D points → camera-guided dense depth,
-evaluated against LiDAR.
+Final project for 15-663 Computational Photography at Carnegie Mellon University, by Po-Lin Chen.
 
-**[Final report →](FINAL_REPORT.md)** the write-up: method, results, discussion.
+A single-chip radar (TI AWR1843Boost) and a fisheye camera sit on a handheld rig from the CMU WiSE Lab, next to an Ouster LiDAR that I use as ground truth. I wrote the radar processing from the raw ADC samples, calibrated the three sensors with a flat board, and made two 3D outputs: a point cloud stacked over a walk, and a dense depth map filled from the radar's few points over one photo.
 
-**[Experiment reports →](EXPERIMENTS.md)** every experiment with its numbers, figures and what is still pending.
+**[Read the report](REPORT.md)**. It has the same text as the submitted PDF. The LaTeX source is `report/report.tex`.
 
-**[Three Sensors, One Statue →](https://claude.ai/artifact/Cc611gCdM8FRype53aoxeC)** Yining's write-up of the Scotty 11/03 orbit: radar, LiDAR and camera reconstructions in one object frame, with interactive viewers (a Claude artifact, needs the share; the numbers match [experiments/obj-orbit-360](experiments/obj-orbit-360/README.md)).
+![Overview of the pipeline](figures/overview.png)
 
-Author: Po-Lin Chen. Contributor: Yining (extensions, 3D reconstruction; acknowledged in the report).
+## Results
+
+| What | Result |
+|---|---|
+| Radar range against a tape measure | within ±1.2 cm |
+| Radar to LiDAR calibration | 0.58° in azimuth, 1.6 cm in range (2.89° before the board was treated as a mirror) |
+| LiDAR to camera calibration | 6.4 px |
+| Stacked radar points within 0.5 m of a LiDAR point | 92% on a daytime walk, 90% at night |
+| Dense depth, error on the statue, radar points only | 1.45 m by day, 2.08 m at night |
+| Dense depth, radar points and the photo's colors | 2.27 m by day, 2.04 m at night |
+| Dense depth, radar points and a pretrained depth network | 0.27 m by day, 0.25 m at night |
+
+The dense depth numbers are medians over 26 frames of each walk around the Scotty statue.
+
+![Depth along one image row through the statue, by day and at night](figures/orbit_dense_profile_families.png)
 
 ## Layout
+
 | Path | What |
 |---|---|
-| `shoot.sh`, `sync.sh`, `validate.sh`, `check_valid.py` | rig-day recording and data checks |
-| `PROGRESS.md` | the proposal's six items and three hopes: data on nunga, code, status, next step |
-| `SESSIONS.md` | one entry per rig session: rig state, traces, data quality, what each trace is for; the shot list for the next session on top |
-| `AGENDA_session2.md` | rig-day procedure (start-up, recording, shut-down, copying) |
-| `notes/shots.csv` | which trace is which shot |
-| `notes/sessions/` | full log per session, and the script behind each session's numbers |
-| `report/draft.md` | the final report as Markdown, section by section, before it moves into LaTeX |
-| `notes/handover-2026-11-08-berlin.md` | handover to Yining: where the GRT dumps are, their format, what the night trace holds |
-| `notes/fig/` | figures used in the Notebook deck |
-| `src/radar/` | own radar chain: `adc.py` → `range_doppler.py` → `angle.py` → `cfar.py` → `pointcloud.py`; `python -m src.radar <trace>` runs it on one frame |
-| `src/calib/` | extrinsics: `plane_solve` (current rig, 11/3 board shots, radar on the board's specular point); for the 10/21 rig `radar_lidar` (Kabsch), `board_image` + `radar_camera` (PnP), `joint` (one weighted solve); `RadarToLidar` / `RadarToCamera` to apply them; `overlay`, `compare`, `examples` to look at the result |
-| `calib/` | `extrinsics_joint.json` (current rig, use this), `extrinsics_joint_2026-10-21.json` (the rig before the LiDAR swap, picked with `load_joint(trace=...)`), `board_corners_2026-11-03.json`, the pairwise `extrinsics_radar_lidar.json` / `extrinsics_radar_camera.json` / `extrinsics_lidar_camera.json`, `board_pixels.json`, fisheye intrinsics from red-rover |
-| `src/grt/` | the learned model next to the classical chain: `infer` runs a released GRT checkpoint on a trace (nrdk env, see `GRT.md`), `occupancy` turns grid cells into xyz with the real Ouster angles, `align` scores GRT against our LiDAR as first-return depth, `compare_frame` draws camera / CFAR / GRT / label for one instant |
-| `src/fusion/`, `src/eval/` | camera-guided dense depth of a static scene: `seeds` (range-azimuth cells that keep detecting, drawn in the image at the radar's height), `jbu` (nearest, Gaussian and joint bilateral fills), `wls` (edge-aware least squares), `dense_depth` (figure and numbers); `eval/lidar_depth` puts the LiDAR in the image as the reference and scores by distance |
-| `src/recon/` | from frames to a world frame: `poses` (KISS-ICP on the Ouster scans, gyro-deskewed, poses at radar times), `ego_check` (radar Doppler of the static world against the odometry), `accumulate` (CFAR points with the static-world filter into the world frame next to the LiDAR built the same way, ground removed; `--dense` exports the range-azimuth power of every frame); `closeup` (one object up close: camera, LiDAR and radar, every scan re-centred on its pedestal) |
-| `src/radar/ego.py` | ego-velocity from Doppler and the static-world consistency test (static targets must show v = −v_sensor · u(az); approaching = negative on our Doppler axis) |
-| `data/poses/<trace>/` | `lidar.npz`, `radar.npz`: 4×4 poses per scan / per radar frame, world = first scan (not in git) |
-| `GRT.md` | proposal and first results for GRT occupancy as a reconstruction input, CFAR vs GRT |
-| `tests/` | each stage against `xwr.rsp` on the same frame (`python -m pytest tests/ -q`) |
-| `src/ext/<X-id>/` | extensions (see CONTRIBUTING.md) |
-| `figures/` | report figures, named by trace and frame |
-| `EXPERIMENTS.md`, `experiments/<id>/` | index of all experiments; one report per experiment (template: `experiments/_TEMPLATE.md`) |
-| `data/raw/<trace>/` | captures, **not in git** |
+| `REPORT.md`, `report/report.tex` | the report, as Markdown and as LaTeX |
+| `src/radar/` | raw ADC to range, Doppler, angle, CFAR and 3D points |
+| `src/calib/`, `calib/` | radar, LiDAR and camera extrinsics from a flat board |
+| `src/recon/` | poses from the LiDAR (KISS-ICP), the static-point test, stacking over a walk |
+| `src/fusion/`, `src/eval/` | radar seeds in the photo, the fills, scoring against the LiDAR, the pretrained depth network |
+| `src/grt/` | running the released GRT model on a recording (notes in `docs/grt.md`) |
+| `src/report/` | report figures, and `tex_to_md` that writes `REPORT.md` |
+| `experiments/` | one write-up per experiment, with an index in `docs/experiments.md` |
+| `docs/` | session logs, the list of recordings, GRT notes |
+| `scripts/` | recording on the rig and checking a recording |
+| `figures/` | figures, named by scene and date |
+| `tests/` | each radar stage against the rig's own library |
+| `src/ext/`, `experiments/obj-orbit-360/` | Yining's reconstruction of the statue (see Credits) |
+| `data/`, `out/` | recordings and outputs, not in git |
 
 ## Setup
+
 ```bash
 uv venv -p 3.12 && source .venv/bin/activate
 uv pip install "roverd[video] @ git+https://github.com/RadarML/red-rover.git#subdirectory=format" xwr tqdm matplotlib scipy pyyaml pytest
 ```
-Without `uv` (e.g. on nunga, where the system Python is PEP 668 managed): `python3 -m venv .venv && .venv/bin/pip install ...` with the same packages.
 
-Put the captures under `data/raw/` with their original trace names (e.g. `data/raw/2026-10-21.15-58-19/`); symlinks are fine (on nunga they point into `/data/christineh/DATASET/radarhd/`).
+Without `uv`: `python3 -m venv .venv && .venv/bin/pip install ...` with the same packages.
+
+Put the recordings under `data/raw/` with their original names, for example `data/raw/2026-10-29.15-49-40/`. Symlinks are fine.
 
 ```bash
-python -m pytest tests/ -q                                                   # stages vs xwr.rsp
+python -m pytest tests/ -q                                                   # each stage against xwr.rsp
 python -m src.radar data/raw/2026-10-29.15-49-40 --time 720 --accumulate 20  # point cloud of one second
+python -m src.report.tex_to_md                                               # REPORT.md from report/report.tex
 ```
 
-## Calibration (extrinsics)
+The command behind each figure is in the README of its experiment under `experiments/`.
 
-Radar, LiDAR and camera are rigid on the rig; the fixed transforms between them come from the eight board placements of 2026-11-03 on the current rig (OS-0-128, every trace from 10/29 on). Traces before the 10/29 LiDAR swap have their own solve. Full method, numbers and figures: [experiments/m4-extrinsics](experiments/m4-extrinsics/README.md).
-
-| Transform | Method | Result | Error |
-|---|---|---|---|
-| radar → LiDAR | LiDAR plane of the board; radar range and azimuth on its specular point | yaw +92.75°, t = (−0.133, +0.012, −0.269) m | ±0.71°, ±(0.8 forward, 2.0 sideways) cm; range 1.6 cm, azimuth 0.58°; height held from 10/21, not measured |
-| LiDAR → camera | PnP on the board's corners | `calib/extrinsics_joint.json` | ±0.3°, ±1 cm; 6.4 px |
-| radar → camera | composed from the two above | `calib/extrinsics_joint.json` | consistent by construction |
-
-Radar pitch and roll are fixed at 0 (unobservable without radar elevation). Nothing yet tests the solve beyond 3 m. `load_joint(trace=...)` picks the solve for a trace's rig. The pairwise solves in `calib/` belong to the 10/21 rig and are kept for comparison.
+## Using the calibration
 
 ```python
 from src.calib.transform import RadarToLidar, RadarToCamera
-T = RadarToLidar.load_joint();  xyz_lidar = T(xyz_radar)     # radar frame -> LiDAR frame (x right, y forward, z up -> Ouster sensor frame)
-C = RadarToCamera.load_joint(); uv = C.pixels(xyz_radar)     # radar frame -> pixels in the 1920x1080 fisheye frame
+T = RadarToLidar.load_joint();  xyz_lidar = T(xyz_radar)     # radar frame to LiDAR frame
+C = RadarToCamera.load_joint(); uv = C.pixels(xyz_radar)     # radar frame to pixels in the 1920x1080 fisheye image
 ```
 
-```bash
-python -m src.calib.radar_lidar                                  # pairwise radar->LiDAR (Kabsch)
-python -m src.calib.board_image && python -m src.calib.radar_camera   # board centres in the images, pairwise PnP
-python -m src.calib.joint                                        # joint solve -> calib/extrinsics_joint.json
-python -m src.calib.overlay  data/raw/<trace> --time <s> --joint --out x.png   # radar points on the LiDAR scan
-python -m src.calib.compare  data/raw/<trace> --time <s> --out x.png           # one frame, four calibrations
-python -m src.calib.examples --wide --pick 0 3 5 --out x.png                   # chosen scenes, none vs joint
-```
-Rerun the whole chain after any change to the rig.
+`calib/extrinsics_joint.json` is the calibration of the rig from 10/29 on. `load_joint(trace=...)` picks the older one for the recordings of 10/21. How it was solved is in `experiments/m4-extrinsics/`.
+
+## Credits
+
+- The rig was lent by the CMU WiSE Lab.
+- GRT (Huang et al., ICCV 2025) and Depth Anything V2 (Yang et al., 2024) are released pretrained models. I ran them as they are and did not train them.
+- The reconstruction of the statue from radar, LiDAR and camera in `src/ext/` and `experiments/obj-orbit-360/` is by Yining ([write-up](https://claude.ai/artifact/Cc611gCdM8FRype53aoxeC)). It is not part of the course report. `CONTRIBUTING.md` is the guide I wrote for that work.
+- I used an AI assistant (Claude) for parts of the code and for editing the text. The instructor approved AI coding tools for this project.

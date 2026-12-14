@@ -40,7 +40,7 @@ SHOTS = {"calib2_01": "2026-11-03.16-03-39", "calib2_02": "2026-11-03.16-07-14",
 SHOTS_1021 = {"calib_01": "2026-10-21.15-43-34", "calib_02": "2026-10-21.15-44-38", "calib_03b": "2026-10-21.15-47-59", "calib_04": "2026-10-21.15-49-11",
               "calib_05b": "2026-10-21.15-53-58", "calib_07": "2026-10-21.15-56-29", "calib_08": "2026-10-21.15-57-27"}
 ANGLE_1021 = {"angle_0": "2026-10-21.15-28-00", "angle_L20": "2026-10-21.15-30-22", "angle_R20": "2026-10-21.15-40-49", "angle_R40": "2026-10-21.15-36-20"}
-LAST_30S = {"angle_R40"}      # only the last 30 s of that trace hold the shot (notes/shots.csv)
+LAST_30S = {"angle_R40"}      # only the last 30 s of that trace hold the shot (docs/shots.csv)
 
 SIDE = 0.925                  # board side (m): the shots standing on the floor put its bottom edge at the floor, within 2 cm
 SIG_R, SIG_AZ = 0.02, np.radians(2.0)

@@ -28,10 +28,10 @@ M1 range shots and `scene_room` (2026-10-21, pending); `2026-10-29.15-18-16` fra
 ![Pending: my range-Doppler map vs reference, and their difference](../_assets/placeholder.svg)
 
 *Pending: my range-Doppler map vs reference, and their difference. Source: TBD.*
-![Reference: raw ADC of one chirp and its FFT](../../notes/fig/rd2/f04_adc.png)
+![Reference: raw ADC of one chirp and its FFT](../../docs/fig/rd2/f04_adc.png)
 
 *Reference: raw ADC of one chirp and its FFT*
-![Reference: range-Doppler maps](../../notes/fig/rd2/f06_range_doppler.png)
+![Reference: range-Doppler maps](../../docs/fig/rd2/f06_range_doppler.png)
 
 *Reference: range-Doppler maps*
 
@@ -53,4 +53,4 @@ python -m pytest tests/ -q                      # 6 stage tests against xwr.rsp
 RADAR_TRACE=data/raw/2026-10-19.15-45-38 RADAR_FRAME=400 python -m pytest tests/ -q
 ```
 
-[Back to all experiments](../../EXPERIMENTS.md)
+[Back to all experiments](../../docs/experiments.md)

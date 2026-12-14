@@ -62,4 +62,4 @@ python -m src.radar data/raw/2026-10-29.15-49-40 --time 720 --accumulate 20 --ou
 python -m src.radar data/raw/2026-10-19.15-45-38 --frame 400 --accumulate 20 --out figures/pc_2026-10-19.15-45-38_400.png
 ```
 
-[Back to all experiments](../../EXPERIMENTS.md)
+[Back to all experiments](../../docs/experiments.md)

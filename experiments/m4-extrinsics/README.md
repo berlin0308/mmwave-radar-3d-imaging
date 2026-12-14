@@ -85,7 +85,7 @@ On real scenes (points at radar height, z = 0, since elevation is unusable): the
 
 *Same on the Scotty segment: returns from the wall behind the statue and from the planters to the right.*
 
-![Preview: radar detections projected with no extrinsics; all 8 land on or at the edge of the board](../../notes/fig/rd2/f10_calib_projection.png)
+![Preview: radar detections projected with no extrinsics; all 8 land on or at the edge of the board](../../docs/fig/rd2/f10_calib_projection.png)
 
 *Preview: radar detections projected with no extrinsics; all 8 land on or at the edge of the board*
 ![Pending: same 8 images after calibration, with the target centre marked and the residual drawn as a line](../_assets/placeholder.svg)
@@ -228,4 +228,4 @@ python -m src.calib.radar_camera         # PnP -> calib/extrinsics_radar_camera.
 ```
 Use them: `from src.calib.transform import RadarToLidar, RadarToCamera; T = RadarToLidar.load(); xyz_lidar = T(xyz_radar); C = RadarToCamera.load(); uv = C.pixels(xyz_radar)`.
 
-[Back to all experiments](../../EXPERIMENTS.md)
+[Back to all experiments](../../docs/experiments.md)
