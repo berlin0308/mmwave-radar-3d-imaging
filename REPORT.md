@@ -30,7 +30,7 @@ I borrowed a handheld rig from the CMU WiSE Lab that carries the radar, a fishey
 
 ![Figure 2](figures/radar_chain.png)
 
-*Figure 2. From one chirp to radar points. Left: the rig with the radar board marked, and the timing of one chirp. Middle: the classical chain. An FFT over the samples of a chirp gives the range spectrum, a second FFT over the chirps gives the range-Doppler map, CFAR picks the detections, and the angle of arrival turns them into points. Right: the learned path. GRT takes the whole cube of range, Doppler, azimuth and elevation and predicts a 3D occupancy grid.*
+*Figure 2. From one chirp to radar points. Left: the rig with the radar board marked, and the timing of one chirp. Middle: the classical chain. An FFT over the samples of a chirp gives the range spectrum, a second FFT over the chirps gives the range-Doppler map, CFAR picks the detections, and the angle of arrival turns them into points. Right: the learned path. GRT takes the whole cube of range, Doppler, azimuth and elevation and predicts a 3D occupancy grid. The chirp diagram and the signal-processing panels are from the lecture slides of 18-848 Machine Learning for Radar by Tianshu Huang at CMU (<https://radarml.github.io/18848/>).*
 
 **Range.** The radar sends a chirp, a signal whose frequency rises linearly with slope $`S`$ over a bandwidth $`B`$. The echo from a target at range $`r`$ comes back after a delay $`\tau = 2r/c`$. Mixing it with the chirp that is still being sent gives a tone with frequency
 

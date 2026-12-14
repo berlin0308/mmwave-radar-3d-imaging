@@ -96,7 +96,7 @@ I borrowed a handheld rig from the CMU WiSE Lab that carries the radar, a fishey
 	\centering
 	\fig[0.9\linewidth]{radar_chain.png}
 	\Description{The rig with the radar board marked, the timing of one chirp, the steps of the classical chain from the time signal to a point cloud, and the learned path through GRT.}
-	\caption{From one chirp to radar points. Left: the rig with the radar board marked, and the timing of one chirp. Middle: the classical chain. An FFT over the samples of a chirp gives the range spectrum, a second FFT over the chirps gives the range-Doppler map, CFAR picks the detections, and the angle of arrival turns them into points. Right: the learned path. GRT takes the whole cube of range, Doppler, azimuth and elevation and predicts a 3D occupancy grid.}
+	\caption{From one chirp to radar points. Left: the rig with the radar board marked, and the timing of one chirp. Middle: the classical chain. An FFT over the samples of a chirp gives the range spectrum, a second FFT over the chirps gives the range-Doppler map, CFAR picks the detections, and the angle of arrival turns them into points. Right: the learned path. GRT takes the whole cube of range, Doppler, azimuth and elevation and predicts a 3D occupancy grid. The chirp diagram and the signal-processing panels are from the lecture slides of 18-848 Machine Learning for Radar by Tianshu Huang at CMU (\url{https://radarml.github.io/18848/}).}
 	\label{fig:radarchain}
 \end{figure}
 

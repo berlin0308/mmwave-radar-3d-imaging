@@ -63,6 +63,7 @@ cite.used = set()
 def inline(s, num):
     """LaTeX markup inside a paragraph, caption or table cell -> Markdown."""
     s = re.sub(r"\\ref\{([^}]*)\}", lambda m: num[m.group(1)], s)
+    s = re.sub(r"\\url\{([^}]*)\}", r"<\1>", s)
     s = re.sub(r"\s*\\(citep|citet)\{([^}]*)\}", lambda m: (" " if m.group(0)[0].isspace() or m.group(0)[0] == "~" else "") + cite(m), s)
     s = re.sub(r"~\(", " (", s)
     parts = re.split(r"(\$[^$]*\$)", s)
