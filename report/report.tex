@@ -29,6 +29,12 @@
 	year    = {2004},
 	doi     = {10.1145/1015706.1015780}
 }
+@Article{Yang:DepthAnythingV2:2024,
+	author  = {Yang, Lihe and Kang, Bingyi and Huang, Zilong and Zhao, Zhen and Xu, Xiaogang and Feng, Jiashi and Zhao, Hengshuang},
+	title   = {Depth Anything {V2}},
+	journal = {arXiv:2406.09414},
+	year    = {2024}
+}
 \end{filecontents*}
 \documentclass[nonacm, acmsmall]{acmart}
 \usepackage{note}	% see this file for formatting options
@@ -51,7 +57,7 @@
 }
 
 \begin{abstract}
-A small radar chip can measure distance in the dark, but its view of the world is very blurry in angle and has no height. In this project I put a 77\,GHz single-chip radar next to a fisheye camera and tried to make a 3D camera out of the two. I wrote the radar processing starting from the raw samples and calibrated the radar to the camera and to a LiDAR. Then I tried two things. The first was stacking radar points into a 3D point cloud while walking around an object. The second was filling the radar's few depth points into a full depth map with the help of a photo, using joint bilateral upsampling and an edge-aware least-squares fill. I checked everything against the LiDAR. The radar part worked well: range is accurate to about 1\,cm, and about 90\,\% of the stacked points are within 0.5\,m of a LiDAR surface, both in daylight and at night. The dense depth part worked only partly. The photo helps where the object has a different color from its background, and it does not help where the colors are similar or at night. I also recorded from seven radar heights and compared my results with a learned radar model (GRT).
+A small radar chip measures distance in the dark, but it is very blurry in angle and has no height. In this project I put a 77\,GHz single-chip radar next to a fisheye camera and tried to make a 3D camera out of the two. I wrote the radar processing from the raw samples and calibrated the radar to the camera and to a LiDAR, which I used as ground truth. The first 3D output is a point cloud, made by stacking radar points while walking around an object. About 90\,\% of its points are within 0.5\,m of a LiDAR surface, in daylight and at night. The second is a dense depth map, made by filling the radar's few depth points over a photo. With the photo's colors as the guide, this worked only where the object's outline had a clear color edge, and it added almost nothing at night. With the depth map of a pretrained depth network as the guide, the error on a statue went down to about 0.3\,m in the daytime and at night.
 \end{abstract}
 
 \begin{document}
@@ -62,201 +68,51 @@ A small radar chip can measure distance in the dark, but its view of the world i
 \section{Introduction}
 \label{sec:introduction}
 
-Cameras are cheap and sharp, but they do not measure distance, and at night they see very little. LiDARs measure distance well, but they are large and expensive. A single-chip millimeter-wave radar is small and cheap. It measures distance to a few centimeters, and it works the same in daylight and in the dark. This is why many cars and robots carry one~\citep{Prabhakara:RadarHD:2023, Huang:GRT:2025}.
+Cameras are cheap and sharp, but they do not measure distance, and at night they see very little. LiDARs measure distance well, but they are large and expensive. A single-chip millimeter-wave radar is small and cheap, measures distance to a few centimeters, and works the same in daylight and in the dark~\citep{Prabhakara:RadarHD:2023, Huang:GRT:2025}.
 
-A small radar measures angle poorly. The radar I used has a row of only eight virtual antennas, so its beam is about $14^\circ$ wide, and it has almost no way to measure height. Figure~\ref{fig:arc} shows an example. A parked car 5.6\,m away shows up in the radar image as a bright arc several meters long. The distance is right, but along the arc I cannot tell where the car begins and ends.
+Its weak point is angle. The radar I used has a row of only eight virtual antennas, so its beam is about $14^\circ$ wide, and it has almost no way to measure height. In the radar image, a parked car 5.6\,m away shows up as a bright arc several meters long. The distance is right, but along the arc I cannot tell where the car begins and ends.
 
-A camera is the opposite. It measures angle very well and does not measure depth. In class we learned joint bilateral upsampling~\citep{Kopf:JBU:2007}, which upsamples a low-resolution depth map by following the edges of a high-resolution photo. I wanted to know if the same idea works with a radar. The radar would give the depth at a few points, and the photo would decide how to spread that depth over the image.
+A camera is the opposite. It is sharp in angle and does not measure depth. In class we learned joint bilateral upsampling~\citep{Kopf:JBU:2007}, which upsamples a low-resolution depth map by following the edges of a high-resolution photo. I wanted to know if the same idea works when the depth comes from a radar.
 
-To try this I borrowed a handheld rig from the CMU WiSE Lab. It carries the radar, a fisheye camera and a LiDAR. I used the LiDAR only as ground truth and to get the rig's position while walking. The project has four parts (Figure~\ref{fig:overview}):
-\begin{enumerate}
-	\item I wrote the code that turns the raw radar samples into 3D points (Section~\ref{sec:chain}).
-	\item I found where the radar, the LiDAR and the camera sit relative to each other, using a flat board (Section~\ref{sec:calibration}).
-	\item I walked around a car and a statue and stacked the radar points of all frames into one point cloud (Section~\ref{sec:accumulation}).
-	\item With the rig standing still, I filled the radar's few depth points into a depth for every pixel of a photo, and compared five ways of doing it (Section~\ref{sec:dense}).
-\end{enumerate}
+I borrowed a handheld rig from the CMU WiSE Lab that carries the radar, a fisheye camera and a LiDAR. I used the LiDAR only as ground truth and to get the rig's position while walking. Figure~\ref{fig:overview} shows the steps. I wrote the code that turns raw radar samples into 3D points (Section~\ref{sec:chain}) and calibrated the three sensors with a flat board (Section~\ref{sec:calibration}). Then I made two 3D outputs. The first is a point cloud, made by stacking the radar points of a walk around an object (Section~\ref{sec:accumulation}). The second is a dense depth map, made by filling the radar's few depth points over one photo (Section~\ref{sec:dense}).
 
-The radar parts worked well and the dense depth part only partly worked. The radar's range matched a tape measure to $\pm$1.2\,cm, and after calibration its angle error was about $0.6^\circ$. About 90\,\% of the stacked radar points are within 0.5\,m of a LiDAR surface, and the numbers at night are almost the same as in the daytime. The dense depth maps are less convincing. I tested them on the Scotty statue on campus, which is a dark bronze dog on a gray stone pedestal in front of a gray stone wall. The radar puts the right depth on the statue, but the fills cannot find the statue's outline in the photo unless the outline has a clear color change. Joint bilateral upsampling gave the best-looking depth map and also the largest error on the statue. I tried two more things to get the statue's height: recording from seven radar heights, and running a learned radar model called GRT. Neither gave the statue its height (Sections~\ref{sec:heights} and~\ref{sec:grt}).
-
-\paragraph{Related work} The closest work to this project comes from the lab that built the rig. RadarHD~\citep{Prabhakara:RadarHD:2023} trains a network to turn the output of the same radar chip into LiDAR-like point clouds, and GRT~\citep{Huang:GRT:2025} trains a larger model on 29 hours of radar data to predict 3D occupancy. Both learn from LiDAR data what the radar cannot resolve alone. There is also work that learns to match radar points to image pixels for depth completion in driving scenes~\citep{Long:RCPDA:2021}. I did not train anything in this project. I used classical radar processing~\citep{Rao:MIMO:2018, Richards:Radar:2005} and the image-guided filters from this course~\citep{Kopf:JBU:2007, Levin:Colorization:2004}, partly because I wanted to understand every step myself. At the end I ran the released GRT model on my own recordings as a comparison (Section~\ref{sec:grt}).
+\paragraph{Related work} The closest work comes from the lab that built the rig. RadarHD~\citep{Prabhakara:RadarHD:2023} trains a network to turn the output of the same radar chip into LiDAR-like point clouds, and GRT~\citep{Huang:GRT:2025} trains a larger model on 29 hours of radar data to predict 3D occupancy. Both learn from LiDAR data what the radar cannot resolve alone. I did not train anything. I used classical radar processing~\citep{Rao:MIMO:2018, Richards:Radar:2005} and the image-guided filters from this course~\citep{Kopf:JBU:2007, Levin:Colorization:2004}. At the end I ran two released networks on my recordings, GRT for the radar and Depth Anything V2~\citep{Yang:DepthAnythingV2:2024} for the camera.
 
 \begin{figure}[tb]
 	\centering
-	\fig{stage5_angle_bev_vs_lidar_15-49-40_14356.png}
-	\Description{Three panels: a radar image from above with a bright arc, a LiDAR scan, and a camera frame of a parked car.}
-	\caption{One radar frame in a parking lot. (a) Radar image seen from above. The car is the bright arc at about 5.6\,m. (b) LiDAR scan at the same moment, not rotated into the radar's frame. (c) Camera frame.}
-	\label{fig:arc}
-\end{figure}
-
-\begin{figure}[tb]
-	\centering
-	\fig{overview.png}
+	\fig[0.75\linewidth]{overview.png}
 	\Description{Block diagram of the pipeline from the radar, camera and LiDAR to a 3D point cloud and a dense depth map.}
-	\caption{Overview of the project. The radar points go through my processing chain and the calibration. While walking, the static points are stacked into a 3D point cloud. While standing still, the points become depth seeds in one photo and are filled into a dense depth map. Both outputs are compared with the LiDAR. The small images are real outputs from each step.}
+	\caption{Overview of the project. The radar points go through my processing chain and the calibration. While walking, the static points are stacked into a 3D point cloud. On one photo, the points become depth seeds and are filled into a dense depth map. Both outputs are compared with the LiDAR. The small images are real outputs from each step.}
 	\label{fig:overview}
 \end{figure}
 
 % ---------------------------------------------------------------------------
-\section{How the radar measures range and angle}
-\label{sec:background}
+\section{The rig and the radar}
+\label{sec:chain}
 
-\paragraph{Range} The radar is an FMCW radar. It sends a chirp, which is a signal whose frequency rises linearly with slope $S$ over a bandwidth $B$. The echo from a target at range $r$ comes back after a delay $\tau = 2r/c$. The radar mixes the echo with the chirp it is still sending, and the result is a tone with frequency
+\paragraph{Rig and data} The rig is the WiSE Lab's handheld data-collection platform, the same kind that was used to collect the GRT dataset~\citep{Huang:GRT:2025}. It carries a TI AWR1843Boost radar with a DCA1000 board that records the raw samples (20 frames per second), a fisheye camera ($1920 \times 1080$, 30\,fps), an Ouster OS0-128 LiDAR (10\,Hz) and an IMU. All streams are recorded on one clock, and I match them by timestamp. I recorded on five days between 10/21 and 11/19: a board at taped distances indoors, eight board positions for the calibration, walks around a parked car and around the Scotty statue, and still takes in front of the statue. All processing is in Python.
+
+\paragraph{Range} The radar sends a chirp, a signal whose frequency rises linearly with slope $S$ over a bandwidth $B$. The echo from a target at range $r$ comes back after a delay $\tau = 2r/c$. Mixing it with the chirp that is still being sent gives a tone with frequency
 \begin{equation}
 	f_b = S\tau = \frac{2 S r}{c}.
 \end{equation}
-So every range has its own frequency, and an FFT over the samples of one chirp gives a range profile. This is similar to the continuous-wave time-of-flight cameras from class, where depth is also read from a modulated signal. Two targets can be separated if their tones are at least one FFT bin apart, which gives the range resolution
-\begin{equation}
-	\Delta r = \frac{c}{2B}.
-\end{equation}
-My chirp has $B = 1.716$\,GHz, so $\Delta r = 8.74$\,cm, and 256 samples cover 22.4\,m.
+So every range has its own frequency, and an FFT over the samples of one chirp gives a range profile. This is similar to the continuous-wave time-of-flight cameras from class. The range resolution is $\Delta r = c/2B = 8.74$\,cm for my chirp ($B = 1.716$\,GHz), and 256 samples cover 22.4\,m. A second FFT over the 64 chirps of a frame gives the radial velocity (Doppler).
 
-\paragraph{Velocity} If the target moves, the phase of its tone changes a little from one chirp to the next. A second FFT over the 64 chirps of a frame gives the radial velocity (Doppler), in steps of 5.6\,cm/s up to $\pm$1.79\,m/s.
+\paragraph{Angle} Angle comes from the phase difference of the same echo at different antennas. With three transmitters fired one after another and four receivers, the radar has twelve virtual antennas: a row of eight for azimuth, and a second row of four that sits half a wavelength higher~\citep{Rao:MIMO:2018}. A row of $N$ antennas at half-wavelength spacing has a beamwidth of about $2/N$\,rad, which is $14^\circ$ for $N = 8$, or 0.8\,m at the 3.3\,m distance to the statue in my tests. Two rows are not enough to resolve height, so every radar point in this report is placed at the height of the radar itself.
 
-\paragraph{Angle} Angle comes from the phase difference of the same echo at different antennas. The radar has three transmitters and four receivers. Firing the transmitters one after another gives twelve virtual antennas: a row of eight for azimuth, and a second row of four that sits half a wavelength higher~\citep{Rao:MIMO:2018}. A row of $N$ antennas at half-wavelength spacing has a beamwidth of about
-\begin{equation}
-	\Delta\theta \approx \frac{2}{N}\ \text{rad},
-\end{equation}
-which is about $14^\circ$ for $N = 8$. At 3.3\,m, the distance to the statue in my tests, the beam is 0.8\,m wide, and at 5.6\,m it is 1.4\,m wide. Anything narrower than the beam looks like one point. In height there are only two rows, which is not enough to resolve anything. So in this report every radar point is placed at the height of the radar itself.
+\paragraph{From raw samples to points} The three transmitters fire 179\,$\mu$s apart, so when the rig moves, the antennas of the second and third transmitter see an extra phase. While walking, I saw a phase jump of $-1.59$\,rad in the middle of the eight-antenna row. Correcting each Doppler bin by the phase that its velocity predicts brings the jump down to $+0.04$\,rad. An FFT over the eight antennas then gives the angle. For detection I used cell-averaging CFAR~\citep{Richards:Radar:2005} along range, with a threshold about 9.4\,dB above the average of 8 neighbors on each side. CFAR alone detects a strong target at every angle inside its beam. In the parking lot this gives 227 detections per frame, most of them on arcs. Keeping only detections that are also a local peak in azimuth leaves about 12 per frame.
 
-\paragraph{Mirrors} The radar's wavelength is 4\,mm. At this wavelength, smooth surfaces such as painted walls, glass, metal and smooth stone behave like mirrors. A flat surface sends energy back to the radar only from the spot that directly faces the radar, called the specular point, and reflects the rest away. This caused my main calibration problem (Section~\ref{sec:calibration}).
+\paragraph{Checks} I compared every stage with the rig's own signal-processing library on the same frame, and the outputs agree to a relative error below $10^{-7}$. For the range I placed a board at 3, 6, 9 and 12\,ft from the radar indoors. The measured range follows the tape distance as $r_\text{radar} = 0.993\, r_\text{tape} + 0.183$\,m to within $\pm$1.2\,cm, which is better than the 8.74\,cm range bin because I fit a parabola through the peak. I subtract the 0.18\,m offset everywhere after this.
 
 % ---------------------------------------------------------------------------
-\section{Rig and data}
-\label{sec:setup}
-
-\paragraph{Hardware} The rig is the WiSE Lab's handheld data-collection platform, the same kind that was used to collect the GRT dataset~\citep{Huang:GRT:2025}. It carries a TI AWR1843Boost radar with a DCA1000 board that records the raw samples (20 frames per second), a fisheye camera ($1920 \times 1080$, 30\,fps), an Ouster OS0-128 LiDAR (10\,Hz) and an IMU (100\,Hz). All four streams are recorded on one clock. The radar starts about 2\,s after the camera, so I always match the streams by timestamp and never by frame number. Figure~\ref{fig:rig} shows where the sensors sit.
-
-\paragraph{Data} I recorded on five days between 10/21 and 11/19, 62 recordings in total (Table~\ref{tab:captures}). The first day was indoors with a board at known distances. On 11/03 I recorded the board again for the calibration. The other recordings were on campus: walking around a parked car and around the Scotty statue, and standing still in front of the statue in the daytime and at night.
-
-\paragraph{Software} All processing is in Python. I used the rig's own signal-processing library only to check my results stage by stage. It is not part of my pipeline. The poses come from the KISS-ICP library~\citep{Vizzo:KISSICP:2023}.
-
-\begin{table}[tb]
-	\caption{All recordings, by day. The last column says where each day's data is used in this report.}
-	\label{tab:captures}
-	\resizebox{\linewidth}{!}{%
-	\begin{tabular}{llp{0.56\linewidth}l}
-		\toprule
-		Date & Recordings & What I recorded & Used in \\
-		\midrule
-		10/21 & 23 & indoors, with an OS0-64 LiDAR (replaced on 10/29): a board at taped distances and angles & \S\ref{sec:accuracy}, \S\ref{sec:discussion} \\
-		10/29 & 5 & campus, handheld: a parking lot with a walk around a parked car & \S\ref{sec:introduction}, \S\ref{sec:chain}, \S\ref{sec:accum-results} \\
-		11/03 & 13 & eight board positions for calibration; a walk around the statue before sunset; a lawn & \S\ref{sec:calibration}, \S\ref{sec:accuracy}, \S\ref{sec:accum-results}, \S\ref{sec:grt}, \S\ref{sec:discussion} \\
-		11/05 & 10 & rig on a stand in front of the statue in the daytime (two takes), and other scenes & \S\ref{sec:dense-results}, \S\ref{sec:outlines} \\
-		11/19 & 11 & after dark: the statue from one spot at seven heights; a walk around the statue & \S\ref{sec:accum-results}, \S\ref{sec:outlines}, \S\ref{sec:heights}, \S\ref{sec:grt} \\
-		\bottomrule
-	\end{tabular}}
-\end{table}
-
-\begin{figure}[tb]
-	\centering
-	\fig[0.85\linewidth]{s4_fig4_rig_geometry.png}
-	\Description{Side view and top view of the positions of the LiDAR, the camera and the radar on the rig.}
-	\caption{Positions of the sensors on the rig, from the calibration in Section~\ref{sec:calibration}. (a) Side view. (b) Top view. The arrows show where each sensor points.}
-	\label{fig:rig}
-\end{figure}
-
-% ---------------------------------------------------------------------------
-\section{Method}
-\label{sec:method}
-
-\subsection{From raw samples to radar points}
-\label{sec:chain}
-
-\paragraph{Unpacking} Each radar frame arrives as 786,432 bytes of 16-bit integers. I reshape them into 64 chirps $\times$ 3 transmitters $\times$ 4 receivers $\times$ 256 complex samples. The real and imaginary parts are interleaved in the file. If they are read in the wrong order the range axis comes out mirrored, so this is easy to check.
-
-\paragraph{Range and Doppler} An FFT with a Hann window over each chirp gives the range profile. Averaging its magnitude over the 64 chirps and 12 antennas lowers the noise floor by about 15\,dB. I mask everything below 0.35\,m, where the signal leaks directly from the transmitter into the receiver, and above 20.5\,m, where mirror images of near echoes appear. A second FFT over the chirps gives the Doppler.
-
-\paragraph{Angle} The three transmitters fire 179\,$\mu$s apart. If the rig moves during that time, the antennas of the second and third transmitter see an extra phase, and the phases along the eight-antenna row no longer line up. While walking, I saw a phase jump of $-1.59$\,rad in the middle of the row. I correct each Doppler bin by the phase that its velocity predicts. This brings the jump down to $+0.04$\,rad. After that, an FFT over the eight antennas (zero-padded to 64) gives the angle.
-
-\paragraph{Detection} I used cell-averaging CFAR~\citep{Richards:Radar:2005} along range, because the noise level changes with range and a fixed threshold does not fit everywhere. For each cell I average the power of 8 neighbors on each side, skipping 2 guard cells. The threshold is about 9.4\,dB above this average, which corresponds to a false-alarm rate of $10^{-3}$. CFAR alone still detects a strong target at every angle inside its beam. In the parking lot this gives 227 detections per frame, most of them on arcs (Figure~\ref{fig:cfar}). Keeping only detections that are also a local peak in azimuth leaves about 12 per frame.
-
-\paragraph{Checking the code} I compared every stage with the rig's own library on the same frame. The outputs agree to a relative error below $10^{-7}$.
-
-\begin{figure}[tb]
-	\centering
-	\fig{stage6_cfar_15-49-40_14356.png}
-	\Description{A range profile with its detection threshold, a top view of detections forming arcs, and a bar chart of 227 and 12 points per frame.}
-	\caption{Detection on the parking-lot frame. (a) Power against range in one direction, with the CFAR threshold. (b) Range-only CFAR detections (orange) form arcs. Blue circles are the detections that are also a peak in azimuth. (c) Number of points per frame before and after the azimuth test.}
-	\label{fig:cfar}
-\end{figure}
-
-\subsection{Calibration with a flat board}
+\section{Calibration with a flat board}
 \label{sec:calibration}
 
-The three sensors are fixed on the rig, so I need two transforms: radar to LiDAR, and LiDAR to camera. For both I used a flat board, 0.925\,m square, placed at eight positions between 1.5 and 3\,m from the rig and up to $41^\circ$ to each side.
+The sensors are fixed on the rig, so I need two transforms: radar to LiDAR, and LiDAR to camera. For both I used a flat board, 0.925\,m square, at eight positions between 1.5 and 3\,m from the rig and up to $41^\circ$ to each side.
 
-\paragraph{Radar to LiDAR} My first attempt assumed that the radar's strongest return comes from the center of the board, since that is where the LiDAR and the camera see it. The result had an angle error of almost $3^\circ$, and earlier test shots at $\pm20^\circ$ read $6$ to $9^\circ$ too wide. The reason is that the board is a mirror at this wavelength (Section~\ref{sec:background}). The radar sees only the specular point, which is the point on the board's plane that is closest to the radar. When the board is turned, this point can be far from the center (Figure~\ref{fig:specular}a). So I changed the fit: the LiDAR gives the plane of the board, I compute the specular point on that plane, and I solve for the yaw and the two horizontal shifts that best match the radar's range and azimuth readings. A radar without elevation cannot measure pitch, roll or its own height from these shots. I set pitch and roll to zero and kept the height from an earlier solve (0.27\,m below the LiDAR).
+\paragraph{Radar to LiDAR} My first fit assumed that the radar's strongest return comes from the center of the board, where the LiDAR and the camera see it. It had an average azimuth error of $2.89^\circ$. The reason is that the radar's wavelength is 4\,mm, and at this wavelength a smooth flat board is a mirror. It sends energy back only from its specular point, the point on the board's plane that is closest to the radar. When the board is turned, this point can be far from the center (Figure~\ref{fig:specular}a). So I changed the fit. The LiDAR gives the plane of the board, I compute the specular point on that plane, and I solve for the yaw and the two horizontal shifts that best match the radar's range and azimuth. The same eight shots now give $0.58^\circ$ in azimuth and 1.6\,cm in range. Earlier test shots that were not used in the fit went from $4.05^\circ$ to $0.75^\circ$. A radar without elevation cannot measure pitch, roll or its own height from these shots, so I set pitch and roll to zero and kept the height from an earlier solve (0.27\,m below the LiDAR).
 
-\paragraph{LiDAR to camera} I marked the four corners of the board in each camera image and matched them to the corners of the board's plane in the LiDAR scan. Then I solved for the camera pose with PnP, using the fisheye intrinsics that came with the rig. Radar to camera is the combination of the two transforms.
-
-\subsection{Stacking radar points over a walk}
-\label{sec:accumulation}
-
-One radar frame has only about a dozen points. To get a 3D picture of a scene I walk around it and add up the points of all frames. This needs the pose of the rig at every frame, and a way to remove points that do not belong to the static scene.
-
-\paragraph{Poses} I run KISS-ICP~\citep{Vizzo:KISSICP:2023} on the LiDAR scans and interpolate the poses to the radar's timestamps. It took a few changes before this was stable on a handheld rig. The built-in motion correction assumes constant velocity, which is not true for a rig carried by hand, so I correct each scan with the IMU's gyro instead. I also limited the map to 30\,m with 0.3\,m voxels, because the few far points were disturbing the registration.
-
-\paragraph{Keeping only static points} A point that does not move, seen at azimuth $\phi$ from a rig moving with velocity $\mathbf{v}$, has the radial velocity
-\begin{equation}
-	v_r = -\,\mathbf{v} \cdot \mathbf{u}(\phi),
-\end{equation}
-where $\mathbf{u}$ is the unit vector towards the point. So all static points lie on one curve in the Doppler-azimuth plane, and the rig's motion decides which curve. I keep a radar point only if its Doppler is close to the curve predicted from the LiDAR poses. The points that fail are people walking by, ghost reflections and sidelobes. The same relation has been used to estimate a vehicle's motion from one radar frame~\citep{Kellner:EgoMotion:2013}. I use it in the opposite direction, because I already know the motion. The kept points are moved into the world frame and placed at the radar's height.
-
-\subsection{Dense depth from radar points and one photo}
-\label{sec:dense}
-
-The last part turns radar points into a depth for every pixel of one photo. For this the rig is fixed on a stand, so that I can average the radar over time.
-
-\paragraph{Seeds} With the rig standing still, a real surface shows up in the same radar cell in every frame, while noise appears in some frames and not in others. I take every second frame over 50\,s (500 frames) and keep the cells that are detected in at least 30\,\% of them with an SNR above 10\,dB. I remove a cell as a sidelobe if another cell at the same range is more than 12\,dB stronger. For each direction I keep only the nearest cell, because the camera cannot see what is behind it. Each remaining cell is projected into the photo with the calibration and becomes a \emph{seed}, a pixel with a known depth. Because the radar has no elevation, all seeds end up on one image row, at the radar's height.
-
-\paragraph{Five fills} I compared five ways to spread the seeds over the image (Table~\ref{tab:fills}). They go from not using the photo at all to using its color edges.
-
-\begin{table}[tb]
-	\caption{The five fills.}
-	\label{tab:fills}
-	\small
-	\begin{tabular}{llp{0.47\linewidth}}
-		\toprule
-		Fill & Uses the photo & What it does \\
-		\midrule
-		Constant & no & the median seed depth everywhere \\
-		Nearest column & no & each pixel takes the depth of the seed closest to its column \\
-		Gaussian & position only & weighted mean of the seeds, by distance in the image \\
-		Joint bilateral & position and color & weighted mean, by distance in the image and by color similarity \\
-		Least squares & color edges & depth spreads over the image and stops at color edges \\
-		\bottomrule
-	\end{tabular}
-\end{table}
-
-The joint bilateral fill follows \citet{Kopf:JBU:2007}. Each pixel $p$ gets a weighted mean of the seed depths $d_q$:
-\begin{equation}
-	D_p = \frac{\sum_q w_s(p, q)\, w_c(p, q)\, d_q}{\sum_q w_s(p, q)\, w_c(p, q)}.
-\end{equation}
-Here $w_s$ is a Gaussian on the distance in the image, and $w_c$ is a Gaussian on the color difference between $p$ and the seed's pixel. I measure color in Lab, divided by 100 so that the values are between 0 and 1. Since all seeds are on one row, I made $w_s$ wider vertically ($\sigma_y = 320$\,px) than horizontally ($\sigma_x = 100$\,px). The color width is $\sigma_c = 0.08$. Without $w_c$ this becomes the Gaussian fill.
-
-The edge-aware least-squares fill is based on the colorization method of \citet{Levin:Colorization:2004}. It finds the depth map $D$ that minimizes
-\begin{equation}
-	\sum_{q \in \text{seeds}} (D_q - d_q)^2 + \lambda \sum_{p \sim p'} w_{pp'} (D_p - D_{p'})^2,
-	\qquad w_{pp'} = \exp\!\left(-\frac{\lVert I_p - I_{p'} \rVert^2}{2\sigma^2}\right),
-\end{equation}
-where the second sum goes over neighboring pixels, $I_p$ is the color of pixel $p$ in the same units as above, $\sigma = 0.05$ and $\lambda = 1$. The first term keeps the depth close to the seeds. The second term makes neighboring pixels similar in depth, unless there is a color edge between them. One practical problem is that with only a few point seeds the solution is almost flat, with a small dip at each seed. To avoid this I first fill the whole seed row from the nearest seed in each column, and use that row as the constraint.
-
-Joint bilateral gives a pixel the depth of the seeds that have a similar color. Least squares lets the depth spread from the seed row until it reaches a color edge. I chose all filter parameters by looking at the results on this scene. I did not tune them against the LiDAR.
-
-\paragraph{How I score the depth maps} The reference is the LiDAR projected into the camera, with five scans merged. I only score pixels more than 0.3\,m above the ground, because the radar gets no returns from the ground. The wall covers most of the image, and one number for the whole image hides what happens on the statue. So I also report the error on the statue (pedestal and dog together) and on the area around it, which is the rest of the close-up box in Figure~\ref{fig:dense} and is mostly wall.
-
-% ---------------------------------------------------------------------------
-\section{Results}
-\label{sec:results}
-
-\subsection{Range and calibration}
-\label{sec:accuracy}
-
-\paragraph{Range} Indoors I placed a board at 3, 6, 9 and 12\,ft from the radar. The measured range follows the tape distance as $r_\text{radar} = 0.993\, r_\text{tape} + 0.183$\,m, and all four points are within $\pm$1.2\,cm of this line. This is better than the 8.74\,cm range bin because I fit a parabola through the peak and its two neighbors. I subtract the constant 0.18\,m offset everywhere after this.
-
-\paragraph{Radar to LiDAR} If the fit assumes that the return comes from the center of the board, the average azimuth error is $2.89^\circ$. If it assumes the specular point, the same eight board positions give $0.58^\circ$, with a range error of 1.6\,cm (Figure~\ref{fig:specular}). The mirror model also explained the earlier test shots from 10/21 that had read too wide. These shots were not used in the fit, and their average error dropped from $4.05^\circ$ to $0.75^\circ$.
-
-\paragraph{LiDAR to camera} The board corners reproject with an average error of 6.4\,px. The old calibration, made before the LiDAR was replaced, gave 52\,px on the same shots (Figure~\ref{fig:lidar-board}).
+\paragraph{LiDAR to camera} I marked the four corners of the board in each camera image, matched them to the corners of the board's plane in the LiDAR scan, and solved for the camera pose with PnP, using the fisheye intrinsics that came with the rig. The corners reproject with an average error of 6.4\,px. Radar to camera is the combination of the two transforms.
 
 \begin{figure}[tb]
 	\centering
@@ -266,157 +122,119 @@ Joint bilateral gives a pixel the depth of the seeds that have a similar color. 
 	\label{fig:specular}
 \end{figure}
 
-\begin{figure}[tb]
-	\centering
-	\fig{calib_lidar_on_board.png}
-	\Description{Camera images of the board with LiDAR points drawn on them, for the old and the new calibration.}
-	\caption{LiDAR points on the board, projected into the camera image with the old calibration (top) and the new one (bottom). The white crosses are the board corners marked in the image.}
-	\label{fig:lidar-board}
-\end{figure}
+% ---------------------------------------------------------------------------
+\section{3D points from a walk}
+\label{sec:accumulation}
 
-\subsection{3D points from a walk, in the daytime and at night}
-\label{sec:accum-results}
+One radar frame has only about a dozen points. To get a 3D picture of a scene I walk around it and add up the points of all frames. This needs the pose of the rig at every frame, and a way to remove points that do not belong to the static scene. For the poses I run KISS-ICP~\citep{Vizzo:KISSICP:2023} on the LiDAR scans, with each scan corrected by the IMU's gyro, and interpolate to the radar's timestamps.
 
-\paragraph{A check with Doppler} Before stacking, I compared the rig's speed from the radar's Doppler with the speed from the LiDAR poses. On the daytime walk around the statue they agree within 0.15\,m/s on 90\,\% of the frames in which the rig moves, and the heading agrees to $8^\circ$. This was a useful test for me, because the two measurements are independent. If the Doppler axis, the calibration yaw or the timestamps were wrong, they would not agree.
+\paragraph{Keeping only static points} A point that does not move, seen at azimuth $\phi$ from a rig moving with velocity $\mathbf{v}$, has the radial velocity
+\begin{equation}
+	v_r = -\,\mathbf{v} \cdot \mathbf{u}(\phi),
+\end{equation}
+where $\mathbf{u}$ is the unit vector towards the point. I keep a radar point only if its Doppler is close to the value predicted from the LiDAR poses. The points that fail are people walking by, ghost reflections and sidelobes. \citet{Kellner:EgoMotion:2013} use the same relation to estimate a vehicle's motion from one radar frame. I use it in the opposite direction, because I already know the motion.
 
-\paragraph{Stacked points} Table~\ref{tab:accum} compares the stacked radar points with LiDAR points stacked with the same poses. On the walk around the parked car, the static test keeps 44\,\% of the 23,999 detections, and 91\,\% of the kept points are within 0.5\,m of a LiDAR surface. Figure~\ref{fig:accum} shows what the test removes: a cloud of points inside the circle that I walked. These points are ghosts and sidelobes of the car, and the person who walked next to me. The test also lowers the coverage. I divide the LiDAR points within 15\,m of my path into 0.5\,m cells and count the cells that have a radar point within 0.5\,m. This share drops from 81\,\% to 69\,\%.
+\paragraph{Results} Table~\ref{tab:accum} compares the stacked radar points with LiDAR points stacked with the same poses. On a walk around a parked car, the static test keeps 44\,\% of the detections, and 91\,\% of the kept points are within 0.5\,m of a LiDAR surface. I walked around the statue once before sunset (11/03) and once after dark (11/19) and ran exactly the same code (Figure~\ref{fig:daynight}). The camera frame at night is almost black, while the radar's top view looks the same. The numbers are close too: 92\,\% of the kept points are within 0.5\,m in the daytime and 90\,\% at night. The point cloud is accurate, but it has the radar's limits. The parked car is a thick ring around its real outline, and all points lie in one flat plane.
 
-\paragraph{Day and night} I walked around the statue once before sunset (11/03) and once after dark (11/19) and ran exactly the same code. Figure~\ref{fig:daynight} shows both. The camera frame at night is almost black, while the radar's top view looks the same. The numbers are close too: 92\,\% of the kept points are within 0.5\,m in the daytime and 90\,\% at night. More points pass the static test at night (75\,\% compared with 68\,\%) because I walked more slowly, so most of the scene had a Doppler close to zero and the test could remove less.
-
-I also measured the photos on the same two walks, 45 frames from each. The median brightness drops from 93 to 8 (out of 255), and at night 91\,\% of the pixels are darker than 16. At the places where the LiDAR range steps by more than 1\,m, the median color difference across the step drops from 2.8 to 0.4 Lab units. One thing did not get worse. ORB features still match between frames 0.2\,s apart (about 370 matches on both walks), because the lit windows give enough corners. So I cannot say from this data that a camera loses track at night. What it loses is the color edges that the dense depth needs (Section~\ref{sec:outlines}).
-
-The stacked point cloud is accurate, but it still has the radar's limits. The car is a thick ring around its real outline, and all points lie in one flat plane.
+\paragraph{A learned radar model} GRT~\citep{Huang:GRT:2025} is a transformer trained on 29 hours of radar data from the same kind of rig, with the LiDAR as the training target. It outputs a 3D grid with an occupancy probability $p$ for each cell. I ran the released model on the two walks around the statue without any changes and counted a cell as occupied if $p > 0.9$. My chain gives 10 to 20 sharp points per frame, on the strongest reflectors. GRT fills the whole field of view and follows the wall, but its output is smeared in range. After stacking, my points are more accurate and GRT covers more of the scene (Table~\ref{tab:accum}).
 
 \begin{table}[tb]
-	\caption{Radar points stacked over three walks, compared with the LiDAR. Kept: share of the detections that pass the static test. Within 0.5\,m: share of the kept points that are within 0.5\,m of a LiDAR point. Covered: share of the LiDAR cells that have a kept radar point within 0.5\,m.}
+	\caption{Radar output stacked over a walk, compared with the LiDAR. Kept: share of my detections that pass the static test. Within 0.5\,m: share of the stacked points that are within 0.5\,m of a LiDAR point. Covered: share of the 0.5\,m LiDAR cells within 15\,m of my path that have a radar point within 0.5\,m.}
 	\label{tab:accum}
-	\begin{tabular}{lccc}
+	\begin{tabular}{llccc}
 		\toprule
-		Walk & Kept & Within 0.5\,m & Covered \\
+		Walk & Radar output & Kept & Within 0.5\,m & Covered \\
 		\midrule
-		Parked car, day & 44\,\% of 23,999 & 91\,\% & 69\,\% \\
-		Statue, day & 68\,\% of 67,106 & 92\,\% & 71\,\% \\
-		Statue, night & 75\,\% of 78,868 & 90\,\% & 72\,\% \\
+		Parked car, day & my points & 44\,\% of 23,999 & 91\,\% & 69\,\% \\
+		Statue, day & my points & 68\,\% of 67,106 & 92\,\% & 71\,\% \\
+		Statue, night & my points & 75\,\% of 78,868 & 90\,\% & 72\,\% \\
+		\midrule
+		Statue, day & GRT, $p > 0.9$ & & 81\,\% & 82\,\% \\
+		Statue, night & GRT, $p > 0.9$ & & 71\,\% & 84\,\% \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
 \begin{figure}[tb]
 	\centering
-	\fig{accum_jeep.png}
-	\Description{Three top views of a walk around a parked car: all radar points, the kept radar points, and the LiDAR points.}
-	\caption{A 90\,s walk around a parked car, seen from above. (a) All radar points. (b) Points kept by the static test. (c) LiDAR points stacked with the same poses, 0.3 to 2.5\,m above the ground.}
-	\label{fig:accum}
-\end{figure}
-
-\begin{figure}[tb]
-	\centering
-	\fig[0.8\linewidth]{day_night_scotty.png}
+	\fig[0.55\linewidth]{day_night_scotty.png}
 	\Description{Camera frames of the statue in the daytime and at night, and below them the radar points drawn on the LiDAR points for both walks.}
 	\caption{Walking around the statue in the daytime and at night. Top: one camera frame from each walk. Bottom: the kept radar points (colored by SNR) on top of the LiDAR points (gray), with my path in blue.}
 	\label{fig:daynight}
 \end{figure}
 
-\subsection{Dense depth in the daytime}
+% ---------------------------------------------------------------------------
+\section{Dense depth from radar points and a photo}
+\label{sec:dense}
+
+The second output is a depth for every pixel of one photo. I tested it on the Scotty statue on campus, which is a dark bronze dog on a gray stone pedestal in front of a gray stone wall. I first describe the fills and how I score them, and then four tests.
+
+\subsection{Seeds, fills and scoring}
+\label{sec:fills}
+
+\paragraph{Seeds} With the rig on a stand, a real surface shows up in the same radar cell in every frame, while noise comes and goes. I keep the radar cells that are detected in at least 30\,\% of 500 frames (50\,s) with an SNR above 10\,dB. Then I remove sidelobes and, in each direction, the cells behind the nearest one, because the camera cannot see them. Each remaining cell is projected into the photo with the calibration and becomes a \emph{seed}, a pixel with a known depth. Because the radar has no elevation, all seeds end up on one image row, at the radar's height.
+
+\paragraph{Fills} Table~\ref{tab:methods} lists the fills that I compared. The joint bilateral fill follows \citet{Kopf:JBU:2007}. Each pixel $p$ gets a weighted mean of the seed depths $d_q$:
+\begin{equation}
+	D_p = \frac{\sum_q w_s(p, q)\, w_c(p, q)\, d_q}{\sum_q w_s(p, q)\, w_c(p, q)}.
+\end{equation}
+Here $w_s$ is a Gaussian on the distance in the image, and $w_c$ is a Gaussian on the color difference between $p$ and the seed's pixel, measured in Lab divided by 100. Since all seeds are on one row, I made $w_s$ wider vertically ($\sigma_y = 320$\,px) than horizontally ($\sigma_x = 100$\,px). The color width is $\sigma_c = 0.08$. Without $w_c$ this is the Gaussian fill.
+
+The edge-aware least-squares fill is based on the colorization method of \citet{Levin:Colorization:2004}. It finds the depth map $D$ that minimizes
+\begin{equation}
+	\sum_{q \in \text{seeds}} (D_q - d_q)^2 + \lambda \sum_{p \sim p'} w_{pp'} (D_p - D_{p'})^2,
+	\qquad w_{pp'} = \exp\!\left(-\frac{\lVert I_p - I_{p'} \rVert^2}{2\sigma^2}\right),
+\end{equation}
+where the second sum goes over neighboring pixels, $I_p$ is the color of pixel $p$, $\sigma = 0.05$ and $\lambda = 1$. The first term keeps the depth close to the seeds. The second makes neighboring pixels similar in depth unless there is a color edge between them. With only a few point seeds the solution is almost flat, so I first fill the whole seed row from the nearest seed in each column and use that row as the constraint.
+
+\paragraph{Scoring} The reference is the LiDAR projected into the camera. The error is the mean absolute difference to the LiDAR, in meters, over the pixels more than 0.3\,m above the ground, because the radar gets no returns from the ground. The wall covers most of the image, so I also report the error on the statue alone (pedestal and dog together).
+
+\begin{table}[tb]
+	\caption{The ways of making a depth map that I compared. Points: my radar points. GRT: the learned radar model of Section~\ref{sec:accumulation}. Learned depth: Depth Anything V2. Both networks are pretrained, and I did not train them further.}
+	\label{tab:methods}
+	\small
+	\begin{tabular}{llp{0.62\linewidth}}
+		\toprule
+		Radar & Camera & Fill \\
+		\midrule
+		Points & none & \emph{constant}: the median seed depth everywhere; \emph{nearest column}: each pixel takes the depth of the seed closest to its column; \emph{Gaussian}: weighted mean of the seeds, by distance in the image \\
+		Points & colors & \emph{joint bilateral}: weighted mean, by distance in the image and by color similarity; \emph{least squares}: depth spreads over the image and stops at color edges \\
+		Points & learned depth & the camera depth times one scale factor; a joint bilateral fill guided by the camera depth \\
+		GRT & none & the first occupied cell in each direction \\
+		GRT & learned depth & GRT's depth filtered with the camera depth as the guide; the camera depth rescaled by GRT \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Four fills in the daytime}
 \label{sec:dense-results}
 
-\paragraph{Scene} The rig stands 3.3\,m from the statue. The curved stone wall behind the statue is about 7\,m from the rig (Figure~\ref{fig:dense}, top left). I recorded two takes.
+The rig stands 3.3\,m from the statue, and the curved stone wall behind it is about 7\,m from the rig (Figure~\ref{fig:dense}, top left). Nine seeds are left after the tests above. Seven of them are within 0.35\,m of the LiDAR depth at their pixel, and the seed on the bronze dog reads 3.22\,m, which is 0.26\,m short. So the radar's depth is mostly right.
 
-\paragraph{Seeds} Of the radar cells, 21 pass the 50\,s test, and 9 are left as seeds after removing sidelobes and cells behind a nearer one. Seven of the nine are within 0.35\,m of the LiDAR depth at their pixel. The seed on the bronze dog reads 3.22\,m, which is 0.26\,m short. Of the other two, one is 1.8\,m short and one is 2.7\,m long. So the radar's depth is mostly right.
+Figure~\ref{fig:dense} shows four of the fills, with their errors under each panel. A constant depth already has an overall error of 1.29\,m, because the wall fills most of the image, and only least squares is better than that. The nearest-column fill has the lowest error on the statue (1.51\,m). I think this is mostly luck, because one of its vertical bands happens to sit on the statue, which is about as wide as one radar beam.
 
-\paragraph{Fills} Table~\ref{tab:dense} and Figure~\ref{fig:dense} show the results. The constant depth is a useful baseline. Because the wall fills most of the image, it already has an overall error of 1.29\,m, and only least squares is better than that.
+The joint bilateral fill gives the depth map that looks best. But it has the largest error on the statue, 3.72\,m. The statue comes out at about the depth of the wall (median 7.15\,m, where the LiDAR says 3.34\,m). The reason is the colors. On a lightness scale from 0 to 1, the bronze dog (0.21) is as dark as the windows behind it, where several of the wall's seeds sit (0.17 to 0.23), and the stone pedestal (0.44) looks like the stone wall (0.43 to 0.60). By color, the statue is closer to the wall's seeds than to its own. The detail in this depth map is texture that the filter copied from the photo.
 
-The nearest-column fill does not use the photo. The depth map is made of vertical bands. One band is on the middle of the statue by chance, so this fill has the lowest error on the statue (1.51\,m). The same band also pulls the wall above the statue 3.9\,m too close. I think this is mostly luck, because the statue is about as wide as one radar beam.
+The least-squares fill has the lowest overall error (1.13\,m) and the flattest wall. It cuts out the bronze dog along the part of its outline that stands in front of the light window frames. The pedestal is the same stone as the wall, so there is no color edge and it gets the wall's depth. The error on the whole statue is still 2.28\,m.
 
-The Gaussian fill blurs the bands into one smooth surface. Nothing follows the shape of the statue, which ends up between its own depth and the wall's. The error on the statue is 2.05\,m.
-
-The joint bilateral fill gives the depth map that looks best. The windows, the statue and the pedestal are all visible in it. But it has the largest error on the statue, 3.72\,m. The statue comes out at about the same depth as the wall (median 7.15\,m, where the LiDAR says 3.34\,m). I looked into this, and the reason is the colors. On a lightness scale from 0 to 1, the bronze dog is dark (0.21), and so are the windows behind it, where several of the wall's seeds sit (0.17 to 0.23). The stone pedestal (0.44) has about the same color as the stone wall (0.43 to 0.60). The statue's own seed sits on an even darker patch (0.10). By color, the statue looks more like the wall's seeds than like its own seed. The detail in this depth map is texture that the filter copied from the photo.
-
-The least-squares fill has the lowest overall error (1.13\,m) and the flattest wall. In the close-up, the bronze dog is cut out along the part of its outline that stands in front of the light window frames. The pedestal is not cut out. It is the same stone as the wall, so there is no color edge between them and it gets the wall's depth. The error on the whole statue is still 2.28\,m.
-
-\paragraph{A test with only the accurate seeds} To check if the two wrong seeds cause these errors, I kept only the six seeds that agree best with the LiDAR. This uses the ground truth, so it is only a test. The errors on the statue change little: joint bilateral goes from 3.72 to 3.24\,m and is still the worst. The second take ranks the fills in the same order.
-
-\begin{table}[tb]
-	\caption{Mean absolute error (m) of each fill against the LiDAR, first take. All: every pixel above the ground. Statue: pedestal and dog together. Around: the rest of the close-up box, mostly wall. The best value in each column is in bold.}
-	\label{tab:dense}
-	\begin{tabular}{lccccc}
-		\toprule
-		Fill & All & Statue & Around & Pedestal & Dog \\
-		\midrule
-		Constant & 1.29 & 3.44 & \textbf{0.55} & 3.47 & 3.36 \\
-		Nearest column & 1.62 & \textbf{1.51} & 1.18 & \textbf{1.80} & \textbf{0.59} \\
-		Gaussian & 1.41 & 2.05 & 0.99 & 2.17 & 1.69 \\
-		Joint bilateral & 1.64 & 3.72 & 1.44 & 4.10 & 2.52 \\
-		Least squares & \textbf{1.13} & 2.28 & 0.79 & 2.62 & 1.24 \\
-		\bottomrule
-	\end{tabular}
-\end{table}
+Two of the nine seeds are wrong by more than 1\,m. With only the six seeds that agree best with the LiDAR, joint bilateral is still the worst on the statue (3.24\,m). A second take from the same spot ranks the fills in the same order.
 
 \begin{figure}[tb]
 	\centering
-	\fig{dense_scotty_1105.png}
+	\fig[0.92\linewidth]{dense_scotty_1105.png}
 	\Description{A grid of images: the photo with nine radar seeds and the LiDAR depth, next to four filled depth maps shown in 3D, as depth images and as close-ups of the statue.}
-	\caption{Dense depth of the statue in the daytime. The first column shows the photo with the nine radar seeds and the LiDAR reference. The other columns are four of the fills. Top row: the depth map shown as a 3D surface with the photo's colors. Middle row: depth, where near is white. Bottom row: close-up of the statue. The statue's outline is orange where its color differs from the background and blue where it is similar. The errors against the LiDAR are under each panel.}
+	\caption{Dense depth of the statue in the daytime. The first column shows the photo with the nine radar seeds and the LiDAR reference. The other columns are four of the fills. Top row: the depth map shown as a 3D surface with the photo's colors. Middle row: depth, where near is white. Bottom row: close-up of the statue. The statue's outline is orange where its color differs from the background and blue where it is similar. The errors against the LiDAR are under each panel. MAE (object) is the error on the statue, and MAE (around) is the error on the rest of the close-up box, which is mostly wall.}
 	\label{fig:dense}
-\end{figure}
-
-\subsection{Clear and unclear outlines}
-\label{sec:outlines}
-
-The course staff suggested comparing objects with a clear outline against objects that look like their background. The Scotty statue has both in one object. Its upper part is dark bronze in front of light window frames. Its lower part is a stone pedestal in front of a stone wall, so there is a depth step of about 3\,m but almost no color change.
-
-\paragraph{How I measured it} I take the statue's outline from the LiDAR. For each outline pixel I compute the color difference (in Lab units, 0 to 100) between 4\,px inside and 4\,px outside, and I keep only pixels where the depth step is more than 1\,m. The color differences fall into two groups. I call a pixel \emph{distinct} if the difference is at least 15 (89\,px, the bronze against the window frames) and \emph{similar} if it is below 7 (134\,px, the pedestal against the wall).
-
-For the pixels within 4\,px of the outline, I check whether a fill puts them on the correct side. The LiDAR range just inside the outline is about 3.7\,m and just outside it is about 6.6\,m. A pixel inside should be closer to 3.7\,m, and a pixel outside should be closer to 6.6\,m. The share of pixels that are correct is what I call the share of the outline kept. A constant depth keeps 46 to 47\,\%, because it gets only the outside right. As an upper bound, the LiDAR itself, spread to every pixel, keeps 88\,\% of the distinct outline and 91\,\% of the similar one.
-
-\paragraph{In the daytime} On the similar outline every fill keeps between 44 and 47\,\%, the same as a constant depth (Table~\ref{tab:outlines}). On the distinct outline, least squares keeps 77 to 78\,\% in both takes. Joint bilateral is not better than the plain Gaussian fill there (67 compared with 66\,\%, and 57 compared with 68\,\%), even though it uses color. So the photo helps only where the outline has a color edge, and least squares uses that edge better than joint bilateral.
-
-\paragraph{At night} I repeated the test on a night take from 11/19, recorded from a spot closer to the statue (2.5\,m instead of 3.3\,m). The photo is dark except for the lit windows, and no part of the outline counts as distinct any more (0\,px with a difference of at least 15, and 277\,px below 7). Every fill keeps 48 to 52\,\% of the outline, close to the 46\,\% of a constant depth. The error above the ground is also about the same for all five fills, 1.22 to 1.30\,m (Figure~\ref{fig:stack}, top row). The radar does not depend on light (Section~\ref{sec:accum-results}), but the dark photo no longer shows where the statue ends.
-
-\paragraph{With and without the photo} To see how much of this comes from the photo, I ran the least squares fill again with a blank image in its place. On the two daytime takes it then keeps 65 and 64\,\% of the distinct outline, compared with 77 and 78\,\% with the photo.
-
-I also ran the fills on frames from the two walks of Section~\ref{sec:accum-results}, one frame every 5\,s, which gives 26 frames per walk. On a walk the rig does not stand still, so I take the seeds from the stacked points of the frames within one second. In the daytime 29\,\% of the statue's outline is distinct. At night it is 3\,\%, and 17 of the 26 frames have no distinct pixel at all. Adding the color term to the Gaussian fill, which turns it into joint bilateral, moves the depth by 0.99\,m in the daytime and by 0.22\,m at night (medians over the frames, Figure~\ref{fig:orbitdense}). So at night the result with the photo is almost the result without it.
-
-On the walks the photo did not make the depth more accurate, even in the daytime. The error above the ground is 2.24\,m with the photo and 2.14\,m without, and the least squares fill changes by less than 0.1\,m. The fills are also worse here than on the still takes (about 2.1\,m compared with 1.1 to 1.6\,m).
-
-On the statue itself the photo made the error larger in 19 of the 26 daytime frames, by 0.29\,m in the median. The bronze and the windows are both dark and the pedestal and the wall are both stone, so the color term mixes their seeds. At night the photo changed the error on the statue by less than 0.1\,m in 17 frames and lowered it in the other 9. In those 9 frames a seed lies on a lit window behind the statue. The statue is black in the photo and the window is bright, so the color term keeps that seed's depth off the statue. This is why the night frame in Figure~\ref{fig:orbitdense} has a lower error with the photo (0.73 compared with 1.28\,m). The night photo has less in it, but the little that is left, a black statue in front of a lit window, is easy for the filter.
-
-This test is small: one object, two still takes in the daytime and one at night with only 89 and 134 outline pixels, and two walks on different days. Still, both daytime takes gave the same result.
-
-\begin{table}[tb]
-	\caption{Share of the statue's outline that each fill keeps, for the two daytime takes. A constant depth keeps 46 to 47\,\%.}
-	\label{tab:outlines}
-	\begin{tabular}{lcccc}
-		\toprule
-		& \multicolumn{2}{c}{Distinct outline} & \multicolumn{2}{c}{Similar outline} \\
-		Fill & Take 1 & Take 2 & Take 1 & Take 2 \\
-		\midrule
-		Nearest column & 59\,\% & 58\,\% & 46\,\% & 47\,\% \\
-		Gaussian & 66\,\% & 68\,\% & 46\,\% & 46\,\% \\
-		Joint bilateral & 67\,\% & 57\,\% & 46\,\% & 44\,\% \\
-		Least squares & \textbf{77\,\%} & \textbf{78\,\%} & 46\,\% & 46\,\% \\
-		\bottomrule
-	\end{tabular}
-\end{table}
-
-\begin{figure}[tb]
-	\centering
-	\fig{orbit_dense_day_night.png}
-	\Description{Two rows, daytime and night. Each row shows the photo with radar seeds and the statue's outline, the depth without the photo, the depth with the photo, the difference between them, and the LiDAR depth.}
-	\caption{Dense depth on one frame of the daytime walk (top) and of the night walk (bottom). From left to right: the photo with the radar seeds and the statue's outline (orange where it has a color edge, blue where it does not), the Gaussian fill, the joint bilateral fill, the difference between the two, and the LiDAR. Each frame is the one where the photo changes the depth by the median amount for its walk. The lit windows in the night photo are blurred because there may be people behind them.}
-	\label{fig:orbitdense}
 \end{figure}
 
 \subsection{Seven radar heights}
 \label{sec:heights}
 
-Since all seeds lie on one row, my next idea was to move the radar up and down and get seeds on several rows. On the night of 11/19 I recorded seven takes from one spot, 2.5\,m from the statue, with the rig at different heights. The radar's horizontal plane crossed the statue between 0.83 and 1.49\,m above the ground. For comparison, the pedestal ends at 1.05\,m and the dog at 1.75\,m. The rig was also tilted a little in each take, by 2.5 to $5.3^\circ$ in six takes and by $8^\circ$ in one. I aligned the seven takes with ICP on their LiDAR scans (about 2\,cm error) and projected all seeds into the photo of the first take. This gives 66 seeds on seven rows (Figure~\ref{fig:stack}, bottom left).
+Since all seeds lie on one row, my next idea was to move the radar up and down. On the night of 11/19 I recorded seven takes from one spot, 2.5\,m from the statue, with the radar's horizontal plane crossing the statue between 0.83 and 1.49\,m above the ground. The pedestal ends at 1.05\,m and the dog at 1.75\,m. I aligned the takes with ICP on their LiDAR scans and projected all seeds into the photo of the first take, which gives 66 seeds on seven rows (Figure~\ref{fig:stack}, bottom left).
 
-The result was worse than with one take: the error above the ground is 1.22 to 1.30\,m with one take and 1.76 to 2.35\,m with all seven. Figure~\ref{fig:materials} (middle) shows why. It plots the radar's power against range in the direction of the statue, one line per height. The first peak is at the range of the bronze dog in every take, even when the radar is level with the stone pedestal. At 2.5\,m the radar's vertical beam is wide enough to cover the whole statue from any of these heights, so the radar always sees the strongest reflector, which is the bronze. So when I lower the radar it still sees the dog, and the seed with the dog's depth moves to a lower image row, where that depth is wrong.
+The result was worse than with one take: the error above the ground is 1.22 to 1.30\,m with one take and 1.76 to 2.35\,m with all seven. Figure~\ref{fig:materials} (middle) shows why. It plots the radar's power against range in the direction of the statue, one line per height. The first peak is at the range of the bronze dog in every take, even when the radar is level with the stone pedestal. At 2.5\,m the radar's vertical beam covers the whole statue from any of these heights, so the radar always sees the strongest reflector, which is the bronze. When I lower the radar, the seed with the dog's depth moves to a lower image row, where that depth is wrong.
 
-The same figure also shows that the bronze reflects the radar strongly and the stone weakly. The stone shows up only in the two lowest takes, 18\,dB below the bronze. For the LiDAR it is the opposite. Its reflectivity has a median of 23 on the light stone and 4 on the dark bronze.
-
-In two of the seven takes the detector gave no seed on the statue at all, although the statue's power was as high as in the other takes. An object about 1.3\,m tall stood near the statue in every take but the first, probably equipment that was put down there. Its echo is 0.6\,m behind the statue's range, and because the beam is wide it also shows up in the statue's direction (the second peak in Figure~\ref{fig:materials}). This puts it inside the cells that CFAR uses to estimate the noise. In the first take the threshold at the statue was 24\,dB above the noise floor. In these two takes it was 33 to 34\,dB, just above the statue's own power of 31 to 32\,dB.
+The bronze reflects the radar strongly and the stone weakly. The stone shows up only in the two lowest takes, 18\,dB below the bronze. For the LiDAR it is the opposite. Its reflectivity has a median of 23 on the light stone and 4 on the dark bronze. The second peak in the figure is another object, about 1.3\,m tall, that stood near the statue in every take but the first. Its echo is 0.6\,m behind the statue's range.
 
 \begin{figure}[tb]
 	\centering
@@ -434,70 +252,91 @@ In two of the seven takes the detector gave no seed on the statue at all, althou
 	\label{fig:materials}
 \end{figure}
 
-\subsection{Comparison with a learned model}
-\label{sec:grt}
+\subsection{Colors in the daytime and at night}
+\label{sec:outlines}
 
-GRT~\citep{Huang:GRT:2025} is a transformer trained on 29 hours of radar data from the same kind of rig, with the LiDAR as the training target. It takes raw radar frames and outputs a 3D grid with an occupancy probability $p$ for each cell. I ran the released model on my recordings without any training or changes.
+The course staff suggested comparing objects with a clear outline against objects that look like their background. The statue has both. Its upper part is dark bronze in front of light window frames, and its lower part is a stone pedestal in front of a stone wall. I take the statue's outline from the LiDAR and call an outline pixel \emph{distinct} if the color difference across it is at least 15 Lab units, and \emph{similar} if it is below 7. On the two daytime still takes, least squares puts 77 and 78\,\% of the pixels within 4\,px of the distinct outline on the correct side of the depth step. A constant depth gets 46 to 47\,\%, and on the similar outline every fill gets about the same (44 to 47\,\%). In the night take of Section~\ref{sec:heights} no outline pixel is distinct any more, and the error above the ground is about the same for all five fills (Figure~\ref{fig:stack}, top row).
 
-Figure~\ref{fig:grt} shows one moment of the walk around the statue. My chain gives 10 to 20 sharp points per frame, on the strongest reflectors. GRT fills the whole field of view and follows the wall, but its output is smeared in range.
+\paragraph{Walks} I also ran the fills on the two walks of Section~\ref{sec:accumulation}, on one frame every 5\,s (26 frames per walk), with the seeds taken from the stacked points of the frames within one second. In the daytime 29\,\% of the statue's outline is distinct. At night it is 3\,\%, and 17 of the 26 frames have no distinct pixel at all. Adding the color term to the Gaussian fill moves the depth by 0.99\,m in the daytime and by 0.22\,m at night (medians over the frames, Figure~\ref{fig:orbitdense}). So at night the result with the photo is almost the result without it.
 
-To compare them with numbers, I look at both from above, on the same frames, against the same LiDAR (Table~\ref{tab:grt}). For GRT I count a cell as occupied if $p > 0.9$. For single frames I measure two median distances. The distance from each output point to the nearest LiDAR point tells how accurate the points are. The distance from each LiDAR point to the nearest output point tells how much of the scene is covered. My points are about as accurate as GRT's (0.12 compared with 0.09\,m), but they cover much less (1.54 compared with 0.14\,m). After stacking over the whole walk, my points are more accurate (92\,\% within 0.5\,m compared with 81\,\%) and GRT covers more (82\,\% compared with 71\,\%). At night the per-frame numbers are almost the same for both methods, which makes sense because neither one uses the camera. GRT's stacked accuracy is lower at night (71\,\% compared with 81\,\%). The two walks had a different radius and speed, so I cannot say what caused this.
+The colors did not make the depth more accurate on the walks, even in the daytime. On the statue the photo made the error larger in 19 of the 26 daytime frames, by 0.29\,m in the median, because the bronze and the windows are both dark and the pedestal and the wall are both stone. At night the photo lowered the error in 9 frames and changed it by less than 0.1\,m in the other 17. In those 9 frames a seed lies on a lit window behind the statue. The statue is black in the photo and the window is bright, so the color term keeps that seed's depth off the statue (0.73 compared with 1.28\,m in the night frame of Figure~\ref{fig:orbitdense}).
 
-I also ran GRT on the seven-height recording (Figure~\ref{fig:grt-heights}). Unlike my seeds, GRT does not simply put the statue at the radar's height. In the six takes with a tilt below $6^\circ$, the average height of its output on the statue stays between 0.84 and 1.14\,m for every radar height. But it also smears the statue upwards to about 2.3\,m, which is 0.5\,m above the top of the dog.
+\begin{figure}[tb]
+	\centering
+	\fig{orbit_dense_day_night.png}
+	\Description{Two rows, daytime and night. Each row shows the photo with radar seeds and the statue's outline, the depth without the photo, the depth with the photo, the difference between them, and the LiDAR depth.}
+	\caption{Dense depth on one frame of the daytime walk (top) and of the night walk (bottom). From left to right: the photo with the radar seeds and the statue's outline (orange where it has a color edge, blue where it does not), the Gaussian fill, the joint bilateral fill, the difference between the two, and the LiDAR. Each frame is the one where the photo changes the depth by the median amount for its walk. The lit windows in the night photo are blurred because there may be people behind them.}
+	\label{fig:orbitdense}
+\end{figure}
+
+\subsection{Learned depth for the camera and for the radar}
+\label{sec:learned}
+
+As a last test I replaced each input with a learned one (the last three rows of Table~\ref{tab:methods}). For the camera I used Depth Anything V2~\citep{Yang:DepthAnythingV2:2024}, a network that predicts a depth map from one photo. I ran the released outdoor metric model without training it. Its values are about 2.5 times too large on my fisheye photos, so the scale has to come from the radar. For the radar I used GRT, with the first cell with $p > 0.9$ in each direction projected into the camera as a depth map.
+
+With my radar points I tried two ways. The first multiplies the camera depth by one number, the median ratio between the seed depths and the camera depth at the seed pixels. The second is the joint bilateral fill with the camera depth in place of the color, so a seed only counts at pixels that the network puts at a similar depth ($\sigma = 0.1$ in log depth). With GRT I also tried two ways. One smooths GRT's depth map with a joint bilateral filter guided by the camera depth. The other keeps the camera's depth map and changes its values: I sort the pixels into 24 groups by camera depth and give each group the median GRT depth of its pixels. Table~\ref{tab:learned} compares them on the 52 walk frames of Section~\ref{sec:outlines}, and Figure~\ref{fig:profile} shows two of these frames.
 
 \begin{table}[tb]
-	\caption{My radar points (CFAR) and GRT, both seen from above and compared with the LiDAR, on the daytime and night walks around the statue. Per frame: median distance from the output to the LiDAR / from the LiDAR to the output. Stacked: share of points within 0.5\,m of the LiDAR / share of the LiDAR cells covered, as in Table~\ref{tab:accum}.}
-	\label{tab:grt}
-	\begin{tabular}{lcccc}
+	\caption{Mean absolute error (m) against the LiDAR on the two walks around the statue, median over 26 frames per walk. Statue: pixels on the statue. All: every pixel above the ground. The last row uses the LiDAR for the scale and is only a reference. The best value among the other rows is in bold. GRT alone has no depth in some directions and is scored on the pixels it covers, 71\,\% of the pixels above the ground in the daytime and 74\,\% at night.}
+	\label{tab:learned}
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{lllcccc}
 		\toprule
-		Method & Per frame, day & Stacked, day & Per frame, night & Stacked, night \\
+		& & & \multicolumn{2}{c}{Day} & \multicolumn{2}{c}{Night} \\
+		\cmidrule(lr){4-5} \cmidrule(lr){6-7}
+		Radar & Camera & How they are combined & Statue & All & Statue & All \\
 		\midrule
-		CFAR (mine) & 0.12 / 1.54\,m & 92\,\% / 71\,\% & 0.13 / 1.49\,m & 90\,\% / 72\,\% \\
-		GRT, $p > 0.9$ & 0.09 / 0.14\,m & 81\,\% / 82\,\% & 0.11 / 0.12\,m & 71\,\% / 84\,\% \\
+		Points & none & Gaussian fill & 1.45 & 2.14 & 2.08 & 2.17 \\
+		Points & colors & joint bilateral fill & 2.27 & 2.24 & 2.04 & 2.17 \\
+		Points & learned depth & one scale factor & 0.57 & \textbf{1.02} & 1.63 & 1.55 \\
+		Points & learned depth & fill guided by camera depth & \textbf{0.27} & 1.46 & \textbf{0.25} & 1.58 \\
+		\midrule
+		GRT & none & first occupied cell & 0.32 & 1.31 & 0.32 & \textbf{1.35} \\
+		GRT & learned depth & filter guided by camera depth & 0.35 & 1.64 & 0.29 & 1.89 \\
+		GRT & learned depth & camera depth rescaled by GRT & 0.44 & 1.42 & 0.40 & 1.89 \\
+		\midrule
+		LiDAR & learned depth & one scale factor & 0.76 & 0.91 & 1.77 & 1.43 \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
 \begin{figure}[tb]
 	\centering
-	\fig{grt_vs_cfar_scotty_1103.png}
-	\Description{A camera frame of the statue and three top views: my radar points, the GRT output, and the LiDAR.}
-	\caption{One moment of the daytime walk around the statue. (a) Camera. (b) My radar points from 10 frames on the LiDAR scan (gray). (c) GRT's output on the same scan: the first occupied cell in each direction, here with $p > 0.5$. (d) The LiDAR scan in the grid format that GRT was trained on.}
-	\label{fig:grt}
+	\fig[0.85\linewidth]{orbit_dense_profile_families.png}
+	\Description{Two columns, daytime and night. Each shows a strip of the photo with the radar seeds, and below it a plot of depth against image column for the LiDAR and four methods.}
+	\caption{Depth along one image row through the statue, on the two frames of Figure~\ref{fig:orbitdense}. Top: the photo with the radar seeds and the rows that are plotted (between the dashed lines). Bottom: the LiDAR (black dots) and four of the methods of Table~\ref{tab:learned}. The light blue line is the camera depth rescaled by GRT. The numbers above each plot are the errors on the statue in the plotted rows.}
+	\label{fig:profile}
 \end{figure}
 
-\begin{figure}[tb]
-	\centering
-	\fig[0.8\linewidth]{grt_heights_scotty_1119.png}
-	\Description{Two plots of occupancy on the statue against height, for GRT and for the LiDAR, with one line per take.}
-	\caption{GRT on the seven-height recording. Left: GRT's occupancy on the statue against height, one line per take, with the radar's height in each take as a dotted line. Right: the same for the LiDAR.}
-	\label{fig:grt-heights}
-\end{figure}
+\paragraph{Camera depth in place of colors} The camera depth helps much more than the colors did. With my radar points guided by the camera depth, the error on the statue is 0.27\,m in the daytime and 0.25\,m at night, compared with 1.45 and 2.08\,m for the Gaussian fill. In the daytime frame of Figure~\ref{fig:profile} the network separates the statue from the wall, also at the pedestal, where the colors are the same. So the statue's seed spreads over the statue and stops at its edge. The radar also gives the camera depth the right scale. The factor from the seeds is 0.36 in the daytime and 0.40 at night, and the LiDAR gives 0.37 and 0.42. Scaling alone works in the daytime but not at night, where the network puts the statue only 1.1 to 1.5\,m in front of the wall and the LiDAR says about 3\,m.
+
+\paragraph{Two learned models} I expected GRT together with the camera depth to be the best, and it was not. GRT alone already has a low error on the statue (0.32\,m in both walks). Adding the camera depth made its error above the ground larger in both walks and left the error on the statue about the same. On the two frames used in Figure~\ref{fig:profile}, GRT alone puts the statue at the right distance but draws it more than twice too wide, and over all frames its depths above the ground are 0.4 to 0.5\,m too near in the median. Both ways of adding the camera depth keep these errors.
 
 % ---------------------------------------------------------------------------
-\section{Discussion}
-\label{sec:discussion}
+\section{Limitations}
+\label{sec:limitations}
 
-\paragraph{Missing height} Every radar point in this report sits at the radar's height. This makes the stacked point cloud flat, and it puts all seeds for the dense depth on one image row. The statue's height then has to come from the photo alone. Moving the radar up and down did not fix this (Section~\ref{sec:heights}).
+\paragraph{One radar} All results are for one single-chip radar with a $14^\circ$ beam and no height. A radar with more antennas may give different results, also for the seven-height test.
 
-\paragraph{Ghosts} Walls make a second copy of a target. In the indoor range shots there is always a second peak at twice the board's distance, 12.5\,dB weaker for the nearest board and 22 to 24\,dB weaker for the others. In an early dense depth test, one of my seeds was a ghost like this.
+\paragraph{The LiDAR is still needed} I used the LiDAR for the calibration, for the poses on a walk and for the evaluation. On the walks my seeds depend on the LiDAR poses, so the dense depth there does not come from the radar and the camera alone.
+
+\paragraph{One scene} The dense depth was tested on one object in one place, with filter parameters that I chose by eye. The daytime and night recordings are from different days, and the still takes are from different spots, so the comparison is not exact. The error on the statue favors methods that have a radar point on the statue. Both networks were trained by other people on far more data than I recorded.
+
+\paragraph{Calibration} The calibration was only checked up to 3\,m, and the radar's height on the rig comes from an earlier solve with an uncertainty of $\pm$0.15\,m.
 
 \paragraph{Open scenes} On an open lawn with few objects to reflect the radar, the stacked radar points cover only 23\,\% of what the LiDAR sees.
-
-\paragraph{What I could not test well} The dense depth was tested on one object, with filter parameters that I chose by eye. The daytime and night takes are from two different spots (3.3\,m and 2.5\,m from the statue) on two different days, so the day and night comparison is not exact. The calibration was only checked up to 3\,m. I never measured the radar's height on the rig with a tape. The value I used (0.27\,m below the LiDAR) comes from an earlier solve with an uncertainty of $\pm$0.15\,m.
-
-\paragraph{What I would try next} The radar's second antenna row gives one phase difference in height. This is not enough for an image, but it might be enough to tell whether a single strong reflector is above or below the radar. The seven-height recording would be a good test for this, because the same statue is seen from seven known heights.
 
 % ---------------------------------------------------------------------------
 \section{Conclusion}
 \label{sec:conclusion}
 
-I built a small 3D imaging system from a single-chip radar and a fisheye camera, starting from the radar's raw samples. The radar turned out to be a reliable depth sensor. It is accurate to about a centimeter in range and to under a degree in angle once the calibration board is treated as a mirror, and it works the same at night. Its weak points are the $14^\circ$ beam and the missing height. A photo can add shape to the radar's depth only where the object's outline shows as a color edge. On the Scotty statue this was true for the bronze dog in the daytime, where the least-squares fill kept about three quarters of the outline. It was not true for the stone pedestal, and not for anything at night. Recording from more heights did not help, and the learned model covered more of the scene but was less sharp.
+I built a small 3D imaging system from a single-chip radar and a fisheye camera, starting from the radar's raw samples. The radar is accurate to about a centimeter in range and to under a degree in angle once the calibration board is treated as a mirror, and its stacked point cloud is about as accurate at night as in the daytime. The photo's colors add shape to the radar's depth only where the object's outline shows as a color edge. Recording from more heights did not help, because the radar sees the bronze from every height. A pretrained depth network for the camera helped more. With its depth map as the guide for my radar points, the error on the statue went down to about 0.3\,m on both walks.
 
-The part I learned the most from was the calibration. For about two weeks I had an angle error that I could not explain. In the end my code was fine and the board was acting as a mirror. I also learned that I cannot judge a depth map by eye. The joint bilateral map looked the best and had the largest error on the statue, and I only saw that from the LiDAR numbers.
+The part I learned the most from was the calibration. For about two weeks I had an angle error that I could not explain, and in the end the board was acting as a mirror. I also learned that I cannot judge a depth map by eye. The joint bilateral map looked the best and had the largest error on the statue.
 
 \begin{acks}
-The rig was lent by the CMU WiSE Lab. The authors of GRT released the model that I used in Section~\ref{sec:grt}. The test with distinct and similar outlines follows a suggestion by the course staff. I used an AI assistant (Claude) for parts of the code and for editing the text. The instructor approved the use of AI coding tools for this project.
+The rig was lent by the CMU WiSE Lab. The authors of GRT released the model that I used in Sections~\ref{sec:accumulation} and~\ref{sec:learned}, and the authors of Depth Anything V2 released the depth network that I used in Section~\ref{sec:learned}. The test with distinct and similar outlines follows a suggestion by the course staff. I used an AI assistant (Claude) for parts of the code and for editing the text. The instructor approved the use of AI coding tools for this project.
 \end{acks}
 
 \bibliographystyle{ACM-Reference-Format}
